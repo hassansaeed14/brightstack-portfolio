@@ -100,6 +100,7 @@
   }
   @keyframes markspin { 0%,80%{transform:perspective(200px) rotateY(0)} 100%{transform:perspective(200px) rotateY(360deg)} }
   .logo span { color: var(--cyan); text-shadow: 0 0 20px rgba(0,229,255,0.3); }
+  .logo .wm { color: inherit; text-shadow: none; }
   .back-link { font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--muted); transition: color 0.3s; }
   .back-link:hover { color: var(--cyan); }
 
@@ -178,7 +179,7 @@
 <header>
   <div class="logo">
     <div class="brand-mark">B</div>
-    Bright<span>Stack</span> Co.
+    <span class="wm">Bright<span>Stack</span> Co.</span>
   </div>
   <a href="index.html" class="back-link">← Back to portfolio</a>
 </header>

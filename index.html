@@ -51,7 +51,7 @@ header.scrolled{background:rgba(3,5,8,.92);border-color:rgba(255,255,255,.12)}
 .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:-.5px;white-space:nowrap}
 .brand-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,var(--cyan),#4ddfff);color:#001014;font-size:14px;font-weight:800;box-shadow:0 0 25px rgba(0,229,255,.2);animation:markspin 10s linear infinite}
 @keyframes markspin{0%,80%{transform:perspective(200px) rotateY(0)}100%{transform:perspective(200px) rotateY(360deg)}}
-.brand span{color:var(--cyan)}
+.brand span{color:var(--cyan)}.brand .wm{color:inherit}
 nav{display:flex;align-items:center;gap:28px}
 nav a{position:relative;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:12px;transition:color .25s}
 nav a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--cyan);transition:width .3s var(--ease)}
@@ -276,7 +276,7 @@ setTimeout(function(){if(document.readyState==='complete')fin();else addEventLis
 <div class="background"><div class="grid"></div><canvas id="starCanvas"></canvas><canvas id="bg3d" aria-hidden="true"></canvas></div>
 
 <header id="navbar">
-  <a href="index.html" class="brand"><div class="brand-mark">B</div>Bright<span>Stack</span></a>
+  <a href="index.html" class="brand"><div class="brand-mark">B</div><span class="wm">Bright<span>Stack</span></span></a>
   <nav id="mainNav">
     <a href="ask-brightstack.html">Ask BrightStack</a>
     <a href="#collections">Collections</a>
