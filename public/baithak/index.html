@@ -203,6 +203,7 @@ body.bake .to-top{background:#171412;box-shadow:0 10px 24px rgba(0,0,0,.35),inse
 .bh-cap{position:absolute;z-index:2;left:22%;bottom:28px;background:rgba(23,20,18,.72);color:var(--mustard);font-family:var(--heavy);letter-spacing:.8px;font-size:18px;padding:5px 14px;border-radius:999px}
 .bh-cap:empty{display:none}
 .bh-photo.plate .stamp{opacity:0}
+.bh-tog{z-index:3;right:20px;bottom:24px;top:auto}
 .stamp b{display:block}
 .bh-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bk) 0,rgba(23,20,18,.6) 18%,rgba(23,20,18,0) 50%)}
 .stamp{position:absolute;z-index:2;right:7%;bottom:11%;transition:opacity .6s;width:178px;height:178px;border-radius:50%;background:var(--ketchup);color:#fff;display:grid;place-content:center;text-align:center;font-family:var(--heavy);font-size:20px;line-height:1.05;letter-spacing:.5px;transform:rotate(-9deg);box-shadow:0 16px 34px rgba(0,0,0,.45);border:3px dashed rgba(255,255,255,.55);outline:6px solid var(--ketchup)}
@@ -327,6 +328,7 @@ footer .brand .name{color:#f6ecdd}
   .bh-hero .copy{padding:10px 5vw 60px}
   .stamp{width:130px;height:130px;font-size:16px;bottom:8%}
   .bh-cap{left:16px;bottom:14px;font-size:15px}
+  .bh-tog{right:16px;bottom:12px}
   .stamp b{font-size:34px}
   .cats{top:104px}
   .dishes{column-gap:0}
@@ -702,6 +704,7 @@ footer .brand .name{color:#f6ecdd}
       <canvas class="shot" id="pizzaPlate"></canvas>
     </div>
     <span class="bh-cap" id="bhCap" aria-hidden="true"></span>
+    <button class="reel-toggle bh-tog" id="bhToggle" type="button" aria-pressed="false">Pause video</button>
     <div class="stamp" aria-label="11 pizza flavours from 800 rupees">11 pizza<br>flavours<b>Rs 800</b></div>
   </div>
 </section>
@@ -945,7 +948,14 @@ spy(bhnav, bhbook);
     ['11 flavours, one plate', null, 0, 8]
   ];
   const small = matchMedia('(max-width: 700px)').matches;
-  let vids = null, cur = -1, timer = 0, visible = false, started = false, plateT0 = 0;
+  let vids = null, cur = -1, timer = 0, visible = false, started = false, plateT0 = 0, paused = false;
+  const tog = document.getElementById('bhToggle');
+  tog.addEventListener('click', () => {
+    paused = !paused; tog.setAttribute('aria-pressed', paused); tog.textContent = paused ? 'Play video' : 'Pause video';
+    const v = vids && vids[cur];
+    if (paused){ clearTimeout(timer); if (v && v.tagName === 'VIDEO') v.pause(); }
+    else { if (v && v.tagName === 'VIDEO') v.play().catch(() => {}); timer = setTimeout(next, 1500); }
+  });
   function build(){
     vids = SHOTS.map(([, clip], i) => {
       if (!clip) return cv;
@@ -968,15 +978,15 @@ spy(bhnav, bhbook);
     const prev = vids[cur];
     if (prev && prev !== el) setTimeout(() => { prev.classList.remove('on'); if (prev.tagName === 'VIDEO') prev.pause(); }, 900);
     const after = vids[(n + 1) % SHOTS.length]; if (after.tagName === 'VIDEO') after.preload = 'auto';
-    cur = n; timer = setTimeout(() => { if (visible) next(); }, SHOTS[n][3] * 1000);
+    cur = n; timer = setTimeout(() => { if (visible && !paused) next(); }, SHOTS[n][3] * 1000);
   }
   new IntersectionObserver(([en]) => {
     const was = visible; visible = en.isIntersecting;
-    if (visible && !started){ started = true; if (reduce){ cv.classList.add('on'); box.parentElement.classList.add('plate'); plateT0 = -1e6; cap.textContent = SHOTS[6][0]; return; } build(); next(); return; }
+    if (visible && !started){ started = true; build(); next(); return; }
     if (!vids) return;
     const v = vids[cur];
     if (!visible && v && v.tagName === 'VIDEO') v.pause();
-    if (visible && !was){ clearTimeout(timer); if (v && v.tagName === 'VIDEO') v.play().catch(() => {}); timer = setTimeout(next, 1500); }
+    if (visible && !was && !paused){ clearTimeout(timer); if (v && v.tagName === 'VIDEO') v.play().catch(() => {}); timer = setTimeout(next, 1500); }
   }).observe(box);
 
   // The plate: 11 slices, each cut from a photo of that flavour, with one slice lifted and the cheese stretching.
