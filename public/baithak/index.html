@@ -425,6 +425,9 @@ footer .brand .name{color:#f6ecdd}
 .mc-ph .urdu{display:block;font-size:22px;color:#f1c25c;line-height:1.6}
 .mc-ph small{display:block;font-size:14px;color:#e8dfd0}
 .mi{list-style:none;display:grid;align-content:start}
+.mc.sm{padding:40px 0}
+.mc.sm .mc-ph{aspect-ratio:4/3}
+.mc.sm .mi{align-content:center}
 .mi li{display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:center;padding:15px 0;border-bottom:1px dashed rgba(35,48,90,.28)}
 .mi li:first-child{padding-top:4px}
 .mn{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
@@ -493,7 +496,8 @@ footer .brand .name{color:#f6ecdd}
 @media (max-width:900px){
   .mnav,.cats{top:104px}
   .mc{grid-template-columns:1fr;gap:18px;padding:34px 0;scroll-margin-top:160px}
-  .mc-ph{position:relative;top:0;aspect-ratio:16/8;box-shadow:none;border-radius:12px}
+  .mc-ph,.mc.sm .mc-ph{position:relative;top:0;aspect-ratio:16/8;box-shadow:none;border-radius:12px}
+  .mc.sm{padding:34px 0}
   .mc-ph figcaption{padding:40px 16px 12px}
   .mc-ph .urdu{display:inline;margin-left:10px;font-size:19px}
   .plat{grid-template-columns:1fr}
@@ -860,7 +864,7 @@ mbook.innerHTML = MENU.map(s => {
   const body = s.platters
     ? `<div class="plat">${s.platters.map(([n, p, c]) => `<article class="pl"><h4>${n}</h4><p>${c}</p>${priceBtn('baithak', n, 'Platter', p, 'pp')}</article>`).join('')}</div>`
     : `<ul class="mi">${s.items.map(([en, ur, pr]) => `<li data-q="${esc((en + ' ' + ur).toLowerCase())}"><div class="mn"><b>${en}</b><span class="urdu" lang="ur">${ur}</span></div><div class="mo">${optsOf(s, pr).map(([o, p]) => priceBtn('baithak', en, o, p, 'pp')).join('')}</div></li>`).join('')}</ul>`;
-  return `<section class="mc" id="m-${s.id}" aria-labelledby="mh-${s.id}">
+  return `<section class="mc${s.items && s.items.length <= 5 ? ' sm' : ''}" id="m-${s.id}" aria-labelledby="mh-${s.id}">
     <figure class="mc-ph"><img src="${UN(s.img, 760, 900)}" alt="" loading="lazy" decoding="async" width="760" height="900"><figcaption><h3 id="mh-${s.id}">${s.en}</h3><span class="urdu" lang="ur">${s.ur}</span>${s.note ? `<small>${s.note}</small>` : ''}</figcaption></figure>
     ${body}</section>`;
 }).join('') + `<section class="mc daig" id="m-daig" aria-labelledby="mh-daig">
