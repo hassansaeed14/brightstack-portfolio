@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom Dental · PDF chat assistant | BrightStack Co.</title>
+<link rel="canonical" href="https://hassansaeed14.github.io/brightstack-portfolio/pdf-chatbot-demo.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="A website chat assistant that reads a business's PDFs and answers visitors with the page it found the answer on. Demo by BrightStack Co.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bloom Dental · PDF chat assistant | BrightStack Co.">
+<meta property="og:description" content="Upload PDFs, ask questions, get answers with the source page. Runs in the browser.">
+<meta property="og:image" content="https://hassansaeed14.github.io/brightstack-portfolio/og-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10231f; --muted:#5d6f6a; --line:#dfe9e5; --bg:#f6faf8; --card:#ffffff;
+    --teal:#0b7a68; --teal-2:#095e50; --teal-soft:#e3f4ef; --sun:#ffb547; --danger:#c2410c;
+    --radius:18px; --shadow:0 18px 50px rgba(16,35,31,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:inherit}
+  .demo-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    background:#0d1b18;color:#cfe3dd;font-size:13px;padding:9px 20px}
+  .demo-bar b{color:#fff}
+  .hub{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-weight:600;white-space:nowrap}
+  .hub:hover{background:rgba(255,255,255,.08)}
+  header.site{display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;background:#fff;border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+  .logo i{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#19b39a,#0b6f5f);display:grid;place-items:center;color:#fff;font-style:normal}
+  .site nav{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+  .site nav span{cursor:default}
+  .call{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-family:inherit;cursor:pointer}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;padding:60px 5vw 40px;align-items:center}
+  .hero h1{font-size:clamp(32px,4vw,50px);line-height:1.08;letter-spacing:-.02em}
+  .hero h1 em{font-style:normal;color:var(--teal)}
+  .hero p{color:var(--muted);font-size:17px;margin:16px 0 24px;max-width:520px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{background:var(--teal-soft);color:var(--teal-2);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+  .hero-card{background:linear-gradient(160deg,#e7f6f1,#fff);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+  .hero-card h3{font-size:15px;margin-bottom:12px}
+  .hours div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .hours div:last-child{border:0}
+  .services{padding:10px 5vw 40px}
+  .services h2,.behind h2{font-size:24px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .svc b{display:block;margin:10px 0 4px}
+  .svc span{color:var(--muted);font-size:13.5px}
+  .svc .ic{font-size:24px}
+  .behind{padding:20px 5vw 120px}
+  .behind-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .panel h3{font-size:16px;margin-bottom:4px}
+  .panel .sub{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+  .docs{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  .doc{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+  .doc .pdf{background:#fde8e1;color:#9a3412;font-weight:800;font-size:11px;padding:4px 6px;border-radius:6px}
+  .doc .meta{color:var(--muted);font-size:12.5px;margin-left:auto;white-space:nowrap}
+  .doc button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;padding:0 4px}
+  .upload{display:inline-flex;align-items:center;gap:8px;border:1.5px dashed var(--teal);color:var(--teal-2);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;background:var(--teal-soft)}
+  .upload input{display:none}
+  .status{font-size:13px;color:var(--muted);margin-top:10px;min-height:20px}
+  .leads{width:100%;border-collapse:collapse;font-size:13.5px}
+  .leads th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:6px 4px}
+  .leads td{padding:8px 4px;border-bottom:1px solid var(--line)}
+  .empty{color:var(--muted);font-size:13.5px;padding:10px 0}
+  .how{margin-top:16px;font-size:13px;color:var(--muted);background:var(--bg);border-radius:12px;padding:12px 14px}
+  .how code{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink)}
+
+  /* Chat widget */
+  .fab{position:fixed;right:24px;bottom:24px;width:62px;height:62px;border-radius:50%;border:0;background:var(--teal);color:#fff;font-size:26px;
+    box-shadow:var(--shadow);cursor:pointer;display:none;z-index:40}
+  .chat{position:fixed;right:24px;bottom:24px;width:380px;height:min(600px,calc(100vh - 110px));background:#fff;border-radius:22px;box-shadow:0 24px 70px rgba(16,35,31,.25);
+    display:flex;flex-direction:column;overflow:hidden;z-index:50;border:1px solid var(--line)}
+  .chat.closed{display:none}
+  .chat-head{background:linear-gradient(135deg,#12a088,#0b6f5f);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
+  .chat-head .av{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:18px}
+  .chat-head b{display:block;font-size:15px}
+  .chat-head small{opacity:.85;font-size:12px}
+  .chat-head button{margin-left:auto;background:rgba(255,255,255,.15);border:0;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px}
+  .msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#fbfdfc}
+  .m{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;white-space:pre-wrap}
+  .m.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}
+  .m.me{background:var(--teal);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+  .src{display:block;margin-top:8px;font-size:12px;color:var(--teal-2);background:var(--teal-soft);border-radius:8px;padding:5px 8px;white-space:normal}
+  .typing{display:inline-flex;gap:4px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#9bb3ad;animation:b 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes b{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+  .sugs{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px;background:#fbfdfc}
+  .sugs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .sugs button:hover{border-color:var(--teal);color:var(--teal-2)}
+  form.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+  form.compose input{flex:1;border:1px solid var(--line);border-radius:999px;padding:11px 15px;font-family:inherit;font-size:14px;outline:none}
+  form.compose input:focus{border-color:var(--teal)}
+  form.compose button{background:var(--teal);color:#fff;border:0;border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:17px}
+  @media (min-width:1101px){.page{padding-right:400px}.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-card{max-width:520px}}
+  @media (max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:860px){
+    .hero,.behind-grid{grid-template-columns:1fr}.site nav{display:none}
+    .chat{right:10px;left:10px;width:auto;bottom:10px;height:calc(100vh - 90px)}
+    .fab{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <span><b>Demo:</b> a website chat assistant that answers from the clinic's own PDFs. Bloom Dental is a made-up clinic.</span>
+  <a class="hub" href="index.html">← Portfolio Hub</a>
+</div>
+
+<header class="site">
+  <div class="logo"><i>✿</i>Bloom Dental Studio</div>
+  <nav><span>Treatments</span><span>Prices</span><span>Our team</span><span>Contact</span></nav>
+  <button class="call" type="button" onclick="openChat();ask('I want to book an appointment')">Book a visit</button>
+</header>
+<div class="page">
+
+<section class="hero">
+  <div>
+    <h1>Gentle dental care, <em>right here in Mansehra</em></h1>
+    <p>Check-ups, fillings, whitening and braces, with prices you can see before you sit in the chair. Questions? Our assistant reads our price list and patient guide and answers in seconds.</p>
+    <div class="chips"><span class="chip">Open 6 days a week</span><span class="chip">Kids from age 3</span><span class="chip">Instalments on braces</span></div>
+  </div>
+  <div class="hero-card">
+    <h3>Opening hours</h3>
+    <div class="hours">
+      <div><span>Monday to Saturday</span><b>10 am to 8 pm</b></div>
+      <div><span>Sunday</span><b>Emergencies only</b></div>
+      <div><span>Emergency line</span><b>0300 0000000</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <h2>Treatments</h2>
+  <div class="grid">
+    <div class="svc"><span class="ic">🦷</span><b>Check-ups</b><span>Exams, X-rays and cleaning</span></div>
+    <div class="svc"><span class="ic">✨</span><b>Whitening</b><span>In-clinic or take-home</span></div>
+    <div class="svc"><span class="ic">😁</span><b>Braces & aligners</b><span>Metal, ceramic or clear</span></div>
+    <div class="svc"><span class="ic">🩺</span><b>Root canals</b><span>And porcelain or zirconia crowns</span></div>
+  </div>
+</section>
+
+<section class="behind">
+  <h2>Behind the chat</h2>
+  <div class="behind-grid">
+    <div class="panel">
+      <h3>What the assistant reads</h3>
+      <p class="sub">It answers only from these PDFs and shows the page it used. Upload your own PDF to try it with your documents.</p>
+      <div class="docs" id="docs"></div>
+      <label class="upload">＋ Upload a PDF<input type="file" id="fileInput" accept="application/pdf" multiple></label>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="how">
+        <b>How it works:</b> each PDF is read in your browser with <code>pdf.js</code>, split into short passages with page numbers, and ranked with <code>BM25</code> search for every question. Nothing is uploaded to a server. A client version can pass the best passages to OpenAI or Gemini from a server function, so replies read more naturally and the API key stays private.
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Leads for the clinic</h3>
+      <p class="sub">When a visitor wants to book, the assistant asks for a name, number and day, and the request lands here. In this demo it only stays on this page.</p>
+      <table class="leads"><thead><tr><th>Name</th><th>Phone</th><th>Preferred day</th><th>Asked about</th></tr></thead><tbody id="leadRows"></tbody></table>
+      <div class="empty" id="noLeads">No booking requests yet. Try "Can I book a check-up?"</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<button class="fab" id="fab" type="button" aria-label="Open chat" onclick="openChat()">💬</button>
+<div class="chat" id="chat" role="dialog" aria-label="Bloom Dental assistant">
+  <div class="chat-head">
+    <div class="av">✿</div>
+    <div><b>Bloom assistant</b><small>Answers from the clinic's PDFs</small></div>
+    <button type="button" aria-label="Close chat" onclick="closeChat()">✕</button>
+  </div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="sugs" id="sugs"></div>
+  <form class="compose" id="compose" autocomplete="off">
+    <input id="q" placeholder="Ask about prices, timings, insurance..." aria-label="Your question">
+    <button type="submit" aria-label="Send">➤</button>
+  </form>
+</div>
+
+<script src="vendor/pdfjs/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.js';
+
+const SAMPLE_DOCS = ['assets/bloom-dental/Bloom-Dental-Price-List.pdf', 'assets/bloom-dental/Bloom-Dental-Patient-Guide.pdf'];
+const docs = [];      // {id, name, pages, passages:[{text, page, section, doc}]}
+let index = null;     // BM25 index over all passages
+const leads = [];
+const memory = { name: null, flow: null, draft: {}, lastTopic: '' };
+
+/* ---------- Text helpers ---------- */
+const STOP = new Set('a an the is are am was be do does did i you we our your my me to of in on at for and or with how what when where which who can could would will it its this that there any much many please tell about have has get from by as if than then also just'.split(' '));
+const SYN = {
+  cost:'price', costs:'price', fee:'price', fees:'price', charge:'price', charges:'price', rate:'price', rates:'price', expensive:'price', cheap:'price', rs:'pkr', rupees:'pkr',
+  timing:'hours', timings:'hours', time:'hours', open:'hours', opening:'hours', close:'hours', closed:'hours', sunday:'sunday',
+  kid:'children', kids:'children', child:'children', son:'children', daughter:'children', age:'children',
+  address:'location', where:'location', located:'location', directions:'location', parking:'parking',
+  pay:'payment', paying:'payment', installment:'instalments', installments:'instalments', instalment:'instalments', emi:'instalments', card:'payment', jazzcash:'payment', easypaisa:'payment',
+  whiten:'whitening', white:'whitening', bleaching:'whitening', brace:'braces', aligner:'aligners', invisalign:'aligners',
+  rct:'canal', root:'root', cap:'crown', caps:'crown', crowns:'crown', cleaning:'scaling', clean:'scaling', polish:'polishing',
+  extraction:'extraction', extract:'extraction', remove:'extraction', pulled:'extraction', wisdom:'wisdom', xray:'x-ray',
+  pain:'emergency', painful:'emergency', swelling:'emergency', broken:'emergency', urgent:'emergency', emergencies:'emergency',
+  cancel:'cancel', cancellation:'cancel', reschedule:'cancel', move:'cancel', insurer:'insurance', insured:'insurance',
+  sterile:'sterilised', sterilized:'sterilised', hygiene:'sterilised', clean_tools:'sterilised', eat:'eating', food:'eating'
+};
+function stem(w){
+  if (SYN[w]) return SYN[w];
+  if (w.length > 4 && w.endsWith('ies')) w = w.slice(0,-3)+'y';
+  else if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) w = w.slice(0,-1);
+  return SYN[w] || w;
+}
+function tokens(t){
+  return (t.toLowerCase().replace(/x-ray/g,'xray').match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w)).map(stem);
+}
+
+/* ---------- PDF reading ---------- */
+async function readPdf(data, name){
+  const pdf = await pdfjsLib.getDocument({ data }).promise;
+  const passages = [];
+  let section = '', priceTable = false;
+  for (let p = 1; p <= pdf.numPages; p++){
+    const page = await pdf.getPage(p);
+    const tc = await page.getTextContent();
+    // group text items into lines by their y position
+    const lines = [];
+    for (const it of tc.items){
+      if (!it.str.trim()) continue;
+      const y = Math.round(it.transform[5]), x = it.transform[4], h = Math.abs(it.transform[3]) || it.height;
+      let line = lines.find(l => Math.abs(l.y - y) < 3);
+      if (!line){ line = { y, parts: [], h: 0 }; lines.push(line); }
+      line.parts.push({ x, s: it.str, w: it.width }); line.h = Math.max(line.h, h);
+    }
+    lines.sort((a,b) => b.y - a.y);
+    let para = '';
+    const flush = () => { if (para.trim()) splitSentences(para).forEach(s => passages.push({ text: s, page: p, section, doc: name })); para = ''; };
+    for (const l of lines){
+      l.parts.sort((a,b) => a.x - b.x);
+      let text = '', prevEnd = null;
+      for (const part of l.parts){
+        if (prevEnd !== null) text += (part.x - prevEnd > 30) ? ' | ' : (text.endsWith(' ') || part.s.startsWith(' ') ? '' : ' ');
+        text += part.s; prevEnd = part.x + part.w;
+      }
+      text = text.replace(/\s+/g,' ').trim();
+      if (l.h >= 12.5){ flush(); section = text.replace(/^.*?:\s*/,'') || text; priceTable = false; continue; } // heading
+      if (text.includes(' | ')){
+        flush();
+        const [label, value] = text.split(' | ');
+        if (/price/i.test(value)){ priceTable = /pkr/i.test(value); continue; } // table header row
+        passages.push({ text: `${label}: ${value}${priceTable && /\d/.test(value) && !/pkr/i.test(value) ? ' PKR' : ''}`, page: p, section, doc: name, row: true });
+        continue;
+      }
+      para += ' ' + text;
+      if (/[.!?]$/.test(text)) flush();
+    }
+    flush();
+  }
+  return { pages: pdf.numPages, passages };
+}
+function splitSentences(t){
+  return t.replace(/\s+/g,' ').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map(s => s.trim()).filter(s => s.length > 3);
+}
+
+/* ---------- BM25 ---------- */
+function tags(t){
+  const extra = [];
+  if (/\b(we are at|near|road|street|shahrah|floor|building|block)\b/i.test(t)) extra.push('location');
+  if (/\b\d{1,2}\s?(am|pm)\b/i.test(t)) extra.push('hours');
+  if (/\b(\d[\d,]*)\s*(pkr|rs|rupees)?\b/i.test(t) && /\d{3}/.test(t)) extra.push('price');
+  return extra;
+}
+function buildIndex(){
+  const all = docs.flatMap(d => d.passages);
+  const toks = all.map(p => tokens(p.text).concat(tags(p.text)));
+  const secToks = all.map(p => tokens(p.section));
+  const df = new Map();
+  toks.forEach(ts => new Set(ts).forEach(t => df.set(t, (df.get(t) || 0) + 1)));
+  secToks.forEach(ts => new Set(ts).forEach(t => { if (!df.has(t)) df.set(t, 1); }));
+  const avg = toks.reduce((s,t) => s + t.length, 0) / Math.max(1, toks.length);
+  index = { all, toks, secToks, df, avg, N: all.length };
+}
+function bm25(ts, qt, avg){
+  const k1 = 1.4, b = 0.7; let s = 0;
+  for (const t of qt){
+    const f = ts.filter(x => x === t).length; if (!f) continue;
+    const d = index.df.get(t) || 1;
+    const idf = Math.log(1 + (index.N - d + 0.5) / (d + 0.5));
+    s += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * ts.length / avg));
+  }
+  return s;
+}
+function search(q, k = 3){
+  if (!index || !index.N) return [];
+  const qt = [...new Set(tokens(q))];
+  const scored = index.all.map((p, i) => {
+    let s = bm25(index.toks[i], qt, index.avg) + 0.45 * bm25(index.secToks[i], qt, 3);
+    if (p.row && qt.includes('price')) s *= 1.15;
+    return { p, s, i };
+  }).filter(x => x.s > 0).sort((a,b) => b.s - a.s);
+  return scored.slice(0, k);
+}
+
+/* ---------- Chat ---------- */
+const msgs = document.getElementById('msgs');
+function add(role, html, source){
+  const d = document.createElement('div');
+  d.className = 'm ' + role;
+  d.innerHTML = html;
+  if (source){ const s = document.createElement('span'); s.className = 'src'; s.textContent = '📄 ' + source; d.appendChild(s); }
+  msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+  return d;
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function setSugs(list){
+  const box = document.getElementById('sugs'); box.innerHTML = '';
+  list.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => ask(t); box.appendChild(b); });
+}
+async function botSay(html, source, delay = 550){
+  const t = add('bot', '<span class="typing"><i></i><i></i><i></i></span>');
+  await new Promise(r => setTimeout(r, delay));
+  t.remove(); add('bot', html, source);
+}
+
+async function ask(text){
+  text = text.trim(); if (!text) return;
+  add('me', esc(text));
+  document.getElementById('q').value = '';
+  setSugs([]);
+  await reply(text);
+}
+
+async function reply(text){
+  const low = text.toLowerCase();
+  const nameMatch = text.match(/\b(?:my name is|i am|i'm|this is)\s+([A-Za-z][A-Za-z]+)/i);
+
+  // booking flow: name -> phone -> day
+  if (memory.flow){
+    if (/^(cancel|stop|never ?mind|no thanks)/i.test(low)){ memory.flow = null; return botSay('No problem, I have stopped the booking. Ask me anything else.'); }
+    if (memory.flow === 'name'){
+      memory.draft.name = (nameMatch ? nameMatch[1] : text).replace(/[^A-Za-z .'-]/g,'').trim().slice(0, 40) || 'Guest';
+      memory.name = memory.draft.name.split(' ')[0];
+      memory.flow = 'phone';
+      return botSay(`Thanks, ${esc(memory.name)}. What phone or WhatsApp number should the clinic call?`);
+    }
+    if (memory.flow === 'phone'){
+      const digits = text.replace(/\D/g,'');
+      if (digits.length < 10 || digits.length > 13) return botSay('That number looks too short or too long. Please send it like 0300 1234567.');
+      memory.draft.phone = text.trim();
+      memory.flow = 'day';
+      setSugs(['Tomorrow', 'Saturday', 'Any weekday evening']);
+      return botSay('Which day suits you? We are open Monday to Saturday, 10 am to 8 pm.');
+    }
+    if (memory.flow === 'day'){
+      if (/sunday/i.test(low)) return botSay('On Sundays we only see emergencies, from 12 pm to 4 pm. Is another day fine for a regular visit?');
+      memory.draft.day = text.trim().slice(0, 40);
+      const lead = { ...memory.draft, topic: memory.lastTopic || 'General visit' };
+      leads.push(lead); renderLeads(); memory.flow = null; memory.draft = {};
+      setSugs(['How much is a check-up?', 'Do I need to bring anything?']);
+      return botSay(`Done. I have sent your request to the clinic:\n• ${esc(lead.name)}, ${esc(lead.phone)}\n• ${esc(lead.day)}\nThe front desk will call to confirm the exact time. New patients should arrive 10 minutes early to fill in a short form.`, 'Bloom-Dental-Patient-Guide.pdf, page 1');
+    }
+  }
+
+  if (nameMatch && tokens(text).length <= 3){
+    memory.name = nameMatch[1];
+    return botSay(`Nice to meet you, ${esc(memory.name)}. What would you like to know?`);
+  }
+  if (/^(hi|hello|hey|salam|assalam|aoa|good (morning|evening))\b/i.test(low) && tokens(text).length <= 2){
+    setSugs(['How much is teeth whitening?', 'Are you open on Sunday?', 'Can I pay for braces in instalments?']);
+    return botSay(`Hello${memory.name ? ' ' + esc(memory.name) : ''}! I can answer questions about prices, timings, insurance and treatments, or book a visit for you.`);
+  }
+  if (/\b(thanks|thank you|shukriya|jazakallah)\b/i.test(low)) return botSay('You are welcome! Anything else I can help with?');
+  if (/\b(book|appointment|schedule|slot|visit|come in|see a dentist)\b/i.test(low) && !/\b(cancel|reschedule|move|late)\b/i.test(low)){
+    const hit = search(text, 1)[0];
+    memory.lastTopic = (hit && hit.s > 2 && hit.p.row) ? hit.p.text.split(':')[0] : (memory.lastTopic || 'General visit');
+    if (memory.name){ memory.draft.name = memory.name; memory.flow = 'phone'; return botSay(`Happy to book that, ${esc(memory.name)}. What phone or WhatsApp number should the clinic call?`); }
+    memory.flow = 'name';
+    return botSay('Happy to book that. What is your name?');
+  }
+
+  if (!docs.length) return botSay('I have no documents loaded yet. Upload a PDF in "What the assistant reads" and ask again.');
+  const hits = search(text, 3);
+  if (!hits.length || hits[0].s < 1.6){
+    setSugs(['Book a visit', 'What are your timings?']);
+    return botSay('I could not find that in the clinic\'s documents, so I would rather not guess. I can take your number and a dentist will get back to you. Shall I?');
+  }
+  const top = hits[0];
+  let answer = top.p.text;
+  // add a second passage from the same page and section if it is close in score
+  const second = hits.find((h, i) => i > 0 && h.s > top.s * 0.72 && h.p.doc === top.p.doc && h.p.page === top.p.page && h.p.section === top.p.section && h.p.text !== top.p.text);
+  if (second) answer = (second.i < top.i ? [second, top] : [top, second]).map(h => h.p.text).join(top.p.row ? '\n' : ' ');
+  if (top.p.row) memory.lastTopic = top.p.text.split(':')[0];
+  else memory.lastTopic = top.p.section;
+  const lead = top.p.row && top.p.section ? `From our ${esc(top.p.section.toLowerCase())} prices:\n` : '';
+  const sugg = top.p.row ? ['Book a visit', 'Can I pay in instalments?'] : ['Book a visit', 'How much is a check-up?'];
+  setSugs(sugg);
+  return botSay(lead + esc(answer), `${top.p.doc}, page ${top.p.page}`);
+}
+
+/* ---------- Documents panel ---------- */
+function renderDocs(){
+  const box = document.getElementById('docs'); box.innerHTML = '';
+  if (!docs.length){ box.innerHTML = '<div class="empty">No documents loaded.</div>'; return; }
+  docs.forEach(d => {
+    const row = document.createElement('div'); row.className = 'doc';
+    row.innerHTML = `<span class="pdf">PDF</span><span>${esc(d.name)}</span><span class="meta">${d.pages} page${d.pages > 1 ? 's' : ''} · ${d.passages.length} passages</span>`;
+    const del = document.createElement('button'); del.type = 'button'; del.title = 'Remove'; del.setAttribute('aria-label', 'Remove ' + d.name); del.textContent = '✕';
+    del.onclick = () => { docs.splice(docs.indexOf(d), 1); buildIndex(); renderDocs(); };
+    row.appendChild(del); box.appendChild(row);
+  });
+}
+function renderLeads(){
+  const body = document.getElementById('leadRows'); body.innerHTML = '';
+  leads.forEach(l => { const tr = document.createElement('tr'); tr.innerHTML = `<td>${esc(l.name)}</td><td>${esc(l.phone)}</td><td>${esc(l.day)}</td><td>${esc(l.topic)}</td>`; body.appendChild(tr); });
+  document.getElementById('noLeads').style.display = leads.length ? 'none' : 'block';
+}
+const status = m => document.getElementById('status').textContent = m;
+
+async function loadDoc(data, name){
+  const { pages, passages } = await readPdf(data, name);
+  docs.push({ name, pages, passages });
+  buildIndex(); renderDocs();
+  return passages.length;
+}
+document.getElementById('fileInput').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  for (const f of files){
+    if (f.size > 15 * 1024 * 1024){ status(`${f.name} is over 15 MB, so it was skipped.`); continue; }
+    status(`Reading ${f.name}...`);
+    try {
+      const n = await loadDoc(new Uint8Array(await f.arrayBuffer()), f.name);
+      status(n ? `Added ${f.name}. Ask the assistant about it.` : `${f.name} has no selectable text (it may be a scan), so the assistant cannot read it.`);
+      if (n) botSay(`I have read ${esc(f.name)}. Ask me anything about it.`);
+    } catch(err){ status(`Could not read ${f.name}. Is it a valid PDF?`); }
+  }
+});
+
+function openChat(){ document.getElementById('chat').classList.remove('closed'); document.getElementById('fab').style.display = 'none'; document.getElementById('q').focus(); }
+function closeChat(){ document.getElementById('chat').classList.add('closed'); document.getElementById('fab').style.display = 'block'; }
+document.getElementById('compose').addEventListener('submit', e => { e.preventDefault(); ask(document.getElementById('q').value); });
+
+(async function init(){
+  if (matchMedia('(max-width:860px)').matches) closeChat();
+  renderLeads(); renderDocs();
+  add('bot', 'Hi! I am the Bloom Dental assistant. I answer from the clinic\'s price list and patient guide, and I can book a visit for you.');
+  setSugs(['How much is teeth whitening?', 'Are you open on Sunday?', 'Do you treat children?', 'Book a visit']);
+  status('Loading the clinic\'s PDFs...');
+  try {
+    for (const url of SAMPLE_DOCS){
+      const buf = await fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
+      await loadDoc(new Uint8Array(buf), url.split('/').pop());
+    }
+    status('Ready. Ask a question in the chat.');
+  } catch(e){ status('The sample PDFs could not be loaded. You can still upload your own.'); renderDocs(); }
+})();
+</script>
+</body>
+</html>
