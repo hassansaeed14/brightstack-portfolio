@@ -128,7 +128,7 @@
 
   .sources-toggle { margin-top: 20px; background: none; border: none; color: var(--indigo); font-size: 13px; font-weight: 700; cursor: pointer; padding: 0; transition: opacity 0.2s; font-family: 'JetBrains Mono', monospace; }
   .sources-toggle:hover { opacity: 0.8; text-decoration: underline; }
-  .sources-list { display: none; margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .sources-list { display: none; margin-top: 16px; flex-direction: column; gap: 12px; }
   .sources-list.show { display: flex; animation: fadeIn 0.3s; }
   
   .source-card { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px; border-left: 3px solid var(--crimson); }
@@ -222,7 +222,7 @@
     <div class="qa-area">
       <div class="hero-eyebrow">RAG Architecture Demo</div>
       <h1 class="hero-title">Ask anything. Grounded strictly in internal documentation.</h1>
-      <p class="hero-desc">This is a deterministic retrieval-augmented copilot. Every query triggers local semantic matching across chunked source passages, calculating precision confidence scores and full source attribution traces.</p>
+      <p class="hero-desc">This is a deterministic retrieval-augmented copilot. Every question is scored against the indexed passages with TF-IDF keyword matching, and every answer shows the passages it came from.</p>
 
       <div class="ask-box" data-tilt data-tilt-max="2" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.05">
         <input type="text" id="questionInput" placeholder="Ask about roasting standards, wholesale terms, or policies..." onkeydown="if(event.key==='Enter') askQuestion()">
@@ -284,7 +284,7 @@
 
 </main>
 <div class="footnote">
-  Portfolio Demo — Built by Hassan Saeed. Retrieval runs a local TF-IDF semantic scoring pass over indexed knowledge chunks, synthesizing extractive citations directly with complete audit tracing.
+  Portfolio Demo — Built by Hassan Saeed. Retrieval is TF-IDF keyword scoring over the indexed passages, run in your browser. Answers are quoted from those passages, with their sources.
 </div>
 
 <!-- 3D Card Effect Library -->
@@ -381,13 +381,21 @@ function corpusVocab(){
 
 function scoreChunks(query){
   const qWords = tokenize(query).filter(w => !STOPWORDS.has(w));
-  const scored = chunks.map(c => {
-    const cWords = tokenize(c.text);
+  // Inverse document frequency: words found in fewer chunks count for more.
+  const chunkWords = chunks.map(c => tokenize(c.text));
+  const N = chunks.length;
+  const idf = {};
+  qWords.forEach(qw => {
+    const df = chunkWords.filter(ws => ws.includes(qw)).length;
+    idf[qw] = Math.log((N + 1) / (df + 1)) + 1;
+  });
+  const scored = chunks.map((c, ci) => {
+    const cWords = chunkWords[ci];
     let tfidfScore = 0;
     qWords.forEach(qw => {
       const termFreq = cWords.filter(w => w === qw).length;
       if (termFreq > 0) {
-        tfidfScore += (1 + Math.log(termFreq));
+        tfidfScore += (1 + Math.log(termFreq)) * idf[qw];
       }
     });
     if(qWords.length > 1){
@@ -489,7 +497,7 @@ async function askQuestion(){
       <div class="answer-q">${escapeHtml(question)}</div>
       <div class="confidence-pill ${confLabel}">${confLabel} Confidence — ${confidencePct}%</div>
       <div class="answer-body">${escapeHtml(answer)}</div>
-      ${top.length ? `<button class="sources-toggle" onclick="this.nextElementSibling.classList.toggle('show')">View ${top.length} source${top.length>1?'s':''} used ▾</button><div class="sources-list">${sourcesHtml}</div>` : ''}
+      ${top.length ? `<button class="sources-toggle" aria-expanded="false" onclick="const o=this.nextElementSibling.classList.toggle('show');this.setAttribute('aria-expanded',o);this.lastChild.textContent=o?' ▴':' ▾'">View ${top.length} source${top.length>1?'s':''} used<span> ▾</span></button><div class="sources-list">${sourcesHtml}</div>` : ''}
     </div>
   `;
 

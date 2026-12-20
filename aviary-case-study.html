@@ -242,7 +242,7 @@
 
   <div class="eyebrow">// UI/UX Case Study — Mobile Architecture</div>
   <h1>Aviary — Flight & Stay Booking Experience</h1>
-  <p class="lede">An advanced high-performance UX architecture solving conversion drop-offs through anticipatory skeleton shimmers, upfront ancillary tiering, and frictionless stateful seat mapping.</p>
+  <p class="lede">A concept booking flow that tackles drop-off with loading skeletons, baggage prices shown up front, and a seat map that always shows what you picked.</p>
 
   <div class="meta-row">
     <span class="pill"><strong>Deliverable</strong> — End-to-End Case Study</span>
@@ -259,7 +259,7 @@
 
   <section>
     <div class="section-label">01 — The Research & Problem Domain</div>
-    <p class="section-sub">Standard travel booking flows leak up to 42% of high-intent traffic due to perceived API latency and hidden ancillary surcharges introduced at checkout.</p>
+    <p class="section-sub">Travel booking flows often lose people who are ready to buy, because search feels slow and baggage fees only appear at checkout.</p>
     <div class="research-grid">
       <div class="research-card" data-tilt data-tilt-max="4" data-tilt-speed="400">
         <span class="tag">Friction Point A</span>
@@ -375,20 +375,20 @@
   </section>
 
   <section>
-    <div class="section-label">03 — Usability Validation & Metrics</div>
-    <p class="section-sub">Post-launch cohort analysis across 500 active beta users over 30 days.</p>
+    <div class="section-label">03 — What we expect, and how we would test it</div>
+    <p class="section-sub">Aviary is a concept prototype, not a live product, so there is no usage data yet. These are the design hypotheses and the measure each one would be judged on in a usability test.</p>
     <div class="notes-list">
       <div class="note-row" data-tilt data-tilt-max="3" data-tilt-speed="400">
         <div class="note-num">01</div>
-        <div><h5>Zero Duplicate Searches</h5><p>Skeleton shimmers completely eliminated user re-tap behavior during search latency windows, dropping duplicate backend calls to 0%.</p></div>
+        <div><h5>Fewer repeated searches</h5><p>Hypothesis: showing loading skeletons straight away stops people tapping Search again while results load. Measure: repeat searches per session.</p></div>
       </div>
       <div class="note-row" data-tilt data-tilt-max="3" data-tilt-speed="400">
         <div class="note-num">02</div>
-        <div><h5>18% Higher Ancillary Conversion</h5><p>Exposing baggage pricing upfront during seat selection rather than at the final payment screen removed sticker shock and increased bag add-on uptake.</p></div>
+        <div><h5>More bags added, fewer drop-offs at payment</h5><p>Hypothesis: showing baggage prices during seat selection, not on the payment screen, removes the surprise at checkout. Measure: bag add-on rate and checkout completion.</p></div>
       </div>
       <div class="note-row" data-tilt data-tilt-max="3" data-tilt-speed="400">
         <div class="note-num">03</div>
-        <div><h5>100% Seat Selection Accuracy</h5><p>High-contrast selected states with electric fuchsia glows eradicated user complaints regarding incorrect auto-assigned seating.</p></div>
+        <div><h5>No confusion about which seat is yours</h5><p>Hypothesis: a strong selected state on the seat map means nobody books the wrong seat. Measure: seat changes after booking.</p></div>
       </div>
     </div>
   </section>

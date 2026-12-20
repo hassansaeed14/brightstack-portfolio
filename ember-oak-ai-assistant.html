@@ -223,7 +223,7 @@
         <div class="widget-avatar"></div>
         <div>
           <div class="widget-title">Ember & Oak Concierge</div>
-          <div class="widget-status">Operational · Secure Node</div>
+          <div class="widget-status">Demo: answers come from a fixed FAQ</div>
         </div>
       </div>
       <div class="widget-body" id="chatBody"></div>
@@ -367,14 +367,11 @@
     });
   }
 
-  async function callClaude(msgList){
+  // Demo only: replies are picked by keyword from the FAQ above. No language model is called.
+  // The short pause just lets the typing indicator show.
+  async function faqReply(text){
     await new Promise(r => setTimeout(r, 450));
-    const last = msgList[msgList.length - 1];
-    const content = last ? last.content : '';
-    if(content.includes('Read this conversation')){
-      return localClassify(content);
-    }
-    return localConcierge(content);
+    return localConcierge(text);
   }
 
   async function sendMessage(){
@@ -392,7 +389,7 @@
     showTyping();
 
     try{
-      const reply = await callClaude(messages);
+      const reply = await faqReply(text);
       hideTyping();
       addMsg('bot', reply);
       messages.push({role:'assistant', content:reply});
@@ -408,14 +405,10 @@
   async function classifyLead(){
     if(messages.length < 2) return;
     const transcript = messages.map(m => `${m.role.toUpperCase()}: ${m.content}`).join('\n');
-    const classifierPrompt = `Read this conversation and output strictly raw JSON:
-{"name": string or null, "email": string or null, "interest": string, "score": int 0-100}
-Conversation:\n${transcript}`;
 
     try{
-      const raw = await callClaude([{role:'user', content: classifierPrompt}]);
-      const clean = raw.replace(/```json|```/g, '').trim();
-      const parsed = JSON.parse(clean);
+      // Lead scoring is rule-based too: keywords set the score, regexes pull out a name and email.
+      const parsed = JSON.parse(localClassify(transcript));
 
       let entry = conversations.find(c => c.id === currentId);
       if(!entry){

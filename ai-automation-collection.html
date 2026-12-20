@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
   <div class="hin"><div class="hc">
     <div class="pl">$ ls ./ai-automation --live-interactive<i></i></div>
     <h1>Real AI builds, <span>not just prompts.</span></h1>
-    <p class="sub">Nine systems built from scratch: rule classifiers, a model trained live in the browser, RAG with citations, and multi-step agents. Fly into the network and meet each one.</p>
+    <p class="sub">Ten systems built from scratch: rule classifiers, a model trained live in the browser, RAG with citations, and multi-step agents. Fly into the network and meet each one.</p>
     <div class="note"><strong>Zero latency:</strong> everything runs in your browser. No API keys, no rate limits.</div>
     <div class="cta"><a class="btn bp" href="#tour">Enter the network ↓</a><a class="btn bg" href="https://www.fiverr.com/brightstackco" target="_blank" rel="noopener">Message on Fiverr</a></div>
   </div></div>
@@ -103,7 +103,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 </div></header>
 
 <section class="tour" id="tour"><div class="pin"><div class="cap" id="cap" aria-live="polite">
-  <div class="row1"><span id="cn">01 / 08</span><span class="tr" id="ct"></span></div>
+  <div class="row1"><span id="cn">01 / 10</span><span class="tr" id="ct"></span></div>
   <h2 id="ch"></h2><p id="cp"></p>
   <div class="cf"><span id="cg"></span><a class="btn bp" style="padding:9px 18px" id="cl" href="ai-inquiry-router.html">Open project →</a></div>
   <div class="chips" id="chips"><button class="chip on" data-f="all">All</button><button class="chip" data-f="Basic">Basic</button><button class="chip" data-f="Standard">Standard</button><button class="chip" data-f="Premium">Premium</button></div>
@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 
 <div class="rest"><div class="w">
   <div class="stats">
-    <div class="st"><b>9</b><span>Projects built</span></div><div class="st"><b>3</b><span>Service tiers</span></div>
+    <div class="st"><b id="nProj">10</b><span>Projects built</span></div><div class="st"><b>3</b><span>Service tiers</span></div>
     <div class="st"><b>100%</b><span>Client-side</span></div><div class="st"><b>88%</b><span>Peak benchmark</span></div>
   </div>
   <div class="sh"><div class="k">Pricing</div><h2>Package scope</h2></div>
@@ -121,9 +121,10 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
     <div class="tc mid"><h3>Standard</h3><div class="p">$280</div><ul><li>Trained model or assistant</li><li>Interactive results dashboard</li><li>Documented performance bounds</li><li>10-day delivery</li></ul><small>proof → <b>Churn Model</b>, <b>Ember &amp; Oak</b>, <b>Reprise</b></small></div>
     <div class="tc"><h3>Premium</h3><div class="p">$500+</div><ul><li>Multi-step autonomous agent systems</li><li>Tool integration &amp; execution tracing</li><li>Admin command center controls</li><li>3-week delivery</li></ul><small>proof → <b>Atlas</b>, <b>Nexus</b>, <b>Vantage</b>, <b>Forge</b>, <b>Sift</b></small></div>
   </div>
+  <p style="max-width:760px;margin:18px auto 0;color:#8e9aad;font-size:14px;line-height:1.6;text-align:center">How the demos work: everything on this page runs in your browser with rules, small models trained on the spot, and simulated agent steps, so you can try it with no API key. Client builds connect to a real language model API where the job needs one.</p>
   <section class="close"><h2>Got a workflow to automate?</h2><p>Every system above was built to solve a real, high-friction bottleneck. Let's build yours.</p><a class="btn bp" href="https://www.fiverr.com/brightstackco" target="_blank" rel="noopener">Message on Fiverr</a></section>
 </div>
-<footer>brightstack.co — Hassan Saeed · Mansehra, Pakistan</footer></div>
+<footer>BrightStack Co. · Mansehra, Pakistan</footer></div>
 
 <script type="module">
 import * as THREE from './src/3d/three.js';
@@ -140,11 +141,11 @@ var D=[
  {n:'Vantage',t:'Premium',g:'goal-driven · planning',h:'vantage-autonomous-agent.html',d:'Goal-driven agent that plans its own steps, checks company policy and reports its confidence.'},
  {n:'Forge',t:'Premium',g:'multi-agent pipeline',h:'forge-agent-orchestration.html',d:'Multi-agent pipeline: Research gathers, Strategy decides, Risk stress-tests and Editor compiles the final output.'},
  {n:'Sift',t:'Premium',g:'batch evaluation',h:'sift-screening-pipeline.html',d:'Batch screening that evaluates stacks of résumés against role requirements, flagging fit, gaps and interview questions.'}];
-var K=D.length,filt='all',idx=-1,dots=$('dots'),tour=$('tour');
+var K=D.length,filt='all',idx=-1,dots=$('dots'),tour=$('tour');$('nProj').textContent=K;
 function scrollTo2(i){scrollTo({top:tour.offsetTop+i/(K-1)*(tour.offsetHeight-innerHeight),behavior:RM?'auto':'smooth'})}
 D.forEach(function(s,i){var b=document.createElement('button');b.style.setProperty('--c',TC[s.t]);b.setAttribute('aria-label',s.n);b.onclick=function(){scrollTo2(i)};dots.appendChild(b)});
 function cap(i){if(i==idx)return;idx=i;var s=D[i],c=$('cap');c.style.setProperty('--ac',TC[s.t]);
-  $('cn').textContent='0'+(i+1)+' / 0'+K;$('ct').textContent=s.t;$('ch').textContent=s.n;$('cp').textContent=s.d;$('cg').textContent=s.g;$('cl').href=s.h;
+  $('cn').textContent=String(i+1).padStart(2,'0')+' / '+String(K).padStart(2,'0');$('ct').textContent=s.t;$('ch').textContent=s.n;$('cp').textContent=s.d;$('cg').textContent=s.g;$('cl').href=s.h;
   [].forEach.call(dots.children,function(b,k){b.classList.toggle('on',k==i)})}
 cap(0);
 $('chips').onclick=function(e){var b=e.target.closest('button');if(!b)return;filt=b.dataset.f;

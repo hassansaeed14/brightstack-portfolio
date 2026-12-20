@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sign In — BrightStack Co.</title>
+<title>Client area — BrightStack Co.</title>
+<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://hassansaeed14.github.io/brightstack-portfolio/client-area.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sign In — BrightStack Co.">
-<meta property="og:description" content="Secure sign in to BrightStack client portal.">
+<meta property="og:title" content="Client area — BrightStack Co.">
+<meta property="og:description" content="Your project status and messages with the BrightStack Co. team.">
 <meta property="og:image" content="https://hassansaeed14.github.io/brightstack-portfolio/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -168,6 +169,23 @@
     font-size: 12px; font-family: 'JetBrains Mono', monospace; transition: color 0.3s;
   }
   .back-home:hover { color: var(--cyan); }
+  .auth-card.dash { max-width: 620px; }
+  .who { color: var(--muted); font-size: 13.5px; margin: -16px 0 22px; }
+  .panel { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; background: rgba(255,255,255,0.02); }
+  .panel h2 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 8px; letter-spacing: 0; }
+  .status { font-size: 17px; font-weight: 700; color: var(--text); }
+  .thread { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; margin-bottom: 12px; }
+  .bubble { max-width: 85%; padding: 9px 13px; border-radius: 12px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .bubble.admin { background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.25); align-self: flex-start; }
+  .bubble.client { background: rgba(139,92,246,0.14); border: 1px solid rgba(139,92,246,0.3); align-self: flex-end; }
+  .bubble small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 4px; }
+  .empty { color: var(--muted); font-size: 14px; }
+  .reply { display: flex; gap: 8px; }
+  .reply .input { flex: 1; }
+  .reply .submit-btn { width: auto; padding: 0 18px; margin: 0; }
+  .row-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .link-btn { background: none; border: 0; color: var(--muted); font: inherit; font-size: 13.5px; cursor: pointer; text-decoration: underline; padding: 6px 0; }
+  .link-btn:hover { color: var(--text); }
 </style>
 <meta name="description" content="Sign in to the BrightStack Co. client portal to monitor project milestones, view deliverables, and review specifications.">
 </head>
@@ -179,85 +197,102 @@
   <div class="orb two"></div>
 </div>
 
-<div class="auth-card" role="main">
+<main class="auth-card dash" id="card">
   <a href="index.html" class="brand">
     <div class="brand-mark">B</div>
     Bright<span>Stack</span>
   </a>
 
-  <h1>Client Sign In</h1>
-  <p class="subtitle">Access your portal to monitor live milestones and manage project specifications.</p>
+  <div id="loading"><h1>Client area</h1><p class="subtitle">Checking your sign-in…</p></div>
 
-  <div class="error-msg" id="errorMsg"></div>
+  <div id="dash" hidden>
+    <h1 id="hello">Your project</h1>
+    <p class="who" id="who"></p>
+    <div class="error-msg" id="errorMsg"></div>
 
-  <button class="social-btn" id="googleBtn">
-    <svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.8 7.3l3.7 2.9C6.4 7.2 9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/><path fill="#FBBC05" d="M5.5 10.2c-.2.7-.4 1.5-.4 2.3s.2 1.6.4 2.3L1.8 17.7C1.1 16.3 0.7 14.7 0.7 13s.4-3.3 1.1-4.7l3.7 2.9z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.6-2.2-6.5-5.2L1.8 16C3.7 19.7 7.5 23 12 23z"/></svg>
-    Continue with Google
-  </button>
+    <section class="panel" aria-labelledby="stH">
+      <h2 id="stH">Project status</h2>
+      <div class="status" id="status">No active project yet</div>
+    </section>
 
-  <div class="divider">or continue with email</div>
+    <section class="panel" aria-labelledby="msgH">
+      <h2 id="msgH">Messages with the BrightStack team</h2>
+      <div class="thread" id="thread" aria-live="polite"></div>
+      <form class="reply" id="replyForm">
+        <label for="replyInput" class="sr-only" style="position:absolute;left:-9999px">Write a message</label>
+        <input class="input" id="replyInput" maxlength="1000" placeholder="Write a message to the team" autocomplete="off">
+        <button class="submit-btn" type="submit" id="sendBtn">Send</button>
+      </form>
+    </section>
 
-  <form id="emailForm">
-    <div class="field">
-      <label>Email Address</label>
-      <input type="email" id="email" class="input" placeholder="name@example.com" required>
+    <div class="row-actions">
+      <a href="index.html" class="back-link back-home">← Back to portfolio</a>
+      <button class="link-btn" type="button" id="signOutBtn">Sign out</button>
     </div>
-    <div class="field">
-      <label>Password</label>
-      <input type="password" id="password" class="input" placeholder="••••••••" required>
-    </div>
-    <button type="submit" class="submit-btn" id="submitBtn">Sign In</button>
-  </form>
-
-  <a href="index.html" class="back-link back-home">← Back to portfolio</a>
-</div>
+  </div>
+</main>
 
 <script type="module">
-  import { auth } from './firebase-config.js';
-  import {
-    signInWithPopup, GoogleAuthProvider,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword
-  } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+  import { auth, db } from './firebase-config.js';
+  import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+  import { doc, onSnapshot, updateDoc, arrayUnion } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-  const errorEl = document.getElementById('errorMsg');
+  const $ = (id) => document.getElementById(id);
+  const showError = (msg) => { $('errorMsg').textContent = msg; $('errorMsg').style.display = 'block'; };
+  let uid = null;
 
-  function showError(msg) {
-    errorEl.textContent = msg;
-    errorEl.style.display = 'block';
+  function render(data){
+    $('hello').textContent = data.name ? 'Hi, ' + data.name.split(' ')[0] : 'Your project';
+    $('status').textContent = data.projectStatus || 'No active project yet';
+    const msgs = (data.messages || []).slice().sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+    const thread = $('thread');
+    thread.replaceChildren();
+    if (!msgs.length){
+      const p = document.createElement('p'); p.className = 'empty';
+      p.textContent = 'No messages yet. Tell us about your project and the team will reply here.';
+      thread.append(p);
+    }
+    msgs.forEach(m => {
+      const d = document.createElement('div');
+      d.className = 'bubble ' + (m.from === 'admin' ? 'admin' : 'client');
+      d.textContent = m.text || '';
+      const t = document.createElement('small');
+      t.textContent = (m.from === 'admin' ? 'BrightStack team' : 'You') + (m.timestamp ? ', ' + new Date(m.timestamp).toLocaleString() : '');
+      d.append(t); thread.append(d);
+    });
+    thread.scrollTop = thread.scrollHeight;
   }
 
-  document.getElementById('googleBtn').addEventListener('click', async () => {
+  onAuthStateChanged(auth, (user) => {
+    if (!user){
+      sessionStorage.setItem('pendingProject', 'client-area.html');
+      location.replace('signin.html');
+      return;
+    }
+    uid = user.uid;
+    $('who').textContent = 'Signed in as ' + (user.email || user.displayName || 'client');
+    $('loading').hidden = true; $('dash').hidden = false;
+    onSnapshot(doc(db, 'clients', uid), (snap) => {
+      render(snap.exists() ? snap.data() : {});
+    }, (err) => showError('Could not load your project: ' + err.message));
+  });
+
+  $('replyForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = $('replyInput').value.trim();
+    if (!text || !uid) return;
+    $('sendBtn').disabled = true;
     try {
-      const provider = new GoogleAuthProvider();
-      await signInWithPopup(auth, provider);
-      location.href = 'client-area.html';
-    } catch (err) {
-      showError(err.message);
+      await updateDoc(doc(db, 'clients', uid), { messages: arrayUnion({ from: 'client', text, timestamp: Date.now() }) });
+      $('replyInput').value = '';
+    } catch (err){
+      showError('Message not sent: ' + err.message);
+    } finally {
+      $('sendBtn').disabled = false;
     }
   });
 
-  document.getElementById('emailForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = document.getElementById('email').value.trim();
-    const password = document.getElementById('password').value;
-    
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-      location.href = 'client-area.html';
-    } catch (err) {
-      if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
-        try {
-          await createUserWithEmailAndPassword(auth, email, password);
-          location.href = 'client-area.html';
-          return;
-        } catch (createErr) {
-          showError(createErr.message);
-        }
-      } else {
-        showError(err.message);
-      }
-    }
-  });
+  $('signOutBtn').addEventListener('click', async () => { await signOut(auth); location.replace('signin.html'); });
 </script>
 
 </body>
