@@ -145,7 +145,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:v
   </section>
 
   <div class="stats">
-    <div class="st"><b>5</b><span>Projects</span></div>
+    <div class="st"><b>6</b><span>Projects</span></div>
     <div class="st"><b>1</b><span>Live external API</span></div>
     <div class="st"><b>2</b><span>Auth-gated apps</span></div>
     <div class="st"><b>100%</b><span>Clickable, not mockups</span></div>
@@ -166,11 +166,10 @@ footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:v
   <section class="rv" style="padding-top:100px">
     <div class="sh"><h2>What each tier buys</h2></div>
     <div class="tiers">
-      <div class="tier"><h3>Basic</h3><div class="p">$150</div><ul><li>Single dashboard screen</li><li>Static or mock data</li><li>Fully responsive layout</li><li>5-day delivery</li></ul><small>proof → <a href="expense-tracker.html">Kharcha</a></small></div>
+      <div class="tier"><h3>Basic</h3><div class="p">$150</div><ul><li>Single dashboard screen</li><li>Static or mock data</li><li>Fully responsive layout</li><li>5-day delivery</li></ul><small>proof → <a href="expense-tracker.html">Kharcha</a>, <a href="ledger-pro/">Ledger Pro</a></small></div>
       <div class="tier mid"><h3>Standard</h3><div class="p">$350</div><ul><li>Live database-backed data</li><li>Authentication included</li><li>Multiple views and tables</li><li>10-day delivery</li></ul><small>proof → Flowdesk, Glow Studio</small></div>
       <div class="tier"><h3>Premium</h3><div class="p">$600+</div><ul><li>Full-stack app with live API</li><li>Admin panel included</li><li>Custom design system</li><li>3-week delivery</li></ul><small>proof → Nexora, Loom</small></div>
     </div>
-    <div class="gap"><b>On the Basic tier:</b> no Basic example exists in this category yet. Rather than pad the collection with a weaker piece, it is listed without a proof link until one is built.</div>
   </section>
 
   <section class="close rv"><h2>Need something your team runs every day?</h2><p>These started as ordinary operational problems: a booking book, an invoice pile, a workflow nobody could see end to end.</p><a class="btn bb" href="https://www.fiverr.com/brightstackco">Message on Fiverr</a></section>
@@ -251,6 +250,19 @@ function loom(el){
   }
   paint();
 }
+function ledger(el){
+  // A small taste of Ledger Pro: this month's budgets, where tapping a category adds a sample payment.
+  var cats=[['Software',26000,21300],['Marketing',22000,24500],['Contractors',60000,41000],['Rent and utilities',65000,61500]];
+  function rs(n){return 'Rs '+Math.round(n).toLocaleString('en-PK')}
+  function paint(){
+    var spent=cats.reduce(function(a,c){return a+c[2]},0),lim=cats.reduce(function(a,c){return a+c[1]},0);
+    el.innerHTML='<div class="kp" style="grid-template-columns:1fr 1fr"><div><b>'+rs(spent)+'</b><small>Spent this month</small></div><div><b>'+rs(lim-spent)+'</b><small>Left in budgets</small></div></div>'+
+    cats.map(function(c,i){var p=c[2]/c[1];return '<div class="tr" style="grid-template-columns:1fr 92px"><span>'+c[0]+'<br><small class="mono" style="color:'+(p>1?'#f87171':p>.85?'#fbbf24':'var(--muted)')+'">'+Math.round(p*100)+'% of '+rs(c[1])+'</small></span><button data-i="'+i+'" style="font:inherit;font-size:12px">+ Rs 2,500</button></div>'}).join('')+
+    '<p class="note">Tap to add a payment and watch the budget fill. The full app adds transactions, CSV import and export, savings goals and insights worked out from the data.</p>';
+    el.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){cats[b.dataset.i][2]+=2500;paint()}});
+  }
+  paint();
+}
 function kharcha(el){
   // Sample entries from Kharcha itself; amounts formatted the way Kharcha shows them (Rs 8,450.50).
   var whole=new Intl.NumberFormat('en-PK',{maximumFractionDigits:0}),paisa=new Intl.NumberFormat('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -272,7 +284,8 @@ var P=[
  {n:'Glow Studio',t:'Standard',tag:'scheduling · real logic',c:'#06b6d4',h:'booking-system-demo.html',d:'Salon booking with genuine availability logic: pick a date, see taken slots, book one, get a confirmation.',f:glow},
  {n:'Nexora',t:'Premium',tag:'flagship · live API',c:'#8b5cf6',h:'nexora-flagship-project.html',d:'Agency client platform with a rule-based client health engine, live currency API and its own design system.',f:nexora},
  {n:'Loom',t:'Premium',tag:'canvas · executable',c:'#f59e0b',h:'loom-workflow-builder.html',d:'Visual workflow builder: wire trigger, logic and action nodes, then run the chain with real branching.',f:loom},
- {n:'Kharcha',t:'Basic',tag:'single screen · PKR',c:'#10b981',h:'expense-tracker.html',d:'Expense and invoice tracker on a single screen: amounts in PKR, paid and unpaid status, filters and CSV export. Entries stay in your browser\'s local storage, and it works on a phone.',f:kharcha}];
+ {n:'Kharcha',t:'Basic',tag:'single screen · PKR',c:'#10b981',h:'expense-tracker.html',d:'Expense and invoice tracker on a single screen: amounts in PKR, paid and unpaid status, filters and CSV export. Entries stay in your browser\'s local storage, and it works on a phone.',f:kharcha},
+ {n:'Ledger Pro',t:'Basic',tag:'budgets · CSV · insights',c:'#22c55e',h:'ledger-pro/',d:'Business money tracker: transactions with search and filters, monthly budgets with forecasts, savings goals, CSV import and export, and insights worked out from the data. Saved in your browser.',f:ledger}];
 var tabs=$('tabs'),cur=-1;
 P.forEach(function(p,i){var b=document.createElement('button');b.className='tab';b.style.setProperty('--c',p.c);b.setAttribute('role','tab');
   b.innerHTML='<span class="t">'+p.t+'</span><b>'+p.n+'</b><small>'+p.tag+'</small>';b.onclick=function(){pick(i)};tabs.appendChild(b)});

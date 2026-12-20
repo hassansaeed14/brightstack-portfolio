@@ -11,6 +11,7 @@ const root = import.meta.dirname
 const pages = [
   ...readdirSync(root).filter(f => f.endsWith('.html')),
   'chai-khana/index.html',
+  'ledger-pro/index.html',
 ]
 
 export default defineConfig({
