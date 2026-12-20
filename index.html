@@ -100,6 +100,19 @@ spline-viewer{position:absolute;inset:0;width:100%;height:100%;display:none}
 .sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
 .sec-h h2{font-size:clamp(32px,4.2vw,56px);line-height:1.04;letter-spacing:-.04em;font-weight:800;max-width:600px}
 .sec-h p{max-width:360px;color:var(--muted);font-size:15px}
+.tech-wrap{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:20px;align-items:stretch}
+.avatar-stage{position:relative;border-radius:var(--r-lg);background:radial-gradient(ellipse at 50% 100%,rgba(0,229,255,.22),transparent 60%),var(--surface);border:1px solid var(--line);overflow:hidden}
+#avatarCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.avatar-img{position:absolute;left:50%;bottom:4%;height:92%;width:auto;transform:translateX(-50%)}
+.gl-avatar .avatar-img{visibility:hidden}
+.tech-stage{position:relative;height:min(560px,70vh);border:1px solid var(--line);border-radius:var(--r-lg);background:radial-gradient(ellipse at 50% 55%,rgba(0,229,255,.07),transparent 65%),var(--surface);overflow:hidden}
+#techCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.no-gl .tech-stage{display:none}
+.tech-tip{position:absolute;left:0;top:0;pointer-events:none;padding:6px 12px;border-radius:999px;background:rgba(5,9,16,.9);border:1px solid var(--c,var(--cyan));color:var(--text);font:600 12.5px 'JetBrains Mono',monospace;white-space:nowrap;opacity:0;transition:opacity .15s}
+.tech-tip.on{opacity:1}
+.tech-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0}
+.tech-list li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:500 12.5px 'JetBrains Mono',monospace}
+@media(max-width:768px){.tech-wrap{grid-template-columns:1fr}.avatar-stage{height:380px;border-radius:var(--r-md)}.tech-stage{height:520px;border-radius:var(--r-md)}}
 
 /* Bento collections */
 .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;perspective:1500px}
@@ -371,6 +384,15 @@ main{overflow-x:clip}
         <span class="p-arrow">↗</span>
       </a>
     </div>
+  </section>
+
+  <section class="section reveal" id="stack" aria-labelledby="stackTitle">
+    <div class="sec-h"><h2 id="stackTitle">The tools we build with.</h2><p>Our everyday stack, from Python models to WebGL. Move your cursor through it, or click to scatter it.</p></div>
+    <div class="tech-wrap">
+      <div class="avatar-stage"><canvas id="avatarCanvas" aria-hidden="true"></canvas><img class="avatar-img" src="avatar/avatar.webp" alt="Cartoon avatar of a BrightStack Co. developer" width="360" height="962" loading="lazy"></div>
+      <div class="tech-stage"><canvas id="techCanvas" aria-hidden="true"></canvas><div class="tech-tip" id="techTip" aria-hidden="true"></div></div>
+    </div>
+    <ul class="tech-list" aria-label="Our tech stack"><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Node.js</li><li>Three.js</li><li>Firebase</li><li>Tailwind CSS</li><li>Vite</li><li>PyTorch</li><li>Gemini</li><li>Figma</li><li>Git</li><li>HTML5</li><li>CSS</li><li>Qt (PyQt6)</li><li>scikit-learn</li></ul>
   </section>
 
   <section class="section reveal">
@@ -778,6 +800,15 @@ const afterLoad = fn => {
     near.observe(cv);
   });
 })();
+
+// The tech stack balls (src/home/techstack.js) load once that section is near the screen.
+if(hasWebGL){
+  const tc = document.getElementById('techCanvas');
+  afterLoad(() => { const near = new IntersectionObserver(es => { if(!es.some(e => e.isIntersecting)) return; near.disconnect();
+    import('./src/home/techstack.js').then(m => m.startTech({ canvas: tc, tip: document.getElementById('techTip'), reduce, lite })).catch(() => {});
+    import('./src/home/avatar.js').then(m => { m.startAvatar({ canvas: document.getElementById('avatarCanvas'), src: document.querySelector('.avatar-img').src, reduce, lite }); document.querySelector('.avatar-stage').classList.add('gl-avatar'); }).catch(() => {}); }, { rootMargin: '300px' });
+    near.observe(tc); });
+} else document.documentElement.classList.add('no-gl');
 
 // The background shapes (src/home/bg3d.js and three.js) load after the page has loaded, when the browser is idle.
 if(hasWebGL) afterLoad(() => import('./src/home/bg3d.js').then(m => m.startBackground({ canvas: document.getElementById('bg3d'), input: sceneInput, reduce, lite })).catch(() => {}));
