@@ -223,7 +223,7 @@
     <div class="trace-panel" id="tracePanel">
       <div class="trace-head">
         <div class="trace-head-left"><div class="trace-dot"></div><div class="trace-title">agent_execution_trace.log</div></div>
-        <div class="trace-metrics" id="traceMetrics">Latency: -- | Tokens: --</div>
+        <div class="trace-metrics" id="traceMetrics">Time: --</div>
       </div>
       <div class="trace-body" id="traceBody"></div>
     </div>
@@ -526,8 +526,9 @@ function composeAnswer(query, results){
   return parts.join(' ') + ' Anything else I can sort out?';
 }
 
-async function callClaudeWithTools(msgList){
-  await new Promise(r => setTimeout(r, 300 + Math.random() * 200));
+// Simulated agent: plans tool calls with keyword rules. No AI model is called; the pause shows each step.
+async function scriptedAgentStep(msgList){
+  await new Promise(r => setTimeout(r, 400));
   const query = msgList[0].content;
   const alreadyRan = msgList.some(m => Array.isArray(m.content) && m.content.some(b => b.type === 'tool_result'));
 
@@ -580,7 +581,7 @@ async function runAgent(){
   try{
     while(iterations < 6){
       iterations++;
-      const data = await callClaudeWithTools(msgList);
+      const data = await scriptedAgentStep(msgList);
       const content = data.content || [];
       const toolUseBlocks = content.filter(b => b.type === 'tool_use');
       const textBlocks = content.filter(b => b.type === 'text');
@@ -607,8 +608,7 @@ async function runAgent(){
     }
 
     const duration = (performance.now() - startTime).toFixed(0);
-    const tokenCount = Math.floor(180 + Math.random() * 90);
-    document.getElementById('traceMetrics').textContent = `Latency: ${duration}ms | Tokens: ${tokenCount}`;
+    document.getElementById('traceMetrics').textContent = `Time: ${duration}ms | Simulated agent, no AI model`;
 
     if(finalText){
       document.getElementById('finalAnswerBody').textContent = finalText;

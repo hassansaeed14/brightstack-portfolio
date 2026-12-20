@@ -216,8 +216,8 @@
 <main>
 <div class="view active" id="view-run">
   <div class="eyebrow">// Research assistant</div>
-  <h1>Four AI steps <span>working on one question</span>.</h1>
-  <p class="hero-desc">The steps run one after another. The Research agent gathers facts, the Strategy agent suggests a plan, the Risk agent looks for problems, and the Editor writes a short brief.</p>
+  <h1>Four agent steps <span>working on one question</span>.</h1>
+  <p class="hero-desc">The steps run one after another. The Research agent gathers facts, the Strategy agent suggests a plan, the Risk agent looks for problems, and the Editor writes a short brief. This is a simulation: each step's text comes from templates, so you can see how a multi-agent pipeline hands work along.</p>
 
   <div class="input-panel">
     <label>// Your question</label>
@@ -375,8 +375,9 @@
     return `[EXECUTIVE SYNTHESIS BRIEFING]\n\nObjective Evaluated: ${short}\n\n1. Executive Summary:\nComprehensive analysis confirms strong commercial alignment between strategic goals and operational capacity. The transition model yields positive expected value under controlled execution parameters.\n\n2. Key Operational Findings:\n- Research telemetry confirms a viable market window with manageable friction.\n- Strategy modeling projects sustained long-term efficiency gains.\n- Risk protocols successfully isolate downside financial exposure.\n\n3. Final Directive:\nAuthorize immediate deployment of Phase 1 pilot parameters with integrated telemetry monitoring.`;
   }
 
-  async function callClaude(msgList, system){
-    await new Promise(r => setTimeout(r, 550 + Math.random() * 300));
+  // Simulated agents: each step's text comes from templates in localAgent(). No AI model is called.
+  async function scriptedAgent(msgList, system){
+    await new Promise(r => setTimeout(r, 700));
     const last = msgList[msgList.length - 1];
     return localAgent(system || '', last ? last.content : '');
   }
@@ -421,22 +422,22 @@
 
     try{
       setNodeState('research', 'running');
-      researchOut = await callClaude([{role:'user', content: `Objective: "${question}"\n\nGather intelligence telemetry.`}], 'research analyst');
+      researchOut = await scriptedAgent([{role:'user', content: `Objective: "${question}"\n\nGather intelligence telemetry.`}], 'research analyst');
       setNodeState('research', 'done');
       addAgentCard('research', 'Agent 01 — Intelligence Gathering Telemetry', researchOut);
 
       setNodeState('strategy', 'running');
-      strategyOut = await callClaude([{role:'user', content: `Objective: "${question}"\n\nResearch:\n${researchOut}\n\nModel commercial vectors.`}], 'strategy consultant');
+      strategyOut = await scriptedAgent([{role:'user', content: `Objective: "${question}"\n\nResearch:\n${researchOut}\n\nModel commercial vectors.`}], 'strategy consultant');
       setNodeState('strategy', 'done');
       addAgentCard('strategy', 'Agent 02 — Commercial Vector Modeling', strategyOut);
 
       setNodeState('risk', 'running');
-      riskOut = await callClaude([{role:'user', content: `Objective: "${question}"\n\nStrategy:\n${strategyOut}\n\nStress-test edge cases.`}], 'risk reviewer');
+      riskOut = await scriptedAgent([{role:'user', content: `Objective: "${question}"\n\nStrategy:\n${strategyOut}\n\nStress-test edge cases.`}], 'risk reviewer');
       setNodeState('risk', 'done');
       addAgentCard('risk', 'Agent 03 — Vulnerability & Stress-Test Protocol', riskOut);
 
       setNodeState('editor', 'running');
-      editorOut = await callClaude([{role:'user', content: `Compile briefing. Objective: "${question}"\n\nResearch:\n${researchOut}\n\nStrategy:\n${strategyOut}\n\nRisk:\n${riskOut}`}], 'executive editor');
+      editorOut = await scriptedAgent([{role:'user', content: `Compile briefing. Objective: "${question}"\n\nResearch:\n${researchOut}\n\nStrategy:\n${strategyOut}\n\nRisk:\n${riskOut}`}], 'executive editor');
       setNodeState('editor', 'done');
 
       const reportEl = document.getElementById('finalReport');

@@ -180,11 +180,9 @@
     <!-- Toolbar Options -->
     <div class="toolbar">
       <div class="toolbar-group">
-        <span>Model:</span>
-        <select id="modelSelector" aria-label="Model">
-          <option value="reasoning-model">Reasoning Model</option>
-          <option value="fast-model">Fast Model</option>
-          <option value="local-model">Local Model</option>
+        <span>Agent:</span>
+        <select id="modelSelector" aria-label="Agent">
+          <option value="scripted demo">Scripted demo, no AI model</option>
         </select>
       </div>
       <div class="toolbar-group" style="color:var(--text-faint); font-size:12px;">
@@ -215,7 +213,7 @@
               <div class="stream-dot"></div>
               <div class="stream-title">agent_steps.log</div>
             </div>
-            <div style="font-size:11px; color:var(--text-faint); font-family:'JetBrains Mono';" id="tokenCounter">Tokens: 0 | Latency: 0ms</div>
+            <div style="font-size:11px; color:var(--text-faint); font-family:'JetBrains Mono';" id="tokenCounter">Steps: 0</div>
           </div>
           <div class="stream-body" id="streamBody">
             <div class="stream-empty" id="streamEmpty">Run the agent to see each step, what it looked up and what it found.</div>
@@ -414,22 +412,20 @@
     document.getElementById('runLabel').textContent = 'Orchestrating Swarm...';
     document.getElementById('streamBody').innerHTML = '<div class="stream-empty" id="streamEmpty" style="display:none;"></div>';
     document.getElementById('outcomeCard').classList.remove('show');
-    document.getElementById('tokenCounter').textContent = `Model: ${model} | Tokens: 0`;
+    document.getElementById('tokenCounter').textContent = `Steps: 0`;
 
-    addEntry('plan', 'Swarm Deployed', '◐', `Goal initialized using model engine: ${model}`);
+    addEntry('plan', 'Started', '◐', `Goal received. Running the scripted demo agent.`);
     window._stepCount = 0;
 
     let iterations = 0;
     let stepCount = 0;
-    let totalTokens = 142;
     let outcome = null;
 
     try {
       while(iterations < 6 && !outcome){
         iterations++;
         await new Promise(r => setTimeout(r, 600));
-        totalTokens += Math.floor(80 + Math.random() * 120);
-        document.getElementById('tokenCounter').textContent = `Tokens: ${totalTokens} | Latency: ~${(240 + stepCount * 45)}ms`;
+        document.getElementById('tokenCounter').textContent = `Steps: ${stepCount + 1}`;
 
         const parsed = vantagePlan(goal);
         if(parsed.reasoning) addEntry('plan', 'Sub-Agent Reasoning', '◐', parsed.reasoning);
@@ -458,12 +454,12 @@
         <div class="outcome-summary">${escapeHtml(outcome.summary || '')}</div>
         <div class="outcome-conf">
           <span>Confidence: <strong>${outcome.confidence}%</strong></span>
-          <span>Tokens Used: ${totalTokens}</span>
+          <span>Steps: ${stepCount + 1}</span>
           <span>Execution Time: ${(0.6 + stepCount * 0.35).toFixed(2)}s</span>
         </div>
       `;
 
-      missionLog.unshift({goal, outcome, steps: stepCount + 1, model, tokens: totalTokens});
+      missionLog.unshift({goal, outcome, steps: stepCount + 1, model});
     } catch(e){
       addEntry('escalate', 'System Exception', '⚠', e.message || 'Execution error encountered.');
     }
@@ -475,9 +471,9 @@
 
   function seedLog(){
     missionLog = [
-      {goal:"Investigate delayed order ORD-1077 and resolve for VIP customer", outcome:{resolved:true, confidence:96, escalate:false}, steps:4, model:"reasoning-model", tokens:512},
-      {goal:"Process incorrect color refund on ORD-1103 per return policy", outcome:{resolved:true, confidence:94, escalate:false}, steps:5, model:"fast-model", tokens:430},
-      {goal:"Audit order ORD-1042 fulfillment and verify inventory stock", outcome:{resolved:true, confidence:98, escalate:false}, steps:3, model:"local-model", tokens:385}
+      {goal:"Investigate delayed order ORD-1077 and resolve for VIP customer", outcome:{resolved:true, confidence:96, escalate:false}, steps:4, model:"scripted demo"},
+      {goal:"Process incorrect color refund on ORD-1103 per return policy", outcome:{resolved:true, confidence:94, escalate:false}, steps:5, model:"scripted demo"},
+      {goal:"Audit order ORD-1042 fulfillment and verify inventory stock", outcome:{resolved:true, confidence:98, escalate:false}, steps:3, model:"scripted demo"}
     ];
   }
 
@@ -501,7 +497,7 @@
         <td class="run-goal">${escapeHtml(m.goal)}</td>
         <td><span class="pill ${m.outcome.escalate ? 'escalated':'resolved'}">${m.outcome.escalate ? 'Escalated' : 'Resolved'}</span></td>
         <td style="font-family:'JetBrains Mono'; color:var(--text-faint);">${m.outcome.confidence}%</td>
-        <td style="font-family:'JetBrains Mono'; color:var(--text-faint);">${m.steps} (${m.model || 'fast-model'})</td>
+        <td style="font-family:'JetBrains Mono'; color:var(--text-faint);">${m.steps}</td>
       `;
       tbody.appendChild(tr);
     });
