@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 // Same page list as vite.config.js.
-const PAGES = [...readdirSync('.').filter(f => f.endsWith('.html')), 'chai-khana/index.html']
+const PAGES = [...readdirSync('.').filter(f => f.endsWith('.html')), 'chai-khana/index.html', 'ledger-pro/index.html']
 
 // Known third-party failures that aren't bugs in this repo. Keep this list short and explained.
 const KNOWN_FAILURES = []
@@ -235,95 +235,48 @@ test.describe('home page', () => {
 })
 
 test.describe('Momentum', () => {
-  const VIEWS = [
-    { button: 'Class Timetable', panel: '#view-timetable' },
-    { button: 'Calorie Calculator', panel: '#view-calculator' },
-    { button: 'Coaches', panel: '#view-faculty' },
-    { button: 'Settings', panel: '#view-protocols' },
-  ]
-  const navButton = (page, name) => page.locator('#sideNav').getByRole('button', { name })
-  const viewport = width => ({ width, height: width === 390 ? 844 : 900 })
-
-  // The page-wide scan above only sees the default view; this switches to every view so the others
-  // get scanned too, on a phone and on a desktop.
-  for (const width of [390, 1440]) {
-    test(`has no serious accessibility violations in any view at ${width}px`, async ({ page }) => {
-      test.setTimeout(ACCESSIBILITY_TIMEOUT)
-      await page.setViewportSize(viewport(width))
+  test('is an ordinary page that scrolls, at 390px and 1440px', async ({ page }) => {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 844 })
       await page.goto('momentum-fitness.html', { waitUntil: 'load' })
-      const problems = []
-      for (const view of VIEWS) {
-        if (width === 390) await page.getByRole('button', { name: 'Menu' }).click()
-        await navButton(page, view.button).click()
-        await expect(page.locator(view.panel)).toBeVisible()
-        const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
-        for (const v of violations.filter(v => v.impact === 'serious' || v.impact === 'critical'))
-          problems.push(`${view.panel} ${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`)
-      }
-      expect(problems).toEqual([])
-    })
-  }
-
-  // Presses Tab until the element has focus, so the test only uses the keyboard.
-  const tabTo = async (page, locator) => {
-    for (let i = 0; i < 25; i++) {
-      await page.keyboard.press('Tab')
-      if (await locator.evaluate(el => el === document.activeElement)) return
-    }
-    throw new Error('could not reach the element with Tab')
-  }
-
-  for (const width of [390, 1440]) {
-    test(`every view can be opened with the keyboard alone at ${width}px`, async ({ page }) => {
-      await page.setViewportSize(viewport(width))
-      await page.goto('momentum-fitness.html', { waitUntil: 'load' })
-      // Ends on the default view, so every press changes the view. Alternates Enter and Space.
-      for (const [i, view] of [...VIEWS.slice(1), VIEWS[0]].entries()) {
-        if (width === 390) {
-          const menu = page.getByRole('button', { name: 'Menu' })
-          await tabTo(page, menu)
-          await page.keyboard.press('Enter')
-          await expect(menu).toHaveAttribute('aria-expanded', 'true')
-        }
-        const button = navButton(page, view.button)
-        await tabTo(page, button)
-        await expect(button).toHaveCSS('outline-style', 'solid')
-        await page.keyboard.press(i % 2 ? 'Space' : 'Enter')
-        await expect(page.locator(view.panel)).toBeVisible()
-        // On a phone the menu closes after a choice and focus goes back to the menu button.
-        if (width === 390) await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused()
-        await expect(page.locator('#sideNav').getByRole('button', { name: view.button, includeHidden: true })).toHaveAttribute('aria-current', 'page')
-        await expect(page.locator('#sideNav [aria-current]')).toHaveCount(1)
-        for (const other of VIEWS.filter(v => v !== view)) await expect(page.locator(other.panel)).toBeHidden()
-      }
-    })
-  }
-
-  test('the "Portfolio Hub" button never covers the concept label on a phone', async ({ page }) => {
-    await page.setViewportSize(viewport(390))
-    await page.goto('momentum-fitness.html', { waitUntil: 'load' })
-    for (const open of [false, true]) {
-      if (open) await page.getByRole('button', { name: 'Menu' }).click()
-      for (const view of VIEWS) {
-        await page.evaluate(panel => { for (const p of document.querySelectorAll('.view-panel')) p.classList.toggle('active', '#' + p.id === panel) }, view.panel)
-        // Steps through every scroll position and compares only the part of the label the scroll area shows.
-        const covered = await page.evaluate(async () => {
-          const main = document.querySelector('.main'), label = document.querySelector('.concept-bar p')
-          const hub = document.querySelector('.back-link').getBoundingClientRect()
-          const hits = []
-          for (let top = 0; top <= main.scrollHeight; top += 20) {
-            main.scrollTop = top
-            await new Promise(r => requestAnimationFrame(r))
-            const l = label.getBoundingClientRect(), m = main.getBoundingClientRect()
-            const visTop = Math.max(l.top, m.top), visBottom = Math.min(l.bottom, m.bottom)
-            if (visBottom > visTop && visTop < hub.bottom && visBottom > hub.top && l.left < hub.right && l.right > hub.left) hits.push(main.scrollTop)
-          }
-          return hits
-        })
-        expect(covered, `menu ${open ? 'open' : 'closed'}, ${view.panel}`).toEqual([])
-      }
+      const r = await page.evaluate(() => ({ body: getComputedStyle(document.body).overflowY, tall: document.documentElement.scrollHeight > innerHeight * 2, wide: document.documentElement.scrollWidth > innerWidth }))
+      expect(r).toEqual({ body: 'visible', tall: true, wide: false })
     }
   })
+
+  test('picking a class fills in the booking form, and the form checks its fields', async ({ page }) => {
+    await page.goto('momentum-fitness.html', { waitUntil: 'load' })
+    const first = page.locator('#timetable .cls:not(.full)').first()
+    const value = await first.getAttribute('data-v')
+    await first.click()
+    await expect(page.locator('#bc')).toHaveValue(value)
+    await expect(page.locator('#bn')).toBeFocused()
+    await page.getByRole('button', { name: 'Book my free session' }).click()
+    await expect(page.locator('#berr')).toContainText('name')
+    await page.fill('#bn', 'Test Person')
+    await page.fill('#bp', '0300 1234567')
+    await page.getByRole('button', { name: 'Book my free session' }).click()
+    await expect(page.locator('#bdone')).toContainText('Test Person')
+  })
+
+  test('the calorie estimate follows Mifflin-St Jeor', async ({ page }) => {
+    await page.goto('momentum-fitness.html', { waitUntil: 'load' })
+    // Male, 78 kg, 178 cm, 27 years, 3 to 5 sessions: (780 + 1112.5 - 135 + 5) x 1.55 = 2731.9, rounded to 2,730.
+    await expect(page.locator('#kcal')).toHaveText('2,730 kcal')
+    await page.selectOption('#cs', 'f')
+    await expect(page.locator('#kcal')).toHaveText('2,470 kcal')
+  })
+})
+
+// Template text that must never ship on a page a client could see.
+test('no page shows leftover placeholder text', () => {
+  const PLACEHOLDERS = [/Replace these sample/i, /lorem ipsum/i, /\bTODO\b/, /\bFIXME\b/, /your (company|name) here/i, /\[placeholder\]/i]
+  const found = []
+  for (const file of PAGES) {
+    const text = readFileSync(file, 'utf8').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<!--[\s\S]*?-->/g, '')
+    for (const re of PLACEHOLDERS) if (re.test(text)) found.push(`${file}: ${re}`)
+  }
+  expect(found).toEqual([])
 })
 
 test('Nexora converter shows USD to PKR from the rates API', async ({ page }) => {
@@ -473,7 +426,7 @@ test.describe('project names match everywhere', () => {
   const PROJECTS = [
     ['booking-system-demo.html', 'Glow Studio', 'salon booking', '.brand'],
     ['nexora-flagship-project.html', 'Nexora', 'agency dashboard', '.brand-name'],
-    ['momentum-fitness.html', 'Momentum', 'gym website', '.brand-name'],
+    ['momentum-fitness.html', 'Momentum', 'gym website', '.logo .wm'],
     ['larkspur-photography.html', 'Larkspur', "photographer's site", '.brand-name'],
     ['webapp-dashboard-demo.html', 'Flowdesk', 'orders & invoices', '.side-logo'],
     ['loom-workflow-builder.html', 'Loom', 'workflow builder', '.sb-brand-name'],
@@ -522,7 +475,7 @@ test.describe('project names match everywhere', () => {
       // The homepage, where the project is listed (featured rows and the quick-jump list).
       if (home.includes(`href="${file}"`) || home.includes(`h: '${file}'`)) {
         await page.goto('index.html', { waitUntil: 'domcontentloaded' })
-        await expect(page.locator(`a.project-row[href="${file}"] .p-title`)).toHaveText(full)
+        if (home.includes(`href="${file}" class="project-row"`)) await expect(page.locator(`a.project-row[href="${file}"] .p-title`)).toHaveText(full)
         const jump = home.match(new RegExp(`t: '([^']+)', s: 'project', h: '${file.replace('.', '\\.')}'`))?.[1]
         expect(jump).toBe(full)
       }

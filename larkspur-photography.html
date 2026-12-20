@@ -16,137 +16,80 @@
 <meta name="twitter:title" content="Larkspur · photographer's site">
 <meta name="twitter:image" content="https://hassansaeed14.github.io/brightstack-portfolio/og-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #090605;
-    --surface: rgba(20, 14, 12, 0.9);
-    --surface-raised: rgba(30, 22, 19, 0.95);
-    --line: rgba(217, 119, 6, 0.25);
-    --border-hover: rgba(251, 191, 36, 0.7);
-    
-    --ink: #fef3c7;
-    --muted: #d1d5db;
-    --faint: #6b7280;
-    
-    --amber: #fbbf24;
-    --amber-dim: rgba(251, 191, 36, 0.15);
-    --terracotta: #d97706;
-    --terracotta-dim: rgba(217, 119, 6, 0.15);
-    --espresso: #1c1412;
-    
-    --radius: 24px;
-    --shadow: 0 40px 100px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255,255,255,0.06);
-  }
-
+  :root { --paper: #f4f2ee; --ink: #1a1917; --muted: #5f5b55; --line: #d9d4cc; --accent: #7a5a2e; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  
-  body {
-    background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif;
-    min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased;
-    background-image: 
-      radial-gradient(circle at 10% 10%, rgba(217,119,6,0.09), transparent 45%),
-      radial-gradient(circle at 90% 90%, rgba(251,191,36,0.07), transparent 45%),
-      var(--bg);
-  }
-
-  .grain {
-    position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: 0.18;
-    background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 3px);
-  }
-
-  header {
-    display: flex; justify-content: space-between; align-items: center; padding: 22px 36px;
-    max-width: 1280px; margin: 0 auto; border-bottom: 1px solid var(--line);
-    background: rgba(9,6,5,0.88); backdrop-filter: blur(16px); position: sticky; top: 0; z-index: 20;
-  }
-  .brand { display: flex; align-items: center; gap: 14px; }
-  .brand-mark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, var(--terracotta), var(--amber)); box-shadow: 0 0 20px rgba(217,119,6,0.4); }
-  .brand-name { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 24px; color: #fff; letter-spacing: 0.02em; }
-  .brand-sub { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; font-family: 'JetBrains Mono', monospace; }
-  
-  .nav-links { display: flex; gap: 24px; align-items: center; }
-  .nav-link { font-size: 13px; color: var(--muted); text-decoration: none; font-family: 'JetBrains Mono', monospace; transition: color 0.2s; text-transform: uppercase; letter-spacing: 1px; }
-  .nav-link:hover { color: var(--amber); }
-
-  .wrap { max-width: 1280px; margin: 0 auto; padding: 60px 24px 100px; }
-
-  /* Hero Section */
-  .hero { text-align: center; max-width: 820px; margin: 0 auto 60px; }
-  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); font-weight: 700; background: var(--amber-dim); padding: 6px 18px; border-radius: 20px; display: inline-block; border: 1px solid rgba(251,191,36,0.3); margin-bottom: 24px; }
-  h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 6.5vw, 72px); line-height: 1.05; margin: 0 0 20px; font-weight: 700; color: #fff; }
-  h1 em { font-style: italic; color: var(--amber); font-weight: 400; text-shadow: 0 0 30px rgba(251,191,36,0.3); }
-  .hero-desc { color: var(--muted); font-size: 17.5px; line-height: 1.8; max-width: 640px; margin: 0 auto 36px; }
-  
-  .btn-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-  .btn-primary { background: var(--amber); color: var(--bg); padding: 14px 32px; border-radius: 12px; font-weight: 800; font-size: 14px; text-decoration: none; cursor: pointer; transition: all 0.2s; box-shadow: 0 0 25px rgba(251,191,36,0.4); font-family: 'Plus Jakarta Sans', sans-serif; border: none; }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 35px rgba(251,191,36,0.6); }
-  .btn-secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line); padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; backdrop-filter: blur(10px); transition: all 0.2s; }
-  .btn-secondary:hover { border-color: var(--amber); color: #fff; }
-
-  /* Interactive Gallery Filter */
-  .gallery-controls { display: flex; justify-content: center; gap: 10px; margin-bottom: 36px; flex-wrap: wrap; }
-  .filter-btn { background: var(--surface); border: 1px solid var(--line); color: var(--muted); padding: 8px 18px; border-radius: 30px; font-size: 12.5px; font-family: 'JetBrains Mono', monospace; cursor: pointer; transition: all 0.2s; text-transform: uppercase; letter-spacing: 1px; }
-  .filter-btn.active, .filter-btn:hover { background: var(--amber); color: var(--bg); border-color: var(--amber); font-weight: 700; box-shadow: 0 0 15px rgba(251,191,36,0.3); }
-
-  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-bottom: 80px; }
-  .gallery-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: all 0.3s cubic-bezier(.2,.8,.2,1); box-shadow: 0 15px 40px rgba(0,0,0,0.6); position: relative; }
-  .gallery-item:hover { transform: translateY(-6px); border-color: var(--amber); box-shadow: 0 25px 60px rgba(217,119,6,0.25); }
-  .gallery-img { height: 340px; background-size: cover; background-position: center; filter: grayscale(20%) contrast(105%); transition: filter 0.3s, transform 0.5s; }
-  .gallery-item:hover .gallery-img { filter: grayscale(0%) contrast(100%); transform: scale(1.03); }
-  .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(9,6,5,0.92) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; }
-  .gallery-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 4px; }
-  .gallery-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--amber); }
-
-  /* Interactive Commission & Package Estimator */
-  .estimator-container { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 50px; margin-bottom: 80px; backdrop-filter: blur(20px); box-shadow: var(--shadow); align-items: start; }
-  @media(max-width: 900px){ .estimator-container { grid-template-columns: 1fr; } }
-  
-  .estimator-form h2 { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 700; margin: 0 0 8px; color: #fff; }
-  .estimator-form p.sub { color: var(--muted); font-size: 13.5px; margin-bottom: 28px; font-family: 'JetBrains Mono', monospace; }
-  
-  .est-group { margin-bottom: 20px; }
-  .est-group label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 8px; font-weight: 700; }
-  .est-group input[type="range"] { width: 100%; accent-color: var(--amber); cursor: pointer; }
-  .est-val { color: var(--amber); font-family: 'JetBrains Mono', monospace; font-weight: 700; float: right; }
-  
-  .est-summary { background: var(--surface-raised); border: 1px solid var(--line); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
-  .est-summary h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 16px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
-  .est-line { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; }
-  .est-line span:last-child { color: #fff; font-weight: 700; }
-  .est-total-box { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
-  .est-total-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; color: var(--amber); letter-spacing: 1px; }
-  .est-total-price { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; color: #fff; }
-
-  /* About Studio Grid */
-  .about-grid { display: grid; grid-template-columns: 340px 1fr; gap: 50px; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 50px; margin-bottom: 80px; align-items: center; backdrop-filter: blur(20px); box-shadow: var(--shadow); }
-  @media(max-width: 850px){ .about-grid { grid-template-columns: 1fr; } }
-  .about-portrait { width: 100%; height: 400px; border-radius: 18px; background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center; border: 1px solid var(--line); }
-  .about-content h2 { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 700; margin: 0 0 16px; color: #fff; }
-  .about-content p { color: var(--muted); font-size: 16px; line-height: 1.8; margin-bottom: 20px; }
-
-  footer { margin-top: 80px; padding-top: 30px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); max-width: 1280px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; }
-  footer a { color: var(--amber); text-decoration: none; font-weight: 700; }
-
-  /* Lightbox Modal */
-  .lightbox { position: fixed; inset: 0; background: rgba(9,6,5,0.97); z-index: 50; display: none; align-items: center; justify-content: center; padding: 40px; backdrop-filter: blur(20px); flex-direction: column; }
-  .lightbox.show { display: flex; }
-  .lightbox-content { display: flex; flex-direction: column; align-items: center; max-width: 90vw; }
-  .lightbox img { max-width: 85vw; max-height: 75vh; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 40px 100px rgba(0,0,0,0.9); object-fit: contain; }
-  .lightbox-exif { margin-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--amber); background: var(--surface); padding: 10px 20px; border-radius: 10px; border: 1px solid var(--line); text-align: center; }
-  .lightbox-close { position: absolute; top: 30px; right: 30px; background: var(--surface-raised); border: 1px solid var(--line); color: #fff; width: 44px; height: 44px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: border-color 0.2s; }
-  .lightbox-close:hover { border-color: var(--amber); color: var(--amber); }
-/* Small screens: keep content within the viewport. */
-@media (max-width: 600px) {
-  header { flex-wrap: wrap; row-gap: 12px; }
-  .nav-links { flex-wrap: wrap; gap: 14px; }
-}
-  .concept-bar { margin-top: 40px; background: var(--espresso); border-top: 1px solid var(--line); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.6; text-align: center; padding: 12px 16px; }
+  body { background: var(--paper); color: var(--ink); font-family: 'Karla', system-ui, sans-serif; font-size: 16px; line-height: 1.6; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .grain { display: none; }
+  header { max-width: 1280px; margin: 0 auto; padding: 24px 32px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { display: none; }
+  .brand-name { font-family: 'Newsreader', serif; font-size: 26px; letter-spacing: .02em; }
+  .brand-sub { display: none; }
+  .nav-links { display: flex; gap: 26px; flex-wrap: wrap; }
+  .nav-link { text-decoration: none; font-size: 15px; color: var(--muted); }
+  .nav-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .hero { padding: 64px 0 56px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
+  .eyebrow { display: none; }
+  h1 { font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(40px, 6vw, 84px); line-height: 1.02; letter-spacing: -.01em; grid-column: 1; }
+  h1 em { font-style: italic; }
+  .hero-desc { color: var(--muted); font-size: 17px; max-width: 42ch; grid-column: 2; }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; grid-column: 2; }
+  .btn-primary { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; border: 0; padding: 13px 22px; font: 700 15px 'Karla', sans-serif; cursor: pointer; }
+  .btn-primary:hover { background: #3a3733; }
+  .btn-secondary { display: inline-block; color: var(--ink); text-decoration: none; padding: 12px 21px; border: 1px solid var(--ink); font-weight: 700; font-size: 15px; }
+  .btn-secondary:hover { background: #e9e5de; }
+  .gallery-controls { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .filter-btn { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 0; margin-bottom: -1px; font: 15px 'Karla', sans-serif; color: var(--muted); cursor: pointer; }
+  .filter-btn.active, .filter-btn:hover { color: var(--ink); border-bottom-color: var(--ink); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .gallery-item { cursor: zoom-in; }
+  .gallery-item:hover { }
+  .gallery-img { aspect-ratio: 4 / 5; background-size: cover; background-position: center; background-color: #ddd8cf; }
+  .gallery-item:hover .gallery-img { filter: brightness(.94); }
+  .gallery-overlay { padding: 10px 0 0; }
+  .gallery-title { font-family: 'Newsreader', serif; font-size: 19px; }
+  .gallery-meta { font-size: 14px; color: var(--muted); }
+  .estimator-container { margin: 96px 0; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; border-top: 1px solid var(--line); padding-top: 48px; }
+  @media (max-width: 900px) { .estimator-container { grid-template-columns: 1fr; } }
+  .estimator-form h2, .about-content h2 { font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; }
+  .estimator-form p.sub { color: var(--muted); margin: 8px 0 28px; }
+  .est-group { margin-bottom: 26px; }
+  .est-group label { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; margin-bottom: 10px; flex-wrap: wrap; }
+  .est-group input[type="range"] { width: 100%; accent-color: var(--ink); }
+  .est-group select { width: 100%; border: 1px solid var(--line); background: #fff; padding: 11px 12px; font: 15px 'Karla', sans-serif; color: var(--ink); }
+  .est-val { font-weight: 400; color: var(--muted); }
+  .est-summary { background: #fff; border: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .est-summary h3 { font-family: 'Newsreader', serif; font-weight: 400; font-size: 26px; margin-bottom: 12px; }
+  .est-line { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #eee9e1; color: var(--muted); }
+  .est-line span:last-child { color: var(--ink); font-weight: 700; }
+  .est-total-box { display: flex; justify-content: space-between; align-items: baseline; }
+  .est-total-label { font-weight: 700; }
+  .est-total-price { font-family: 'Newsreader', serif; font-size: 44px; }
+  .est-note { font-size: 14px; color: var(--muted); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: center; margin-bottom: 96px; border-top: 1px solid var(--line); padding-top: 48px; }
+  @media (max-width: 850px) { .about-grid { grid-template-columns: 1fr; } .hero { grid-template-columns: 1fr; } .hero-desc, .btn-row, h1 { grid-column: 1; } }
+  .about-portrait { aspect-ratio: 4 / 5; background: #ddd8cf url('https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=900&q=80') center / cover; }
+  .about-content p { color: var(--muted); margin: 14px 0; max-width: 52ch; font-size: 17px; }
+  footer { max-width: 1280px; margin: 0 auto; padding: 28px 32px 90px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+  .lightbox { position: fixed; inset: 0; background: rgba(20,19,17,.92); display: none; place-items: center; z-index: 50; padding: 24px; }
+  .lightbox.show { display: grid; }
+  .lightbox-content { max-width: 1100px; width: 100%; }
+  .lightbox img { width: 100%; max-height: 80vh; object-fit: contain; }
+  .lightbox-exif { color: #d8d2c8; font-size: 14px; margin-top: 10px; }
+  .lightbox-close { position: absolute; top: 18px; right: 22px; background: none; border: 0; color: #fff; font-size: 26px; cursor: pointer; width: 44px; height: 44px; }
+  .lightbox-close:hover { color: #d8d2c8; }
+  @media (max-width: 760px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+  @media (max-width: 600px) { header { padding: 18px 20px; } .wrap { padding: 0 20px; } .nav-links { gap: 16px; } .hero { padding: 36px 0; } }
+  .concept-bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--ink); color: var(--paper); font-size: 13.5px; text-align: center; padding: 9px 16px; z-index: 40; }
 </style>
 <meta name="description" content="Browse a photographer's portfolio and estimate the cost of a shoot. A concept website by BrightStack Co.">
 </head>
 <body>
-<div class="grain"></div>
 
 <header>
   <div class="brand">
@@ -159,7 +102,7 @@
     <a href="#gallery" class="nav-link">Archive</a>
     <a href="#estimator" class="nav-link">Estimator</a>
     <a href="#about" class="nav-link">Philosophy</a>
-    <a href="index.html" class="nav-link" style="color:var(--amber);">← Portfolio Hub</a>
+    <a href="index.html" class="nav-link">← Portfolio Hub</a>
   </div>
 </header>
 
@@ -167,12 +110,11 @@
 
   <!-- Hero Section -->
   <section class="hero">
-    <div class="eyebrow">// Portrait, wedding and editorial photography</div>
     <h1>Photographs that endure, <em>timeless</em> in every frame.</h1>
     <p class="hero-desc">Natural light portraits, architecture and quiet documentary coverage. Sessions are unhurried. Based in Mansehra, available worldwide.</p>
     <div class="btn-row">
-      <a href="#estimator" class="btn-primary">Estimate a Shoot</a>
-      <a href="#gallery" class="btn-secondary">See the Work</a>
+      <a href="#estimator" class="btn-primary">Estimate a shoot</a>
+      <a href="#gallery" class="btn-secondary">See the work</a>
     </div>
   </section>
 
@@ -192,7 +134,7 @@
         <div class="gallery-img" style="background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85')"></div>
         <div class="gallery-overlay">
           <div class="gallery-title">Sora Lin — Tokyo Session</div>
-          <div class="gallery-meta">// Portrait · Natural Light</div>
+          <div class="gallery-meta">Portrait · Natural Light</div>
         </div>
       </div>
 
@@ -200,7 +142,7 @@
         <div class="gallery-img" style="background-image:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=85')"></div>
         <div class="gallery-overlay">
           <div class="gallery-title">Aethel Editorial Series</div>
-          <div class="gallery-meta">// Editorial · Berlin</div>
+          <div class="gallery-meta">Editorial · Berlin</div>
         </div>
       </div>
 
@@ -208,7 +150,7 @@
         <div class="gallery-img" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85')"></div>
         <div class="gallery-overlay">
           <div class="gallery-title">Minimalist Spatial Form</div>
-          <div class="gallery-meta">// Architecture · Zurich</div>
+          <div class="gallery-meta">Architecture · Zurich</div>
         </div>
       </div>
 
@@ -216,7 +158,7 @@
         <div class="gallery-img" style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85')"></div>
         <div class="gallery-overlay">
           <div class="gallery-title">Highlands Ceremony</div>
-          <div class="gallery-meta">// Wedding · Scotland</div>
+          <div class="gallery-meta">Wedding · Scotland</div>
         </div>
       </div>
 
@@ -224,7 +166,7 @@
         <div class="gallery-img" style="background-image:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85')"></div>
         <div class="gallery-overlay">
           <div class="gallery-title">Alistair Vance Study</div>
-          <div class="gallery-meta">// Portrait · Analog Monotone</div>
+          <div class="gallery-meta">Portrait · Analog Monotone</div>
         </div>
       </div>
 
@@ -232,7 +174,7 @@
         <div class="gallery-img" style="background-image:url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=85')"></div>
         <div class="gallery-overlay">
           <div class="gallery-title">Golden Hour Study</div>
-          <div class="gallery-meta">// Editorial · Mansehra</div>
+          <div class="gallery-meta">Editorial · Mansehra</div>
         </div>
       </div>
 
@@ -243,7 +185,7 @@
   <section class="estimator-container" id="estimator">
     <div class="estimator-form">
       <h2>Price Estimator</h2>
-      <p class="sub">// Pick the hours, the files and any prints to see a rough price</p>
+      <p class="sub">Pick the hours, the files and any prints to see a rough price.</p>
 
       <div class="est-group">
         <label for="hoursRange">Session Duration (Hours): <span class="est-val" id="hoursVal">2 Hours</span></label>
@@ -252,7 +194,7 @@
 
       <div class="est-group">
         <label for="tierSelect">Files Package: <span class="est-val" id="tierVal">Standard Digital Archive</span></label>
-        <select id="tierSelect" onchange="calculateEstimate()" style="width:100%; background:rgba(0,0,0,0.4); border:1px solid var(--line); border-radius:12px; padding:12px 16px; color:#fff; font-family:'Plus Jakarta Sans', sans-serif; font-size:14px; outline:none;">
+        <select id="tierSelect" onchange="calculateEstimate()">
           <option value="350">Standard Digital Archive (35 High-Res Edits)</option>
           <option value="650">Extended Cinematic Package (75 Edits + Raw Set)</option>
           <option value="1200">Full Archival Luxury Box (Handmade Leather Book + All Files)</option>
@@ -261,7 +203,7 @@
 
       <div class="est-group">
         <label for="printSelect">Fine Art Prints Add-on: <span class="est-val" id="printsVal">None</span></label>
-        <select id="printSelect" onchange="calculateEstimate()" style="width:100%; background:rgba(0,0,0,0.4); border:1px solid var(--line); border-radius:12px; padding:12px 16px; color:#fff; font-family:'Plus Jakarta Sans', sans-serif; font-size:14px; outline:none;">
+        <select id="printSelect" onchange="calculateEstimate()">
           <option value="0">No Physical Prints</option>
           <option value="150">Museum-Grade Cotton Rag Print Set (5 Prints)</option>
           <option value="350">Master Exhibition Box (15 Fine Art Prints)</option>
@@ -282,7 +224,8 @@
         </div>
         <div class="est-total-price" id="sumTotal">$850</div>
       </div>
-      <button class="btn-primary" style="width:100%; margin-top:20px;" onclick="alert('Commission configuration saved! Connecting to secure booking gateway...')">Ask About Dates</button>
+      <a class="btn-primary" id="askDates" style="text-align:center" href="mailto:hello@larkspur.example?subject=Shoot%20enquiry">Ask about dates</a>
+      <p class="est-note">Opens an email with this estimate filled in. Larkspur is a demo studio, so the address is a placeholder.</p>
     </div>
   </section>
 
@@ -293,7 +236,7 @@
       <h2>One photographer, no rush.</h2>
       <p>Every session is unhurried, so there is time for good light and for you to relax.</p>
       <p>You get contact sheets within 48 hours and pick your favourites. Then they are colour graded and retouched.</p>
-      <a href="#estimator" class="btn-primary" style="display:inline-block; margin-top:10px;">Inquire About Availability</a>
+      <a href="#estimator" class="btn-primary" style="display:inline-block; margin-top:10px;">Ask about availability</a>
     </div>
   </section>
 
@@ -309,25 +252,13 @@
 
 <!-- Lightbox Modal with EXIF Data -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close">✕</button>
+  <button class="lightbox-close" aria-label="Close photo">✕</button>
   <div class="lightbox-content" onclick="event.stopPropagation()">
     <img id="lightboxImg" src="" alt="Enlarged photo">
-    <div class="lightbox-exif" id="lightboxExif">// Camera settings: loading...</div>
+    <div class="lightbox-exif" id="lightboxExif"></div>
   </div>
 </div>
 
-<!-- 3D Card Tilt Effect (bundled from npm; skipped when the visitor prefers reduced motion) -->
-<script type="module">
-  import VanillaTilt from 'vanilla-tilt';
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    VanillaTilt.init(document.querySelectorAll(".gallery-item, .about-grid, .estimator-container"), {
-      max: 1.5,
-      speed: 400,
-      glare: true,
-      "max-glare": 0.03,
-    });
-  }
-</script>
 <script>
   function filterGallery(category, e){
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -349,7 +280,7 @@
     const exifBox = document.getElementById('lightboxExif');
     
     img.src = url;
-    exifBox.textContent = `// ${title} — ${exif}`;
+    exifBox.textContent = `${title}. ${exif}`;
     lb.classList.add('show');
   }
 
@@ -377,6 +308,7 @@
     document.getElementById('sumTier').textContent = `$${tier}`;
     document.getElementById('sumPrints').textContent = `$${prints}`;
     document.getElementById('sumTotal').textContent = `$${total}`;
+    document.getElementById('askDates').href = 'mailto:hello@larkspur.example?subject=' + encodeURIComponent('Shoot enquiry') + '&body=' + encodeURIComponent(`Hi Larkspur,\n\nI would like to ask about dates for a ${hours}-hour session with ${tierText.trim()}${prints ? ' and ' + printText.trim() : ''}. The estimate came to $${total}.\n\nThanks`);
   }
 
   calculateEstimate();

@@ -6,128 +6,95 @@
 <title>Momentum · gym website | BrightStack Co.</title>
 <link rel="canonical" href="https://hassansaeed14.github.io/brightstack-portfolio/momentum-fitness.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #010307;
-    --surface: rgba(10, 16, 28, 0.9);
-    --surface-raised: rgba(18, 27, 46, 0.95);
-    --line: rgba(0, 229, 255, 0.22);
-    --cyan: #00e5ff;
-    --emerald: #00f5d4;
-    --orchid: #d946ef;
-    --amber: #ffb703;
-    --ink: #f8fafc;
-    --muted: #8b9bb4;
-    --radius: 20px;
-    --shadow: 0 40px 100px rgba(0,0,0,0.95), inset 0 1px 0 rgba(255,255,255,0.08);
-  }
-
+  :root { --chalk: #f2f1ec; --iron: #151515; --steel: #5c5c58; --rule: #d6d4cc; --red: #d42a2a; --blue: #1f5fbf; --yellow: #f2b705; --green: #2f8f3a; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100vh; width: 100vw; overflow: hidden; font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); }
-
-  .scanline {
-    position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: 0.15;
-    background-image: repeating-linear-gradient(0deg, rgba(0,229,255,0.02) 0px, rgba(0,229,255,0.02) 1px, transparent 1px, transparent 3px);
-  }
-
-  .app { display: flex; height: 100vh; width: 100vw; }
-
-  /* Sidebar Navigation */
-  aside { width: 280px; flex-shrink: 0; background: rgba(2,4,8,0.98); border-right: 1px solid var(--line); display: flex; flex-direction: column; z-index: 10; backdrop-filter: blur(20px); }
-  .brand { padding: 24px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); }
-  .brand-mark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, var(--cyan), var(--emerald)); box-shadow: 0 0 25px rgba(0,229,255,0.4); }
-  .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; color: #fff; }
-  .brand-sub { font-size: 10px; color: var(--cyan); text-transform: uppercase; letter-spacing: 1.5px; font-family: 'JetBrains Mono', monospace; }
-
-  .nav-menu { padding: 20px 16px; display: flex; flex-direction: column; gap: 6px; }
-  .nav-item { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.2s; text-decoration: none; border: 1px solid transparent; font-family: 'JetBrains Mono', monospace; }
-  .nav-item:hover, .nav-item.active { background: var(--surface-raised); color: #fff; border-color: var(--line); }
-  button.nav-item { width: 100%; background: none; text-align: left; }
-  .nav-item:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; color: #fff; }
-
-  .user-stats { margin-top: auto; padding: 22px; border-top: 1px solid var(--line); background: rgba(0,0,0,0.4); }
-  .stat-row { display: flex; justify-content: space-between; font-size: 12px; font-family: 'JetBrains Mono', monospace; margin-bottom: 8px; color: var(--muted); }
-  .stat-row span:last-child { color: var(--emerald); font-weight: 700; }
-  .progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
-  .progress-fill { width: 92%; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--emerald)); border-radius: 3px; }
-
-  /* Main Workspace */
-  .main { flex: 1; display: flex; flex-direction: column; overflow-y: auto; background: var(--bg); }
-  header { height: 74px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: rgba(1,3,7,0.85); backdrop-filter: blur(18px); position: sticky; top: 0; z-index: 5; }
-  .page-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: #fff; }
-  .header-actions { display: flex; gap: 14px; align-items: center; }
-  .btn-primary { background: linear-gradient(135deg, var(--cyan), var(--emerald)); color: #010307; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; box-shadow: 0 0 25px rgba(0,229,255,0.4); transition: transform 0.2s; }
-  .btn-primary:hover { transform: translateY(-2px); }
-
-  .content-wrap { max-width: 1200px; margin: 0 auto; padding: 40px; width: 100%; }
-  .view-panel { display: none; }
-  .view-panel.active { display: block; }
-
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; backdrop-filter: blur(20px); box-shadow: var(--shadow); margin-bottom: 30px; }
-  .card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 6px; }
-  .card p.sub { font-size: 12.5px; color: var(--muted); margin-bottom: 24px; font-family: 'JetBrains Mono', monospace; }
-
-  /* Schedule Table */
-  .schedule-board { overflow-x: auto; }
-  .schedule-grid { display: grid; grid-template-columns: 80px repeat(7,1fr); gap: 4px; background: rgba(0,229,255,0.1); min-width: 800px; border-radius: 12px; overflow: hidden; }
-  .sched-cell { background: #040810; padding: 14px 10px; font-size: 12.5px; display: flex; align-items: center; justify-content: center; text-align: center; }
-  .sched-head { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11.5px; color: var(--cyan); text-transform: uppercase; background: rgba(8,14,26,0.9); }
-  .sched-time { font-family: 'JetBrains Mono', monospace; color: var(--muted); font-size: 11.5px; background: rgba(8,14,26,0.9); font-weight: 600; }
-  .sched-class { border-radius: 8px; padding: 10px 8px; font-size: 11.5px; font-weight: 700; color: #010307; width: 100%; cursor: pointer; transition: transform 0.2s; }
-  .sched-class:hover { transform: scale(1.04); }
-
-  /* Calculator Grid */
-  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-  @media(max-width: 850px){ .calc-grid { grid-template-columns: 1fr; } }
-  .field { margin-bottom: 18px; }
-  .field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
-  .field input, .field select { width: 100%; background: rgba(0,0,0,0.6); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; color: #fff; font-size: 14px; outline: none; font-family: 'JetBrains Mono', monospace; }
-  .field input:focus, .field select:focus { border-color: var(--cyan); box-shadow: 0 0 15px rgba(0,229,255,0.3); }
-
-  .result-box { background: var(--surface-raised); border: 1px solid var(--line); border-radius: 16px; padding: 24px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-  .result-num { font-size: 42px; font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--emerald); margin: 10px 0; }
-
-  /* Trainer Grid */
-  .trainer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  @media(max-width: 900px){ .trainer-grid { grid-template-columns: 1fr; } }
-  .trainer-card { background: var(--surface-raised); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
-  .trainer-avatar { width: 56px; height: 56px; border-radius: 14px; background: rgba(0,229,255,0.1); margin-bottom: 16px; border: 1px solid var(--cyan); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--cyan); font-weight: 800; font-family: 'JetBrains Mono', monospace; }
-  .trainer-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; color: #fff; }
-  .trainer-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cyan); text-transform: uppercase; margin-bottom: 10px; display: block; font-weight: 700; }
-  .trainer-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
-
-  /* Modal */
-  .modal-overlay { position: fixed; inset: 0; background: rgba(1,3,7,0.85); z-index: 50; display: none; align-items: center; justify-content: center; backdrop-filter: blur(20px); }
-  .modal-overlay.show { display: flex; }
-  .modal { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 38px; width: 440px; box-shadow: var(--shadow); position: relative; }
-  .modal h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px; }
-  .modal p { font-size: 13px; color: var(--muted); margin-bottom: 20px; font-family: 'JetBrains Mono', monospace; }
-
-  .back-link { position: fixed; bottom: 20px; left: 20px; background: var(--surface); color: #fff; border: 1px solid var(--line); padding: 11px 20px; border-radius: 10px; font-size: 12.5px; font-weight: 600; text-decoration: none; z-index: 99; backdrop-filter: blur(10px); font-family: 'JetBrains Mono', monospace; }
-  .back-link:hover { border-color: var(--cyan); }
-  .concept-bar { margin-top: auto; flex-shrink: 0; background: rgba(2,4,8,0.98); border-top: 1px solid var(--line); color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.6; text-align: center; padding: 12px 24px; }
-  /* Narrow screens: the sidebar becomes a compact top bar with a menu button, so the main area gets the full width. */
-  /* Desktop: keep the bottom of the sidebar clear for the fixed "Portfolio Hub" link, so it never covers sidebar text. */
-  @media (min-width: 901px) { aside { padding-bottom: 72px; } }
-  .nav-toggle { display: none; }
-  .schedule-board:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 12px; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--chalk); color: var(--iron); font-family: 'Archivo', system-ui, sans-serif; font-size: 16px; line-height: 1.55; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+  .top { position: sticky; top: 0; z-index: 20; background: var(--iron); color: var(--chalk); }
+  .top .wrap { display: flex; align-items: center; gap: 24px; height: 62px; }
+  .logo { font-weight: 900; font-stretch: 125%; font-size: 20px; letter-spacing: .02em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo i { display: inline-flex; gap: 3px; }
+  .logo i b { width: 6px; height: 20px; border-radius: 2px; display: block; }
+  .top nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+  .top nav a { text-decoration: none; opacity: .85; }
+  .top nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+  .btn { display: inline-block; background: var(--red); color: #fff; border: 0; padding: 12px 20px; font: 800 15px 'Archivo', sans-serif; text-decoration: none; cursor: pointer; border-radius: 3px; }
+  .btn:hover { background: #b51f1f; }
+  .btn.ghost { background: transparent; color: var(--iron); box-shadow: inset 0 0 0 2px var(--iron); }
+  .btn.ghost:hover { background: var(--iron); color: var(--chalk); }
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 560px; border-bottom: 2px solid var(--iron); }
+  .hero-text { padding: 64px 28px 56px max(28px, calc((100vw - 1200px) / 2 + 28px)); display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .hero h1 { font-weight: 900; font-stretch: 112%; font-size: clamp(44px, 6.4vw, 92px); line-height: .92; letter-spacing: -.01em; }
+  .hero p { font-size: 18px; color: var(--steel); max-width: 40ch; }
+  .hero .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-img { background: #333 url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80') center / cover; min-height: 320px; }
+  .facts { display: flex; gap: 36px; flex-wrap: wrap; font-size: 15px; }
+  .facts strong { display: block; font-size: 22px; font-weight: 900; }
+  section { padding: 80px 0; border-bottom: 1px solid var(--rule); }
+  h2 { font-weight: 900; font-stretch: 112%; font-size: clamp(32px, 4vw, 52px); line-height: 1; margin-bottom: 10px; }
+  .lead { color: var(--steel); max-width: 60ch; margin-bottom: 30px; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; margin-bottom: 18px; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend b { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+  .tt { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 760px; }
+  th, td { border: 1px solid var(--rule); padding: 8px; text-align: left; vertical-align: top; }
+  thead th { background: var(--iron); color: var(--chalk); font-weight: 800; font-size: 14px; border-color: var(--iron); }
+  tbody th { font-weight: 800; white-space: nowrap; width: 90px; background: #e9e7e0; }
+  .cls { display: block; width: 100%; text-align: left; border: 0; border-left: 6px solid; background: #fff; padding: 8px 10px; font: 700 14px 'Archivo', sans-serif; cursor: pointer; color: var(--iron); }
+  .cls small { display: block; font-weight: 400; color: var(--steel); font-size: 12.5px; }
+  .cls:hover { background: #fbfaf6; }
+  .cls.full { opacity: .55; cursor: not-allowed; }
+  .k-str { border-color: var(--red); } .k-con { border-color: var(--blue); } .k-mob { border-color: var(--green); } .k-oly { border-color: var(--yellow); }
+  .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .fields .wide { grid-column: 1 / -1; }
+  label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  input, select { width: 100%; padding: 11px 12px; border: 2px solid var(--iron); background: #fff; font: 16px 'Archivo', sans-serif; border-radius: 3px; color: var(--iron); }
+  .out { background: var(--iron); color: var(--chalk); padding: 30px; border-radius: 3px; }
+  .out .big { font-size: 56px; font-weight: 900; font-stretch: 112%; line-height: 1; margin: 6px 0 14px; }
+  .out p { color: #bdbcb6; font-size: 15px; }
+  .out .line { display: flex; justify-content: space-between; border-top: 1px solid #333; padding: 10px 0; }
+  .coaches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .coach .ph { aspect-ratio: 4 / 5; background: #ccc center / cover; margin-bottom: 14px; filter: grayscale(1) contrast(1.05); }
+  .coach h3 { font-size: 22px; font-weight: 900; }
+  .coach .role { font-weight: 700; color: #a81e1e; font-size: 14px; margin-bottom: 6px; }
+  .coach p { color: var(--steel); }
+  .prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 2px solid var(--iron); }
+  .price { padding: 28px; border-right: 2px solid var(--iron); }
+  .price:last-child { border-right: 0; }
+  .price h3 { font-size: 20px; font-weight: 900; }
+  .price .amt { font-size: 38px; font-weight: 900; font-stretch: 112%; margin: 8px 0; }
+  .price .amt small { font-size: 15px; font-weight: 400; color: var(--steel); }
+  .price ul { list-style: none; color: var(--steel); }
+  .price li { padding: 6px 0; border-top: 1px solid var(--rule); }
+  .book { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .book form { display: grid; gap: 14px; }
+  .note { font-size: 14px; color: var(--steel); }
+  .done { background: #e3f1e4; border-left: 6px solid var(--green); padding: 14px 16px; display: none; }
+  .done.show { display: block; }
+  .err { color: var(--red); font-size: 14px; min-height: 1.2em; }
+  footer { padding: 36px 0 90px; font-size: 14px; color: var(--steel); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .concept-bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--iron); color: var(--chalk); font-size: 13.5px; text-align: center; padding: 9px 16px; z-index: 30; }
+  .concept-bar a { color: var(--yellow); }
   @media (max-width: 900px) {
-    /* Reserve a strip at the bottom for the floating "Portfolio Hub" button (fixed 20px from the bottom, about 42px tall),
-       so neither the scrolling content and concept label nor the open menu can ever sit underneath it. */
-    .app { flex-direction: column; padding-bottom: 72px; }
-    aside { width: 100%; border-right: none; border-bottom: 1px solid var(--line); }
-    aside.open { flex-shrink: 1; min-height: 0; overflow-y: auto; }
-    aside .brand { padding: 12px 16px; border-bottom: none; }
-    .nav-toggle { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-raised); color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; cursor: pointer; }
-    aside .nav-menu, aside .user-stats { display: none; }
-    aside.open .nav-menu { display: flex; padding: 4px 16px 14px; }
-    aside.open .user-stats { display: block; margin-top: 0; padding: 14px 16px; }
-    header { height: auto; min-height: 64px; padding: 10px 16px; flex-wrap: wrap; gap: 10px; }
-    .page-title { font-size: 17px; }
-    .btn-primary { padding: 10px 16px; }
-    .content-wrap { padding: 20px 16px; }
-    .card { padding: 20px; }
+    .hero, .calc, .book { grid-template-columns: 1fr; }
+    .hero-text { padding: 40px 20px; }
+    .hero-img { min-height: 260px; order: -1; }
+    .coaches, .prices { grid-template-columns: 1fr; }
+    .price { border-right: 0; border-bottom: 2px solid var(--iron); }
+    .price:last-child { border-bottom: 0; }
+    .top nav { display: none; }
+    .top .btn { margin-left: auto; padding: 9px 14px; }
+    .wrap { padding: 0 20px; }
+    section { padding: 56px 0; }
   }
 </style>
 <meta name="description" content="See the class timetable, meet the coaches and work out your daily calories at Momentum, a gym website concept by BrightStack Co.">
@@ -141,258 +108,182 @@
 <meta name="twitter:image" content="https://hassansaeed14.github.io/brightstack-portfolio/og-card.png">
 </head>
 <body>
-<div class="scanline"></div>
-
-<div class="app">
-  <!-- Sidebar -->
-  <aside>
-    <div class="brand">
-      <div class="brand-mark"></div>
-      <div>
-        <div class="brand-name">Momentum</div>
-      </div>
-      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="sideNav">☰ Menu</button>
-    </div>
-    
-    <nav class="nav-menu" id="sideNav" aria-label="Studio sections">
-      <button type="button" class="nav-item active" aria-current="page" aria-controls="view-timetable" onclick="switchView('timetable', this)">⚡ Class Timetable</button>
-      <button type="button" class="nav-item" aria-controls="view-calculator" onclick="switchView('calculator', this)">📊 Calorie Calculator</button>
-      <button type="button" class="nav-item" aria-controls="view-faculty" onclick="switchView('faculty', this)">🎯 Coaches</button>
-      <button type="button" class="nav-item" aria-controls="view-protocols" onclick="switchView('protocols', this)">⚙ Settings</button>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Momentum, back to top"><i aria-hidden="true"><b style="background:var(--red)"></b><b style="background:var(--blue)"></b><b style="background:var(--yellow)"></b></i><span class="wm">Momentum</span></a>
+    <nav aria-label="Sections">
+      <a href="#classes">Classes</a>
+      <a href="#coaches">Coaches</a>
+      <a href="#calories">Calories</a>
+      <a href="#prices">Prices</a>
     </nav>
-
-    <div class="user-stats">
-      <div class="stat-row"><span>Status</span><span>OPEN TODAY</span></div>
-      <div class="stat-row"><span>Classes full</span><span>98.6%</span></div>
-      <div class="progress-bar"><div class="progress-fill"></div></div>
-    </div>
-  </aside>
-
-  <!-- Main Area -->
-  <div class="main">
-    <header>
-      <div class="page-title" id="headerTitle" role="heading" aria-level="1">Weekly Timetable</div>
-      <div class="header-actions">
-        <button class="btn-primary" onclick="openModal('Complimentary Assessment')">Book Free Assessment</button>
-      </div>
-    </header>
-
-    <div class="content-wrap" role="main">
-      
-      <!-- VIEW 1: SCHEDULE -->
-      <div id="view-timetable" class="view-panel active">
-        <div class="card">
-          <h3 aria-level="2">This Week's Classes</h3>
-          <p class="sub">// Tap a class to book a spot.</p>
-          <div class="schedule-board" tabindex="0" role="region" aria-label="Weekly class timetable (scrolls sideways)">
-            <div class="schedule-grid">
-              <div class="sched-cell"></div>
-              <div class="sched-cell sched-head">Mon</div>
-              <div class="sched-cell sched-head">Tue</div>
-              <div class="sched-cell sched-head">Wed</div>
-              <div class="sched-cell sched-head">Thu</div>
-              <div class="sched-cell sched-head">Fri</div>
-              <div class="sched-cell sched-head">Sat</div>
-              <div class="sched-cell sched-head">Sun</div>
-
-              <div class="sched-cell sched-time">06:00 AM</div>
-              <div class="sched-cell"><div class="sched-class" style="background:var(--cyan);" onclick="openModal('Strength Block (06:00)')">Strength</div></div>
-              <div class="sched-cell"><div class="sched-class" style="background:var(--emerald);" onclick="openModal('Conditioning (06:00)')">Condition</div></div>
-              <div class="sched-cell"><div class="sched-class" style="background:rgba(0,229,255,0.3); color:#fff;" onclick="openModal('Mobility (06:00)')">Mobility</div></div>
-              <div class="sched-cell"><div class="sched-class" style="background:var(--emerald);" onclick="openModal('Olympic Lift (06:00)')">Olympic</div></div>
-              <div class="sched-cell"><div class="sched-class" style="background:var(--cyan);" onclick="openModal('Strength (06:00)')">Strength</div></div>
-              <div class="sched-cell"><div class="sched-class" style="background:rgba(0,229,255,0.3); color:#fff;" onclick="openModal('Open Gym (06:00)')">Open Gym</div></div>
-              <div class="sched-cell"></div>
-
-              <div class="sched-cell sched-time">05:30 PM</div>
-              <div class="sched-cell"><div class="sched-class" style="background:var(--emerald);" onclick="openModal('Conditioning (17:30)')">Condition</div></div>
-              <div class="sched-cell"><div class="sched-class" style="background:var(--cyan);" onclick="openModal('Strength (17:30)')">Strength</div></div>
-              <div class="sched-cell"><div class="sched-class" style="background:var(--emerald);" onclick="openModal('Olympic Lift (17:30)')">Olympic</div></div>
-              <div class="sched-cell"><div class="sched-class" style="background:rgba(0,229,255,0.3); color:#fff;" onclick="openModal('Mobility (17:30)')">Mobility</div></div>
-              <div class="sched-cell"><div class="sched-class" style="background:var(--emerald);" onclick="openModal('Conditioning (17:30)')">Condition</div></div>
-              <div class="sched-cell"></div>
-              <div class="sched-cell"><div class="sched-class" style="background:var(--amber);" onclick="openModal('Masterclass')">Masterclass</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- VIEW 2: CALCULATOR -->
-      <div id="view-calculator" class="view-panel">
-        <div class="card">
-          <h3 aria-level="2">Calorie &amp; Protein Calculator</h3>
-          <p class="sub">// A rough daily estimate from your weight, height and training.</p>
-          <div class="calc-grid">
-            <div>
-              <div class="field">
-                <label for="calcWeight">Body Weight (kg)</label>
-                <input type="number" id="calcWeight" value="78" oninput="computeMacros()">
-              </div>
-              <div class="field">
-                <label for="calcHeight">Height (cm)</label>
-                <input type="number" id="calcHeight" value="180" oninput="computeMacros()">
-              </div>
-              <div class="field">
-                <label for="calcIntensity">Training Intensity</label>
-                <select id="calcIntensity" onchange="computeMacros()">
-                  <option value="1.3">Moderate (3x / week)</option>
-                  <option value="1.55" selected>High (5x / week)</option>
-                  <option value="1.75">Very high (twice a day)</option>
-                </select>
-              </div>
-            </div>
-            <div class="result-box">
-              <div style="font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Estimated Daily Energy Target</div>
-              <div class="result-num" id="resultCalories">3,120 kcal</div>
-              <div style="font-size: 12px; color: var(--emerald); font-family: 'JetBrains Mono', monospace;" id="resultProtein">Protein Target: 172g / day</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- VIEW 3: FACULTY -->
-      <div id="view-faculty" class="view-panel">
-        <div class="card">
-          <h3 aria-level="2">Our Coaches</h3>
-          <p class="sub">// Small groups, coached closely.</p>
-          <div class="trainer-grid">
-            <div class="trainer-card">
-              <div class="trainer-avatar">BA</div>
-              <h3 aria-level="2">Bilal Ahmed</h3>
-              <span class="trainer-tag">Strength &amp; Olympic Lifting</span>
-              <p>Leads the barbell classes. Technique first, then weight.</p>
-            </div>
-            <div class="trainer-card">
-              <div class="trainer-avatar">SK</div>
-              <h3 aria-level="2">Sara Khalid</h3>
-              <span class="trainer-tag">Metabolic Conditioning Lead</span>
-              <p>Runs the conditioning classes and adjusts them to how rested you are.</p>
-            </div>
-            <div class="trainer-card">
-              <div class="trainer-avatar">UT</div>
-              <h3 aria-level="2">Usman Tariq</h3>
-              <span class="trainer-tag">Joint Mechanics &amp; Recovery</span>
-              <p>Works on mobility and stretching, and on avoiding injuries.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- VIEW 4: PROTOCOLS -->
-      <div id="view-protocols" class="view-panel">
-        <div class="card" style="max-width: 700px; margin: 0 auto;">
-          <h3 aria-level="2">Settings</h3>
-          <p class="sub">// Reminders and syncing (demo only)</p>
-          <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 20px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; background: var(--surface-raised); border: 1px solid var(--line); padding: 16px 20px; border-radius: 12px;">
-              <div>
-                <h4 aria-level="3" id="prefReminders" style="font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 2px;">Session Reminder Alerts</h4>
-                <span style="font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace;">Push notifications 30 mins prior to class</span>
-              </div>
-              <input aria-labelledby="prefReminders" type="checkbox" checked style="accent-color: var(--cyan); width: 20px; height: 20px; cursor: pointer;">
-            </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; background: var(--surface-raised); border: 1px solid var(--line); padding: 16px 20px; border-radius: 12px;">
-              <div>
-                <h4 aria-level="3" id="prefSync" style="font-size: 14.5px; font-weight: 700; color: #fff; margin-bottom: 2px;">Fitness Band Sync</h4>
-                <span style="font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace;">Sync workouts from a fitness band</span>
-              </div>
-              <input aria-labelledby="prefSync" type="checkbox" checked style="accent-color: var(--cyan); width: 20px; height: 20px; cursor: pointer;">
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-    <!-- A div, not an aside: this page styles every aside as its sidebar. -->
-    <div class="concept-bar" role="complementary" aria-label="About this site">
-      <p>Concept project — a demo website designed by BrightStack Co. Not a real business.</p>
-    </div>
+    <a class="btn" href="#book">Book a free session</a>
   </div>
-</div>
+</header>
 
-<a href="index.html" class="back-link">← Portfolio Hub</a>
-
-<!-- Modal -->
-<div class="modal-overlay" id="modal">
-  <div class="modal">
-    <button style="float:right; background:none; border:none; color:var(--muted); font-size:18px; cursor:pointer;" onclick="closeModal()">✕</button>
-    <h3 aria-level="2" id="modalTitle">Book a Session</h3>
-    <p id="modalDesc">// Leave your name and number</p>
-    <div class="field">
-      <label for="athleteName">Your Name</label>
-      <input type="text" id="athleteName" placeholder="e.g., Hassan Saeed">
+<main id="top">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Lift heavy. Move well. Come back tomorrow.</h1>
+      <p>A strength gym with coached classes of twelve or fewer. Your first session is free, and a coach shows you around.</p>
+      <div class="row">
+        <a class="btn" href="#book">Book a free session</a>
+        <a class="btn ghost" href="#classes">See this week's classes</a>
+      </div>
+      <div class="facts">
+        <div><strong>6am to 10pm</strong>Monday to Saturday</div>
+        <div><strong>12 max</strong>people per class</div>
+        <div><strong>3 coaches</strong>on the floor</div>
+      </div>
     </div>
-    <div class="field">
-      <label for="athletePhone">Contact Phone / WhatsApp</label>
-      <input type="text" id="athletePhone" placeholder="e.g., +92 300 0000000">
-    </div>
-    <button class="btn-primary" style="width:100%; margin-top:10px;" onclick="confirmBooking()">Confirm Reservation</button>
+    <div class="hero-img" role="img" aria-label="A lifter with a loaded barbell in the gym"></div>
   </div>
-</div>
+
+  <section id="classes">
+    <div class="wrap">
+      <h2>This week's classes</h2>
+      <p class="lead">Pick a class to book it. The colours match the bumper plates on our racks.</p>
+      <div class="legend" aria-hidden="true">
+        <span><b style="background:var(--red)"></b>Strength</span>
+        <span><b style="background:var(--blue)"></b>Conditioning</span>
+        <span><b style="background:var(--yellow)"></b>Olympic lifting</span>
+        <span><b style="background:var(--green)"></b>Mobility</span>
+      </div>
+      <div class="tt" tabindex="0" role="region" aria-label="Class timetable, scrolls sideways on small screens">
+        <table id="timetable"></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="coaches">
+    <div class="wrap">
+      <h2>Your coaches</h2>
+      <p class="lead">Each class has one coach watching every lift.</p>
+      <div class="coaches">
+        <div class="coach"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=700&q=75')"></div><h3>Bilal Ahmed</h3><div class="role">Strength and Olympic lifting</div><p>Leads the barbell classes. Technique first, then weight.</p></div>
+        <div class="coach"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=700&q=75')"></div><h3>Sara Khalid</h3><div class="role">Conditioning</div><p>Runs the conditioning classes and scales them to how rested you are.</p></div>
+        <div class="coach"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=700&q=75')"></div><h3>Usman Tariq</h3><div class="role">Mobility and recovery</div><p>Works on stretching, joint health and coming back from injuries.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calories">
+    <div class="wrap calc">
+      <div>
+        <h2>How much should you eat?</h2>
+        <p class="lead">A starting estimate from the Mifflin-St Jeor formula. Your coach will adjust it after a few weeks of tracking.</p>
+        <div class="fields">
+          <div><label for="cw">Weight (kg)</label><input id="cw" type="number" inputmode="decimal" min="30" max="250" value="78"></div>
+          <div><label for="ch">Height (cm)</label><input id="ch" type="number" inputmode="decimal" min="120" max="230" value="178"></div>
+          <div><label for="ca">Age</label><input id="ca" type="number" inputmode="numeric" min="14" max="90" value="27"></div>
+          <div><label for="cs">Sex</label><select id="cs"><option value="m">Male</option><option value="f">Female</option></select></div>
+          <div class="wide"><label for="cl">Training</label><select id="cl"><option value="1.375">1 to 3 sessions a week</option><option value="1.55" selected>3 to 5 sessions a week</option><option value="1.725">6 or more sessions a week</option></select></div>
+          <div class="wide"><label for="cg">Goal</label><select id="cg"><option value="-400">Lose fat</option><option value="0" selected>Stay the same</option><option value="300">Build muscle</option></select></div>
+        </div>
+      </div>
+      <div class="out" aria-live="polite">
+        <div>Daily calories</div>
+        <div class="big" id="kcal">0</div>
+        <div class="line"><span>Protein</span><strong id="prot"></strong></div>
+        <div class="line"><span>Maintenance</span><strong id="maint"></strong></div>
+        <p>An estimate, not medical advice. Ask a doctor first if you have a health condition.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <h2>Membership</h2>
+      <p class="lead">Monthly, no joining fee. Pause any time with a week's notice.</p>
+      <div class="prices">
+        <div class="price"><h3>Open gym</h3><div class="amt">Rs 6,000 <small>/ month</small></div><ul><li>Full gym, 6am to 10pm</li><li>One coached intro session</li></ul></div>
+        <div class="price"><h3>Classes</h3><div class="amt">Rs 9,500 <small>/ month</small></div><ul><li>Every class on the timetable</li><li>Open gym included</li><li>Monthly progress check</li></ul></div>
+        <div class="price"><h3>Personal coaching</h3><div class="amt">Rs 18,000 <small>/ month</small></div><ul><li>8 one-to-one sessions</li><li>Written programme and food plan</li><li>Classes and open gym included</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap book">
+      <div>
+        <h2>Book a free session</h2>
+        <p class="lead">Leave your name and number. A coach will call to pick a time.</p>
+        <p class="note">Momentum is a demo gym, so nothing is sent. The form shows how bookings would work.</p>
+      </div>
+      <form id="bookForm" novalidate>
+        <div><label for="bn">Your name</label><input id="bn" autocomplete="name" required></div>
+        <div><label for="bp">Phone or WhatsApp</label><input id="bp" type="tel" autocomplete="tel" placeholder="03xx xxxxxxx" required></div>
+        <div><label for="bc">Class</label><select id="bc"><option>Any class, a coach will suggest one</option></select></div>
+        <p class="err" id="berr" role="alert"></p>
+        <button class="btn" type="submit">Book my free session</button>
+        <div class="done" id="bdone" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Momentum. Strength gym and coached classes.</span>
+    <a href="index.html">Back to the BrightStack portfolio</a>
+  </div>
+</footer>
+<div class="concept-bar" role="complementary" aria-label="About this site">Concept project, a demo website designed by BrightStack Co. Not a real business. <a href="index.html">Portfolio</a></div>
 
 <script>
-  // Narrow screens: the menu button shows and hides the navigation.
-  const sideBar = document.querySelector('aside'), navToggle = document.getElementById('navToggle');
-  function setMenu(open){ sideBar.classList.toggle('open', open); navToggle.setAttribute('aria-expanded', String(open)); }
-  navToggle.addEventListener('click', () => setMenu(!sideBar.classList.contains('open')));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sideBar.classList.contains('open')) { setMenu(false); navToggle.focus(); } });
-
-  function switchView(viewId, el){
-    // On narrow screens closing the menu hides the button that had focus, so hand focus back to the menu button.
-    const menuWasOpen = sideBar.classList.contains('open');
-    setMenu(false);
-    if (menuWasOpen && navToggle.offsetParent) navToggle.focus();
-    document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.nav-item').forEach(i => { i.classList.remove('active'); i.removeAttribute('aria-current'); });
-    
-    document.getElementById('view-' + viewId).classList.add('active');
-    el.classList.add('active');
-    el.setAttribute('aria-current', 'page');
-
-    const titles = {
-      timetable: 'Weekly Timetable',
-      calculator: 'Calorie & Protein Calculator',
-      faculty: 'Our Coaches',
-      protocols: 'Settings'
-    };
-    document.getElementById('headerTitle').textContent = titles[viewId];
+  const KIND = { str: 'Strength', con: 'Conditioning', oly: 'Olympic lifting', mob: 'Mobility' };
+  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const SLOTS = {
+    '6:00 am':  ['str', 'con', 'mob', 'oly', 'str', 'con'],
+    '7:30 am':  ['mob', 'str', 'con', 'str', 'mob', 'oly'],
+    '5:30 pm':  ['con', 'str', 'oly', 'mob', 'con', ''],
+    '7:00 pm':  ['str', 'oly', 'str', 'con', 'str', ''],
+  };
+  // A few classes are shown as full so the booked-out state is visible.
+  const FULL = new Set(['6:00 am|Mon', '5:30 pm|Wed', '7:00 pm|Fri']);
+  const table = document.getElementById('timetable'), pick = document.getElementById('bc');
+  let html = '<thead><tr><th scope="col">Time</th>' + DAYS.map(d => `<th scope="col">${d}</th>`).join('') + '</tr></thead><tbody>';
+  for (const [t, row] of Object.entries(SLOTS)) {
+    html += `<tr><th scope="row">${t}</th>`;
+    row.forEach((k, i) => {
+      if (!k) { html += '<td></td>'; return; }
+      const key = t + '|' + DAYS[i], full = FULL.has(key);
+      html += `<td><button type="button" class="cls k-${k}${full ? ' full' : ''}" data-v="${KIND[k]}, ${DAYS[i]} ${t}" ${full ? 'aria-disabled="true"' : ''}>${KIND[k]}<small>${full ? 'Full' : (8 + (i * 3 + t.length) % 5) + ' of 12 booked'}</small></button></td>`;
+      if (!full) pick.add(new Option(`${KIND[k]}, ${DAYS[i]} ${t}`));
+    });
+    html += '</tr>';
   }
+  table.innerHTML = html + '</tbody>';
+  table.addEventListener('click', e => {
+    const b = e.target.closest('.cls'); if (!b || b.classList.contains('full')) return;
+    pick.value = b.dataset.v;
+    document.getElementById('book').scrollIntoView();
+    document.getElementById('bn').focus({ preventScroll: true });
+  });
 
-  function computeMacros(){
-    const w = parseFloat(document.getElementById('calcWeight').value) || 78;
-    const h = parseFloat(document.getElementById('calcHeight').value) || 180;
-    const mult = parseFloat(document.getElementById('calcIntensity').value) || 1.55;
-
-    const bmr = 10 * w + 6.25 * h - 5 * 25 + 5;
-    const cals = Math.round(bmr * mult);
-    const protein = Math.round(w * 2.2);
-
-    document.getElementById('resultCalories').textContent = cals.toLocaleString() + ' kcal';
-    document.getElementById('resultProtein').textContent = `Protein Target: ${protein}g / day`;
+  const $ = id => document.getElementById(id);
+  function calc() {
+    const w = +$('cw').value, h = +$('ch').value, a = +$('ca').value;
+    if (!(w > 0 && h > 0 && a > 0)) { $('kcal').textContent = '–'; return; }
+    const bmr = 10 * w + 6.25 * h - 5 * a + ($('cs').value === 'm' ? 5 : -161);
+    const maint = Math.round(bmr * +$('cl').value / 10) * 10;
+    $('kcal').textContent = (maint + +$('cg').value).toLocaleString() + ' kcal';
+    $('maint').textContent = maint.toLocaleString() + ' kcal';
+    $('prot').textContent = Math.round(w * 1.6) + ' to ' + Math.round(w * 2.2) + ' g';
   }
+  ['cw', 'ch', 'ca', 'cs', 'cl', 'cg'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
 
-  function openModal(sessionName){
-    document.getElementById('modalTitle').textContent = sessionName;
-    document.getElementById('modal').classList.add('show');
-  }
-
-  function closeModal(){
-    document.getElementById('modal').classList.remove('show');
-  }
-
-  function confirmBooking(){
-    const name = document.getElementById('athleteName').value.trim();
-    if(!name){
-      alert('Please enter your name.');
-      return;
-    }
-    alert(`Thanks, ${name}! Your session is booked (demo).`);
-    closeModal();
-    document.getElementById('athleteName').value = '';
-    document.getElementById('athletePhone').value = '';
-  }
-
-  computeMacros();
+  $('bookForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('bn').value.trim(), p = $('bp').value.replace(/[^\d+]/g, '');
+    if (!n) { $('berr').textContent = 'Add your name so the coach knows who to ask for.'; $('bn').focus(); return; }
+    if (p.length < 10) { $('berr').textContent = 'Add a phone number with at least 10 digits.'; $('bp').focus(); return; }
+    $('berr').textContent = '';
+    $('bdone').textContent = `Booked, ${n}. A coach would call ${$('bp').value.trim()} to confirm: ${$('bc').value}. (Demo, nothing was sent.)`;
+    $('bdone').classList.add('show');
+    e.target.reset();
+  });
 </script>
 </body>
 </html>
