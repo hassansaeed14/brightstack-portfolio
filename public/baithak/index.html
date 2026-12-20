@@ -403,6 +403,126 @@ footer .brand .name{color:#f6ecdd}
   .curtain.go{animation:none}
   .drawer,.scrim,.toast{transition:none}
 }
+/* ===== Full menus ===== */
+.menu-head{align-items:end}
+.mh-r{display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.msearch{display:flex;align-items:center;gap:8px;background:#f6f1e6;border:1.5px solid rgba(35,48,90,.35);border-radius:999px;padding:0 16px;width:min(360px,100%)}
+.msearch svg{width:18px;height:18px;fill:none;stroke:var(--indigo);stroke-width:2;stroke-linecap:round;flex:none}
+.msearch input{border:0;background:transparent;font:inherit;font-size:16px;padding:11px 0;width:100%;color:var(--ink);outline:0}
+.msearch:focus-within{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(224,165,38,.45)}
+.mnav,.cats{position:sticky;top:66px;z-index:6;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.mnav::-webkit-scrollbar,.cats::-webkit-scrollbar,.dl::-webkit-scrollbar{display:none}
+.mnav{max-width:1180px;margin:0 auto 10px;padding:12px 0;background:var(--khaddar);border-bottom:1px solid rgba(35,48,90,.18)}
+.mnav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;color:var(--indigo);padding:7px 15px;border-radius:999px;border:1.5px solid rgba(35,48,90,.3);transition:background .2s,color .2s,border-color .2s}
+.mnav a:hover{border-color:var(--indigo)}
+.mnav a.on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.mbook{max-width:1180px;margin:0 auto}
+.mc{display:grid;grid-template-columns:minmax(260px,34%) 1fr;gap:56px;padding:54px 0;border-bottom:1px solid rgba(35,48,90,.16);scroll-margin-top:126px;content-visibility:auto;contain-intrinsic-size:auto 620px}
+.mc-ph{position:sticky;top:140px;align-self:start;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#cfc4ae;margin:0;box-shadow:0 0 0 6px #f6f1e6,0 0 0 7px rgba(35,48,90,.2),0 24px 40px -26px rgba(36,28,23,.6)}
+.mc-ph img{width:100%;height:100%;object-fit:cover}
+.mc-ph figcaption{position:absolute;inset:auto 0 0 0;padding:70px 22px 20px;background:linear-gradient(180deg,transparent,rgba(20,14,10,.86));color:#fff}
+.mc-ph h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,2.8vw,40px);line-height:1.05}
+.mc-ph .urdu{display:block;font-size:22px;color:#f1c25c;line-height:1.6}
+.mc-ph small{display:block;font-size:14px;color:#e8dfd0}
+.mi{list-style:none;display:grid;align-content:start}
+.mi li{display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:center;padding:15px 0;border-bottom:1px dashed rgba(35,48,90,.28)}
+.mi li:first-child{padding-top:4px}
+.mn{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.mn b{font-family:var(--display);font-weight:400;font-size:21px;line-height:1.25;color:var(--ink)}
+.mn .urdu{font-size:17px;color:var(--lacquer);line-height:1.5}
+.mo{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pp{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--indigo);background:transparent;color:var(--indigo);border-radius:999px;padding:6px 8px 6px 13px;font-size:14.5px;cursor:pointer;transition:background .18s,color .18s;white-space:nowrap}
+.pp span{font-weight:500;opacity:.85}
+.pp b{font-weight:700}
+.pp i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--indigo);color:#fff;font-size:16px;line-height:1;transition:background .18s,color .18s}
+.pp:hover{background:var(--indigo);color:#fff}.pp:hover i{background:var(--turmeric);color:var(--ink)}
+.pp.done,.bp.done,.dadd.done,.sz button.done{background:#1f7a4d!important;border-color:#1f7a4d!important;color:#fff!important}
+.plat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
+.pl{background:#f6f1e6;border-radius:12px;padding:18px 18px 16px;border:1px solid rgba(35,48,90,.18);display:flex;flex-direction:column;gap:10px}
+.pl h4{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.15}
+.pl p{font-size:14.5px;color:var(--ink-soft);flex:1}
+.pl .pp{align-self:flex-start}
+.daig .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.daig .chips li{background:#f6f1e6;border:1px solid rgba(35,48,90,.25);border-radius:999px;padding:6px 14px;font-size:15px}
+.daig-p{color:var(--ink-soft);margin-bottom:18px;max-width:52ch}
+.mnone{max-width:1180px;margin:30px auto 0;color:var(--ink-soft)}
+/* Bake House */
+.cats{top:66px;background:var(--bun);margin:14px 0 6px;padding:12px 0}
+.cats a{flex:none;text-decoration:none;border:2px solid var(--bk);background:#fff;color:var(--bk);font-weight:600;font-size:15px;padding:7px 16px;border-radius:999px;transition:background .2s,color .2s}
+.cats a.on,.cats a:hover{background:var(--bk);color:var(--mustard)}
+.bs{padding:46px 0 10px;scroll-margin-top:130px;content-visibility:auto;contain-intrinsic-size:auto 560px}
+.bs-h{font-family:var(--heavy);font-weight:400;font-size:clamp(38px,4.2vw,58px);line-height:1;letter-spacing:.5px;margin-bottom:18px}
+.dg{font-family:var(--heavy);font-weight:400;font-size:24px;letter-spacing:.6px;margin:26px 0 12px;display:flex;align-items:center;gap:12px}
+.dg::after{content:"";flex:1;height:3px;background:var(--mustard);border-radius:3px}
+.dl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,23%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+.dc{scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(23,20,18,.08),0 14px 26px -18px rgba(80,50,0,.5)}
+.dc .ph{position:relative;aspect-ratio:7/5;background:#2a2521}
+.dc .ph img{width:100%;height:100%;object-fit:cover}
+.dc .no{position:absolute;left:10px;top:10px;background:var(--bk);color:var(--mustard);font-family:var(--heavy);font-size:17px;padding:2px 9px;border-radius:8px}
+.dc .pr{position:absolute;right:10px;bottom:-16px;background:var(--mustard);color:var(--bk);font-family:var(--heavy);font-size:24px;padding:5px 12px;border-radius:12px;transform:rotate(-3deg);box-shadow:0 8px 16px -8px rgba(0,0,0,.6)}
+.dc .bd{padding:20px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.dc h5{font-family:var(--heavy);font-weight:400;font-size:22px;letter-spacing:.4px;line-height:1}
+.dc p{font-size:14.5px;color:#5d554b;flex:1}
+.dadd{align-self:flex-start;border:0;border-radius:999px;background:var(--bk);color:var(--mustard);font-weight:600;font-size:15px;padding:9px 18px;cursor:pointer;transition:background .18s,color .18s}
+.dadd:hover{background:var(--ketchup);color:#fff}
+.pz-note{color:#5d554b;margin:-6px 0 18px;max-width:60ch}
+.pz{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.pzc{background:#fff;border-radius:18px;padding:14px 14px 16px;text-align:center;box-shadow:0 1px 0 rgba(23,20,18,.08),0 14px 26px -18px rgba(80,50,0,.5)}
+.pzc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 6px var(--bun)}
+.pzc h5{font-family:var(--heavy);font-weight:400;font-size:22px;letter-spacing:.4px;margin:14px 0 10px}
+.pzc.extra{text-align:left;display:flex;flex-direction:column;gap:8px;background:var(--bk);color:#fff}
+.pzc.extra h5{color:var(--mustard);margin:0}
+.pzc.extra p{font-size:14px;color:#e7dfd0;margin-top:4px}
+.sz{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.sz button{border:1.5px solid var(--bk);background:#fff;color:var(--bk);border-radius:10px;padding:6px 2px;font-size:12px;font-weight:600;cursor:pointer;line-height:1.2;transition:background .18s,color .18s}
+.sz button small{display:block;font-size:13.5px;font-weight:700}
+.sz button:hover{background:var(--mustard);border-color:var(--mustard)}
+.pzc.extra .sz button{border-color:var(--mustard)}
+.bl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:start}
+.bl-ph{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;position:sticky;top:150px}
+.bi{list-style:none;background:#fff;border-radius:18px;padding:6px 20px;box-shadow:0 1px 0 rgba(23,20,18,.08),0 14px 26px -18px rgba(80,50,0,.5)}
+.bi li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px dashed rgba(23,20,18,.18);flex-wrap:wrap}
+.bi li:last-child{border-bottom:0}
+.bi b{font-weight:600;font-size:17px}
+.bo{display:flex;gap:6px;flex-wrap:wrap}
+.bp{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--mustard);color:var(--bk);border-radius:999px;padding:6px 7px 6px 12px;font-size:14.5px;cursor:pointer;white-space:nowrap;transition:background .18s,color .18s}
+.bp span{font-weight:500}.bp b{font-weight:700}
+.bp i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--bk);color:var(--mustard);font-size:16px;line-height:1}
+.bp:hover{background:var(--bk);color:var(--mustard)}.bp:hover i{background:var(--mustard);color:var(--bk)}
+.rider .phones span{flex-basis:100%;font-family:var(--heavy);letter-spacing:.6px;color:var(--mustard);margin-top:6px}
+@media (max-width:900px){
+  .mnav,.cats{top:104px}
+  .mc{grid-template-columns:1fr;gap:18px;padding:34px 0;scroll-margin-top:160px}
+  .mc-ph{position:relative;top:0;aspect-ratio:16/8;box-shadow:none;border-radius:12px}
+  .mc-ph figcaption{padding:40px 16px 12px}
+  .mc-ph .urdu{display:inline;margin-left:10px;font-size:19px}
+  .plat{grid-template-columns:1fr}
+  .bl{grid-template-columns:1fr;gap:14px}
+  .bl-ph{position:relative;top:0;aspect-ratio:16/7}
+  .dl{grid-auto-columns:minmax(240px,44%)}
+  .bs{scroll-margin-top:170px}
+}
+@media (max-width:700px){
+  .mh-r{align-items:stretch;width:100%}
+  .msearch{width:100%}
+  .mnav{top:56px;margin:0 -4vw;padding:10px 4vw;max-width:none}
+  .cats{top:56px;margin:10px -4vw 0;padding:10px 4vw}
+  .mnav a,.cats a{padding:7px 13px;font-size:14.5px}
+  .mc{padding:28px 0;scroll-margin-top:112px}
+  .mi li{grid-template-columns:1fr;gap:8px;padding:14px 0}
+  .mo{justify-content:flex-start}
+  .mn b{font-size:19.5px}
+  .bs{padding:34px 0 6px;scroll-margin-top:116px}
+  .dl{grid-auto-columns:78%;margin:0 -4vw;padding:4px 4vw 14px;scroll-padding-left:4vw}
+  .pz{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pzc{padding:10px 10px 12px;border-radius:14px}
+  .pzc h5{font-size:18px;margin:10px 0 8px}
+  .sz{grid-template-columns:repeat(2,1fr)}
+  .pzc.extra{grid-column:1/-1}
+  .pzc.extra .sz{grid-template-columns:repeat(4,1fr)}
+  .bi{padding:2px 14px}
+  .bi li{flex-direction:column;align-items:flex-start;gap:8px}
+}
 </style>
 </head>
 <body>
@@ -416,7 +536,7 @@ footer .brand .name{color:#f6ecdd}
 
 <div class="ribbon" role="note">
   <span class="r-short"><b>Website concept</b> by BrightStack Co. Prices are samples.</span>
-  <span class="r-long"><b>Website concept</b> designed by BrightStack Co. for Baithak and Bake House, Mansehra. Dishes, address and phone numbers are from Baithak's and Bake House's public pages; prices other than the Rs 680 Zinger meal are samples.</span>
+  <span class="r-long"><b>Website concept</b> designed by BrightStack Co. for Baithak and Bake House, Mansehra. The full menu and prices are from Baithak's and Bake House's printed menus.</span>
   <a href="https://hassansaeed14.github.io/brightstack-portfolio/" target="_blank" rel="noopener">BrightStack Co. | Web and app studio</a>
 </div>
 
@@ -464,16 +584,12 @@ footer .brand .name{color:#f6ecdd}
 <section class="menu" id="menu" aria-labelledby="menu-title">
   <div class="menu-head">
     <h2 class="b-h2" id="menu-title">The menu<span class="urdu" lang="ur">مینو</span></h2>
-    <p>From the morning nashta to late-night karahi. Add dishes to your order and we deliver them hot, packed in sealed containers.</p>
+    <div class="mh-r"><p>From halwa puri in the morning to karahi and BBQ at night. Tap a price to add it to your order.</p>
+      <label class="msearch"><span class="sr">Search the menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="mq" type="search" placeholder="Search, e.g. karahi or naan" autocomplete="off"></label></div>
   </div>
-  <div class="tabs" role="tablist" aria-label="Menu sections">
-    <button role="tab" aria-selected="true" data-tab="nashta">Nashta</button>
-    <button role="tab" aria-selected="false" data-tab="bbq">BBQ and fish</button>
-    <button role="tab" aria-selected="false" data-tab="karahi">Karahi and rosh</button>
-    <button role="tab" aria-selected="false" data-tab="rice">Rice, daig and bread</button>
-    <button role="tab" aria-selected="false" data-tab="drinks">Lassi and chai</button>
-  </div>
-  <div class="dishes" id="dishes" role="tabpanel"></div>
+  <nav class="mnav" id="mnav" aria-label="Menu sections"></nav>
+  <div class="mbook" id="mbook"></div>
+  <p class="mnone" id="mnone" hidden>Nothing on the menu matches that. Try another word, or call 0997 300082.</p>
 </section>
 
 <section class="favs" aria-labelledby="favs-title">
@@ -529,11 +645,13 @@ footer .brand .name{color:#f6ecdd}
       <h2 class="b-h2" id="visit-title">Find us in Mansehra</h2>
       <p>On Kashmir Road in Mansehra city, a short stop off the road north to the Kaghan valley. Bake House is in the same building.</p>
       <dl class="hours">
-        <dt>Address</dt><dd>Kashmir Road, Jabri, near the Circuit House, Mansehra</dd>
+        <dt>Address</dt><dd>Near DC House, Kashmir Road, Mansehra</dd>
         <dt>Open</dt><dd>Every day, 10 am to 11 pm</dd>
         <dt>Call</dt><dd><a href="tel:+92997300082">0997 300082</a>, <a href="tel:+92997300083">300083</a>, <a href="tel:+92997300084">300084</a></dd>
+        <dt>WhatsApp</dt><dd><a href="https://wa.me/923181112233" target="_blank" rel="noopener">0318 1112233</a></dd>
+        <dt>Email</dt><dd><a href="mailto:bethakrestaurants@gmail.com">bethakrestaurants@gmail.com</a></dd>
       </dl>
-      <a class="btn ink" href="https://www.google.com/maps/search/?api=1&query=Baithak+Kashmir+Road+Jabri+Mansehra" target="_blank" rel="noopener">Get directions in Google Maps</a>
+      <a class="btn ink" href="https://www.google.com/maps/search/?api=1&query=Baithak+Restaurant+Kashmir+Road+Mansehra" target="_blank" rel="noopener">Get directions in Google Maps</a>
       <button class="bake-teaser" type="button" data-shop="bake">
         <img src="https://images.unsplash.com/photo-1655895176036-bf1a11326e5c?w=200&h=200&fit=crop&q=70&auto=format" alt="">
         <span><b>Bake House</b>Zinger burgers, pizza and crispy chicken from the same kitchen. Switch to the Bake House menu.</span>
@@ -560,7 +678,7 @@ footer .brand .name{color:#f6ecdd}
   <div class="copy">
     <h1 id="bh-title">Bake<span>House</span></h1>
     <div class="tagline">Bake happiness. Pizza and much more.</div>
-    <p>Zinger burgers, pizza, crispy chicken and fries, made fresh on Kashmir Road, Jabri and delivered hot across Mansehra.</p>
+    <p>Zinger burgers, pizza, crispy chicken and fries, made fresh on Kashmir Road and delivered hot across Mansehra.</p>
     <div class="actions">
       <a class="btn mustard" href="#bh-menu">Order now</a>
       <a class="btn outline" href="tel:+92997300083">Call 0997 300083</a>
@@ -577,34 +695,9 @@ footer .brand .name{color:#f6ecdd}
 <section class="bh-menu" id="bh-menu" aria-labelledby="bhm-title">
   <div class="bh-in">
     <h2 class="bh-h2" id="bhm-title">What are you craving?</h2>
-    <p class="bh-lead">Pick a burger as it is, or make it a meal with fries and a drink. Everything goes into the same order as your Baithak food.</p>
-    <div class="cats" role="group" aria-label="Bake House menu sections">
-      <button type="button" data-cat="burgers" aria-pressed="true">Burgers</button>
-      <button type="button" data-cat="pizza" aria-pressed="false">Pizza</button>
-      <button type="button" data-cat="chicken" aria-pressed="false">Crispy chicken</button>
-      <button type="button" data-cat="sides" aria-pressed="false">Fries and snacks</button>
-    </div>
-    <div class="grid" id="bhGrid" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="deals" aria-labelledby="deals-title">
-  <div class="bh-in">
-    <h2 class="bh-h2" id="deals-title">Deals</h2>
-    <div class="deal-row">
-      <article class="deal"><img src="https://images.unsplash.com/photo-1700835880321-4526f0c41c91?w=900&h=700&fit=crop&q=72&auto=format" alt="Burger with fries and a cola" loading="lazy">
-        <span class="price"><small>Only</small>Rs 680</span>
-        <h3>Zinger meal</h3><p>Zinger burger, fries and a chilled drink.</p>
-        <button type="button" data-shop="bake" data-name="Zinger meal deal" data-opt="Deal" data-price="680">Add deal</button></article>
-      <article class="deal"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&h=700&fit=crop&q=72&auto=format" alt="Pizza on a board" loading="lazy">
-        <span class="price"><small>Only</small>Rs 1,450</span>
-        <h3>Pizza night</h3><p>Medium pizza, garlic sauce and a 1.5 litre drink.</p>
-        <button type="button" data-shop="bake" data-name="Pizza night deal" data-opt="Deal" data-price="1450">Add deal</button></article>
-      <article class="deal"><img src="https://images.unsplash.com/photo-1586793783658-261cddf883ef?w=700&h=700&fit=crop&q=72&auto=format" alt="Plate of crispy fried chicken" loading="lazy">
-        <span class="price"><small>Only</small>Rs 2,600</span>
-        <h3>Family bucket</h3><p>9 pieces of crispy chicken, large fries and a 1.5 litre drink.</p>
-        <button type="button" data-shop="bake" data-name="Family bucket deal" data-opt="Deal" data-price="2600">Add deal</button></article>
-    </div>
+    <p class="bh-lead">Deals, pizza, burgers and more. Tap a price to add it, and it goes in the same order as your Baithak food.</p>
+    <nav class="cats" id="bhnav" aria-label="Bake House menu sections"></nav>
+    <div id="bhbook"></div>
   </div>
 </section>
 
@@ -612,7 +705,7 @@ footer .brand .name{color:#f6ecdd}
   <img src="https://images.unsplash.com/photo-1617347454431-f49d7ff5c3b1?w=1600&h=800&fit=crop&q=72&auto=format" alt="" loading="lazy">
   <h2 id="rider-title">Bhook lagi?<span>Hum aa rahe hain.</span></h2>
   <p>Order here and it reaches Bake House on WhatsApp, or call any of these numbers. Riders cover Mansehra city.</p>
-  <div class="phones"><a href="tel:+92997300082">0997 300082</a><a href="tel:+92997300083">0997 300083</a><a href="tel:+92997300084">0997 300084</a></div>
+  <div class="phones"><span>Delivery</span><a href="tel:+92997300083">0997 300083</a><a href="tel:+92997300084">0997 300084</a><span>Takeaway</span><a href="tel:+92997301222">0997 301222</a><a href="tel:+923181122333">0318 1122333</a></div>
 </section>
 </main>
 
@@ -645,90 +738,182 @@ const rs = n => 'Rs ' + n.toLocaleString('en-PK');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Baithak menu ---------- */
-const MENU = {
-  nashta: [
-    ['Halwa puri', 'حلوہ پوری', 'Fluffy puris with suji halwa and spicy chanay. The weekend breakfast.', 'photo-1605719161691-5d9771fc144f', [['Plate', 350]]],
-    ['Doodh patti', 'دودھ پتی', 'Tea brewed in milk, as strong as you ask for it.', 'photo-1619581073186-5b4ae1b0caad', [['Cup', 120]]],
-    ['Daal mash', 'دال ماش', 'Split urad daal with a hot ghee tarka. Good with tandoori roti.', 'photo-1626500155537-93690c24099e', [['Plate', 450]]],
-  ],
-  bbq: [
-    ['Chicken boti', 'چکن بوٹی', 'Boneless chicken in yoghurt and red chilli, charred on the coals.', 'photo-1555939594-58d7cb561ad1', [['Plate', 650]]],
-    ['Chicken tikka', 'چکن تکہ', 'Leg or chest piece, marinated overnight and grilled on the bone.', 'photo-1610057099431-d73a1c9d2f2f', [['Leg', 450], ['Chest', 480]]],
-    ['Seekh kebab', 'سیخ کباب', 'Hand-pressed minced beef with green chilli and coriander. Four pieces.', 'photo-1708782341231-426344114ace', [['Plate', 600]]],
-    ['Spicy fish fry', 'فش فرائی', 'Crispy fried fish in Baithak\'s own masala. Sold by weight.', 'photo-1609858390907-e9ab842b147f', [['Half kg', 1200], ['1 kg', 2400]]],
-  ],
-  karahi: [
-    ['Chicken karahi', 'چکن کڑاہی', 'Tomato, ginger and green chilli, cooked fast on high heat. Guests say a half feeds four.', 'photo-1631292784640-2b24be784d5d', [['Half', 1200], ['Full', 2200]]],
-    ['Mutton karahi', 'مٹن کڑاہی', 'Mutton finished on high heat with fresh tomato and black pepper.', 'photo-1545247181-516773cae754', [['Half', 2400], ['Full', 4400]]],
-    ['Mutton rosh', 'مٹن روش', 'Peshawari style: mutton slow-cooked in its own broth with salt and pepper.', 'photo-1608500218861-01091cdc501e', [['Plate', 1600]]],
-  ],
-  rice: [
-    ['Chicken pulao', 'چکن پلاؤ', 'Stock-cooked rice with whole spices and tender chicken. Guests call it properly spicy.', 'photo-1789992252165-28c05878c442', [['Plate', 550]]],
-    ['Chicken biryani', 'چکن بریانی', 'Layered rice with masala chicken and potato.', 'photo-1631515243349-e0cb75fb8d3a', [['Plate', 550]]],
-    ['Daig for events', 'دیگ', 'Biryani, pulao or qorma by the daig for weddings and dawats. Call to book.', 'photo-1563379091339-03b21ab4a4f8', null],
-    ['Naan and roti', 'نان روٹی', 'Straight from the tandoor.', 'photo-1697155406014-04dc649b0953', [['Roti', 30], ['Roghni naan', 120]]],
-  ],
-  drinks: [
-    ['Sweet lassi', 'میٹھی لسی', 'Thick, chilled and made fresh. The drink guests recommend most.', null, [['Glass', 220]]],
-    ['Doodh patti', 'دودھ پتی', 'In a clay cup, after the meal.', 'photo-1619581073186-5b4ae1b0caad', [['Cup', 120]]],
-    ['Soft drink', 'مشروبات', 'Chilled 1.5 litre bottle.', null, [['Bottle', 250]]],
-  ]
-};
-const dishes = document.getElementById('dishes');
-function addBtns(shop, name, opts, cls){
-  return opts.map(([o, p]) => `<button type="button" class="${cls}" data-shop="${shop}" data-name="${esc(name)}" data-opt="${esc(o)}" data-price="${p}">Add ${opts.length > 1 || o === 'Each' ? esc(o) + ' ' : ''}${rs(p)}</button>`).join('');
-}
-function showMenu(key, animate){
-  dishes.innerHTML = MENU[key].map(([en, ur, d, img, opts]) =>
-    `<article class="dish">${img ? `<img class="th" src="https://images.unsplash.com/${img}?w=260&h=260&fit=crop&q=72&auto=format" alt="${esc(en)}" loading="lazy">` : `<span class="th none" aria-hidden="true">${ur[0]}</span>`}<h3>${en}</h3><span class="urdu" lang="ur">${ur}</span><p>${d}</p><div class="adds">${opts ? addBtns('baithak', en, opts, 'add') : '<a class="call" href="tel:+92997300083">Call 0997 300083 to book a daig</a>'}</div></article>`).join('');
-  if (animate && !reduce){ dishes.classList.remove('swap'); void dishes.offsetWidth; dishes.classList.add('swap'); }
-}
-const tabs = [...document.querySelectorAll('[role=tab]')];
-tabs.forEach((t, i) => {
-  t.id = 'tab-' + t.dataset.tab; t.tabIndex = i ? -1 : 0;
-  t.addEventListener('click', () => select(t));
-  t.addEventListener('keydown', e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k){ const n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); select(n); } });
-});
-function select(t){
-  tabs.forEach(x => { x.setAttribute('aria-selected', x === t); x.tabIndex = x === t ? 0 : -1; });
-  dishes.setAttribute('aria-labelledby', t.id); showMenu(t.dataset.tab, true);
-}
-dishes.setAttribute('aria-labelledby', 'tab-nashta'); showMenu('nashta', false);
+/* ---------- Menus (from Baithak's and Bake House's printed menus) ---------- */
+const UN = (id, w = 900, h = 700) => `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&q=70&auto=format`;
+const FH = ['Full', 'Half'];
+// Each item: [English, Urdu, prices]. prices is a number, or an array matched to the section's option names
+// (null where that size isn't sold), or a list of [option, price] pairs.
+const MENU = [
+  { id: 'nashta', en: 'Breakfast', ur: 'ناشتہ', img: '1638690239774-2fcf6ad3db02', note: 'Served in the morning.', items: [
+    ['Halwa puri', 'حلوہ پوری', [['Each', 35]]], ['Halwa', 'حلوہ', 150], ['Egg, half or full fry', 'انڈا ہاف / فل فرائی', 60], ['Omelette', 'آملیٹ', 100],
+    ['Sada channa', 'سادہ چنا', 200], ['Dahi', 'دہی', 100], ['Paratha', 'پراٹھا', 50], ['Roghni naan', 'روغنی نان', 60], ['Chai', 'چائے', 60], ['Lassi', 'لسی', 150] ] },
+  { id: 'bbq', en: 'BBQ', ur: 'باربی کیو', img: '1599487488170-d11ec9c172f0', items: [
+    ['Chicken tikka piece', 'چکن تکہ پیس', [['Leg', 500], ['Chest', 400]]], ['Malai tikka piece', 'ملائی تکہ پیس', [['Leg', 550], ['Chest', 450]]],
+    ['Chicken tikka boti, 4 pcs', 'چکن تکہ بوٹی', 400], ['Achari boti, 4 pcs', 'اچاری بوٹی', 400], ['Malai boti, 4 pcs', 'ملائی بوٹی', 450], ['Afghani boti, 4 pcs', 'افغانی بوٹی', 400],
+    ['Beef boti, 4 pcs', 'بیف بوٹی', 150], ['Seekh kabab, beef', 'سیخ کباب بیف', 120], ['Seekh kabab, chicken', 'سیخ کباب چکن', 130], ['Reshmi seekh kabab', 'ریشمی سیخ کباب', 150],
+    ['Grill chargha', 'گرل چرغہ', 1500], ['Grill malai chargha', 'گرل ملائی چرغہ', 1600], ['Grill kalwanji chargha', 'گرل کلونجی چرغہ', 1600], ['Beef champ', 'بیف چانپ', [['Full', 2000], ['Half', 1100]]] ] },
+  { id: 'platters', en: 'BBQ platters', ur: 'بی بی کیو پلیٹر', img: '1532636875304-0c89119d9b4d', note: 'For the table to share.', platters: [
+    ['Baithak platter', 3000, 'Beef boti 8, malai boti 8, green boti 4, chicken tikka boti 8, seekh kabab 5, naan 4, raita'],
+    ['Baithak platter, small', 1600, 'Malai boti 4, green boti 4, chicken tikka boti 4, seekh kabab 3, naan 2, raita'],
+    ['Platter and rice', 3500, 'Sada pulao 2 plates, beef boti 8, malai boti 8, green boti 4, chicken tikka boti 8, seekh kabab 5, naan 4, raita'],
+    ['Platter and rice, small', 1900, 'Sada pulao 1 plate, malai boti 4, green boti 4, chicken tikka boti 4, seekh kabab 3, naan 2, raita'],
+    ['Platter and savour', 4000, 'Savour 2 plates, beef boti 8, malai boti 8, green boti 4, chicken tikka boti 8, seekh kabab 5, naan 4, raita'],
+    ['Platter and savour, small', 2100, 'Savour 1 plate, malai boti 4, green boti 4, chicken tikka boti 4, seekh kabab 3, naan 2, raita'] ] },
+  { id: 'masala', en: 'BBQ masala', ur: 'بی بی کیو مصالحہ', img: '1603496987351-f84a3ba5ec85', opts: FH, items: [
+    ['Chicken kabab masala', 'چکن کباب مصالحہ', [1900, 1000]], ['Chicken tikka boti masala', 'چکن تکہ بوٹی مصالحہ', [2800, 1500]],
+    ['Beef kabab masala', 'بیف کباب مصالحہ', [1800, 950]], ['Beef boti masala', 'بیف بوٹی مصالحہ', [1800, 950]] ] },
+  { id: 'degi', en: 'Special degi chargha', ur: 'دیگی چرغہ', img: '1606728035253-49e8a23146de', items: [
+    ['Degi chargha', 'دیگی چرغہ', [['Full', 1500], ['Half', 800]]], ['Degi chargha, chest', 'دیگی چرغہ چیسٹ', 500], ['Degi chargha, leg', 'دیگی چرغہ لیگ', 400],
+    ['Degi chargha and rice', 'دیگی چرغہ + رائس', 1700], ['Degi chargha and 2 roghni naan', 'دیگی چرغہ + 2 روغنی نان', 1600] ] },
+  { id: 'karahi', en: 'Karahi', ur: 'کڑاہی', img: '1631292784640-2b24be784d5d', opts: FH, items: [
+    ['Chicken karahi', 'چکن کڑاہی', [1700, 900]], ['Baithak special karahi', 'بیٹھک اسپیشل کڑاہی', [1900, 1000]], ['Chicken white karahi', 'چکن وائٹ کڑاہی', [1900, 1000]],
+    ['Chicken achari karahi', 'چکن اچاری کڑاہی', [1800, 950]], ['Chicken shinwari', 'چکن شنواری', [2000, null]], ['Beef karahi', 'بیف کڑاہی', [2500, 1300]], ['Desi chicken karahi', 'دیسی چکن کڑاہی', [3500, null]] ] },
+  { id: 'mutton', en: 'Mutton', ur: 'مٹن', img: '1545247181-516773cae754', opts: FH, items: [
+    ['Mutton karahi', 'مٹن کڑاہی', [3700, 1900]], ['Mutton shinwari', 'مٹن شنواری', [3700, 1900]], ['Mutton namkeen karahi', 'مٹن نمکین کڑاہی', [3600, 1800]],
+    ['Mutton white karahi', 'مٹن وائٹ کڑاہی', [3900, 2000]], ['Mutton tikka', 'مٹن تکہ', [3700, 1900]], ['Mutton tikka, choice', 'مٹن تکہ (چوائس)', [3900, 2000]] ] },
+  { id: 'handi', en: 'Handi', ur: 'ہانڈی', img: '1708782344490-9026aaa5eec7', opts: FH, items: [
+    ['Chicken red handi', 'چکن ریڈ ہانڈی', [2200, 1200]], ['Chicken white handi', 'چکن وائٹ ہانڈی', [2400, 1250]], ['Chicken makhni handi', 'چکن مکھنی ہانڈی', [2500, 1300]] ] },
+  { id: 'rosh', en: 'Rosh', ur: 'روش', img: '1608500218861-01091cdc501e', items: [
+    ['Mutton rosh', 'مٹن روش', 1600], ['Mutton rosh, per kg', 'مٹن روش فی کلو', [['1 kg', 4000]]] ] },
+  { id: 'fish', en: 'Fish', ur: 'فش', img: '1765265432607-cdc1060294ba', opts: ['1 kg', 'Half kg'], items: [
+    ['Grill fish', 'گرل فش', [2000, 1000]], ['Boneless fish', 'بون لیس فش', [2600, 1400]], ['Fried fish', 'فرائیڈ فش', [2000, 1000]] ] },
+  { id: 'steam', en: 'Steam roast', ur: 'اسٹیم روسٹ', img: '1598103442097-8b74394b95c6', items: [
+    ['Steam roast', 'اسٹیم روسٹ', 1500], ['Chicken piece, 1/8', 'چکن پیس 1/8', 250], ['Shami kabab, a dozen', 'شامی کباب درجن', 720] ] },
+  { id: 'curries', en: 'Curries and daal', ur: 'سالن', img: '1546833999-b9f581a1996d', opts: ['Plate', 'Fry'], items: [
+    ['Mix sabzi', 'مکس سبزی', [200, 300]], ['Saag', 'ساگ', [200, 300]], ['Kadhi pakora', 'کڑھی پکوڑہ', [200, null]], ['Daal mash', 'دال ماش', [200, 300]],
+    ['Daal channa', 'دال چنا', [200, 300]], ['Shahi daal', 'شاہی دال', [250, null]], ['Beef qeema', 'بیف قیمہ', [300, 400]], ['Beef qorma', 'بیف قورمہ', [300, 400]],
+    ['Chicken qeema', 'چکن قیمہ', [300, 400]], ['Chicken qorma', 'چکن قورمہ', [250, null]] ] },
+  { id: 'rice', en: 'Rice', ur: 'چاول', img: '1719239885399-f87d992e0f18', items: [
+    ['Chicken pulao, double', 'چکن پلاؤ ڈبل', [['Plate', 700], ['Special', 720]]], ['Chicken pulao, single', 'چکن پلاؤ سنگل', [['Plate', 550], ['Special', 570]]],
+    ['Chicken pulao', 'چکن پلاؤ', 500], ['Kabab pulao', 'کباب پلاؤ', 450], ['Sada pulao', 'سادہ پلاؤ', 300] ] },
+  { id: 'bread', en: 'Breads', ur: 'روٹی اور نان', img: '1697155406014-04dc649b0953', items: [
+    ['Roti', 'روٹی', 25], ['Plain naan', 'سادہ نان', 25], ['Till wala naan', 'تل والا نان', 30], ['Roghni naan', 'روغنی نان', 60], ['Kalwanji roghni naan', 'کلونجی روغنی نان', 80],
+    ['Qeemay wala naan', 'قیمے والا نان', 250], ['Chicken wala naan', 'چکن والا نان', 250], ['Kashmiri kulcha', 'کشمیری کلچہ', [['Small', 10], ['Large', 20]]] ] },
+  { id: 'dessert', en: 'Desserts', ur: 'میٹھا', img: '1517244683847-7456b63c5969', items: [
+    ['Ras malai', 'رس ملائی', 150], ['Kheer', 'کھیر', 120], ['Special zarda', 'اسپیشل زردہ', 250], ['Gulab jaman', 'جامن', 50],
+    ['Gajraila', 'گاجر کا حلوہ', [['1 kg', 1200], ['Half kg', 600]]], ['Gajraila, plate', 'گاجر کا حلوہ پلیٹ', 300] ] },
+  { id: 'drinks', en: 'Drinks', ur: 'مشروبات', img: '1619581073186-5b4ae1b0caad', items: [
+    ['Chai', 'چائے', 60], ['Qehwa', 'قہوہ', 50], ['Lassi', 'لسی', 150], ['Mineral water', 'منرل واٹر', [['Large', 100], ['Small', 60]]], ['Regular drink', 'ریگولر ڈرنک', 70],
+    ['Cold drink', 'کولڈ ڈرنک', [['500 ml', 130], ['1 litre', 180], ['1.5 litre', 240], ['2.25 litre', 260]]], ['Raita and chatni', 'رائتہ + چٹنی', 50], ['Special salad', 'اسپیشل سلاد', 100] ] },
+];
+const DAIG = ['Sada pulao', 'Chana pulao', 'Chicken pulao', 'Mutton pulao', 'Beef pulao', 'Chicken biryani', 'Mutton biryani', 'Chicken qorma', 'Mutton qorma', 'Beef qorma', 'Zarda', 'Aloo bukhara chatni'];
 
-/* ---------- Bake House menu ---------- */
-const PH = (id, w = 640, h = 480) => `https://images.unsplash.com/${id}?w=${w}&h=${h}&fit=crop&q=72&auto=format`;
-const BH = {
-  burgers: [
-    ['Zinger burger', 'Crispy fried chicken fillet, lettuce and mayo in a soft bun.', 'photo-1655895176036-bf1a11326e5c', [['Burger', 420], ['Meal', 680]], 'Best seller'],
-    ['Fish burger', 'Golden fried fish fillet with crunchy salad and tartar sauce.', 'photo-1627587780063-1655815c958b', [['Burger', 520], ['Meal', 780]], 'New'],
-    ['Beef burger', 'Grilled beef patty, cheese, tomato and onion.', 'photo-1586190848861-99aa4a171e90', [['Burger', 550], ['Meal', 810]]],
-  ],
-  pizza: [
-    ['Chicken tikka pizza', 'Tikka chicken, onion, green chilli and mozzarella.', 'photo-1565299624946-b28f40a0ae38', [['Small', 650], ['Medium', 1150], ['Large', 1650]], 'Best seller'],
-    ['Cheese lover', 'Tomato sauce, mozzarella and fresh basil.', 'photo-1574071318508-1cdbab80d002', [['Small', 600], ['Medium', 1050], ['Large', 1500]]],
-  ],
-  chicken: [
-    ['Crispy fried chicken', 'Marinated overnight, double-coated and fried to order.', 'photo-1764018292116-003fd7d1a0ba', [['2 pc', 520], ['4 pc', 980], ['9 pc', 2100]]],
-    ['Hot wings', 'Spicy glazed wings with a cooling dip.', 'photo-1608039755401-742074f0548d', [['6 pc', 550], ['12 pc', 1000]]],
-    ['Nuggets and fries', 'Chicken nuggets with fries and two dips.', 'photo-1768204039907-77a974159ef0', [['6 pc', 450], ['10 pc', 650]]],
-  ],
-  sides: [
-    ['Fries', 'Thick-cut, salted and served hot with ketchup.', 'photo-1518013431117-eb1465fa5752', [['Regular', 250], ['Large', 380]]],
-    ['Club sandwich', 'Chicken, egg, cheese and salad, toasted, with fries.', 'photo-1676300184084-de35d56a9a70', [['Plate', 650]]],
-    ['Samosa', 'Crispy pastry with spiced potato filling.', 'photo-1601050690597-df0568f70950', [['Each', 60], ['6 pcs', 330]]],
-  ]
-};
-const bhGrid = document.getElementById('bhGrid');
-function showBH(cat, animate){
-  bhGrid.innerHTML = BH[cat].map(([n, d, img, opts, tag]) =>
-    `<article class="card"><div class="ph"><img src="${PH(img)}" alt="${esc(n)}" loading="lazy">${tag ? `<span class="tag">${tag}</span>` : ''}</div><div class="bd"><h3>${n}</h3><p>${d}</p><div class="opts">${opts.map(([o, p]) => `<button type="button" data-shop="bake" data-name="${esc(n)}" data-opt="${esc(o)}" data-price="${p}" aria-label="Add ${esc(n)}, ${esc(o)}, ${rs(p)}">${esc(o)}<small>${rs(p)}</small></button>`).join('')}</div></div></article>`).join('');
-  if (animate && !reduce){ bhGrid.classList.remove('swap'); void bhGrid.offsetWidth; bhGrid.classList.add('swap'); }
+const PIZZA_SIZES = [['Small', 800], ['Medium', 1300], ['Large', 2000], ['Family', 2750]];
+const BH = [
+  { id: 'deals', en: 'Deals', img: null, deals: [
+    ['Nonstop offer', [
+      ['Deal 1', 1200, '1 small pizza, 1 zinger, 500 ml drink', '1565299624946-b28f40a0ae38'], ['Deal 2', 1400, '1 small pizza, 2 kabab rolls, 500 ml drink', '1626700051175-6818013e1d4f'],
+      ['Deal 3', 1600, '1 small pizza, 12 crispy wings, 500 ml drink', '1608039755401-742074f0548d'], ['Deal 4', 2000, '1 medium pizza, 12 crispy wings, 1.5 litre drink', '1534308983496-4fabb1a015ee'],
+      ['Deal 5', 2100, '1 medium pizza, 1 penne pasta, 1.5 litre drink', '1621996346565-e3dbc646d9a9'], ['Deal 6', 2800, '1 medium pizza, 12 Dhaka wings, 1 penne pasta, 1.5 litre drink', '1567620832903-9fc6debc209f'],
+      ['Deal 7', 2200, '2 small pizzas, 12 crispy wings, 1.5 litre drink', '1513104890138-7c749659a591'], ['Deal 8', 3500, '1 large pizza, 4 zingers, 1.5 litre drink', '1594212699903-ec8a3eca50f5'],
+      ['Deal 9', 4000, '1 family pizza, 24 crispy wings, 1.5 litre drink', '1766589221324-656419e4c844'], ['Deal 10', 4000, '2 medium pizzas, 2 Arabic shawarma, 2 zinger burgers, 1.5 litre drink', '1662116765994-1e4200c43589'],
+      ['Deal 11', 5000, '2 large pizzas, 24 Dhaka wings, 1.5 litre drink', '1552539618-7eec9b4d1796'], ['Deal 12', 8000, '2 family pizzas, 24 Dhaka wings, 2 loaded fries, 1.5 litre drink', '1771818708792-d671ae9b4b46'] ]],
+    ['Family festival', [
+      ['Festival 1', 3000, '4 zinger burgers, 4 chicken pieces, 2 bread, 1.5 litre drink', '1763689389824-dd2cea2e5772'], ['Festival 2', 2750, '2 zinger burgers, 2 crispy mack, 4 chicken pieces, 2 bread, 1.5 litre drink', '1606755962773-d324e0a13086'],
+      ['Festival 3', 2500, '4 crispy mack, 4 chicken pieces, 2 bread, 1.5 litre drink', '1586793783658-261cddf883ef'], ['Festival 4', 4950, '9 Al-Baik chicken pieces, 4 bread, 1 family pizza, 1.5 litre drink', '1613564834361-9436948817d1'],
+      ['Festival 5', 4300, '9 Al-Baik chicken pieces, 4 bread, 1 large pizza, 1.5 litre drink', '1652952561151-97e82f26c336'], ['Festival 6', 5200, '1 family pizza, 6 crispy mack, 12 hot wings, 1.5 litre drink', '1604382354936-07c5d9983bd3'] ]],
+    ['Duo box', [
+      ['Duo box 1', 680, 'Zinger, fries and a drink', '1655895176036-bf1a11326e5c'], ['Duo box 2', 1800, '2 zinger burgers, 2 chicken pieces, large fries, 2 drinks', '1551782450-17144efb9c50'],
+      ['Duo box 3', 1300, '4 zinger strips, 1 large fries, 2 dinner rolls, 2 drinks', '1768204039907-77a974159ef0'], ['Duo box 4', 780, '2 chicken pieces, regular fries, a drink', '1670688866261-db6697858df8'] ]],
+    ['Midnight deal', [
+      ['Midnight 1', 520, '1 zinger burger, 1 regular drink', '1615297928064-24977384d0da'], ['Midnight 2', 1180, '2 crispy mack, 6 hot wings, 2 regular drinks', '1567620832903-9fc6debc209f'],
+      ['Midnight 3', 850, '1 grilled burger, 1 chicken piece, 1 regular drink', '1568901346375-23c9450c58cd'], ['Midnight 4', 720, 'Zinger boxer, 1 regular drink', '1572802419224-296b0aeee0d9'] ]],
+    ['Happy meal', [
+      ['Happy meal 1', 500, '5 nuggets, regular fries, Slice juice, with a free toy', '1562967916-eb82221dfb92'], ['Happy meal 2', 500, '1 crispy mack, regular fries, Slice juice, with a free toy', '1594212699903-ec8a3eca50f5'] ]],
+    ['Fish and chips', [
+      ['Fish and chips, 1 pc', 870, '1 fillet fish, fries, sauce and a drink', '1579208030886-b937da0925dc'], ['Fish and chips, 3 pcs', 1800, '3 fillet fish, fries, sauce and a drink', '1706711053549-f52f73a8960c'] ]] ] },
+  { id: 'pizza', en: 'Pizza', img: null, pizzas: [
+    ['Vegi lover', '1590947132387-155cc02f3212'], ['Kabab crust', '1604382354936-07c5d9983bd3'], ['Bone fire', '1593504049359-74330189a345'], ['Chicken tikka', '1565299624946-b28f40a0ae38'],
+    ['Cheese lover', '1513104890138-7c749659a591'], ['Bake House special', '1613564834361-9436948817d1'], ['Cheese and pepperoni', '1534308983496-4fabb1a015ee'], ['Fajita sicilian', '1552539618-7eec9b4d1796'],
+    ['Malai boti', '1652952561151-97e82f26c336'], ['Chicken fajita', '1625401514458-6c8a5e7d55da'], ['BBQ buzz', '1734769484424-36b99dd84818'] ] },
+  { id: 'burgers', en: 'Burgers', img: '1655895176036-bf1a11326e5c', items: [
+    ['Crispy mack', 300], ['Zinger burger', 450], ['Zinger boxer', 650], ['Zingrella burger', 650], ['Cheezilla burger', 650], ['Zinger stacker', 500], ['Chicken grill', 500], ['Fish burger', 550] ] },
+  { id: 'beef', en: 'Beef burgers', img: '1607013251379-e6eecfffe234', items: [ ['U.S. smash', 550], ['Chill out smash', 650], ['Same time smash', 750] ] },
+  { id: 'wings', en: 'Wings', img: '1567620832903-9fc6debc209f', items: [ ['Oven bake wings, 12 pcs', 770], ['Hot and crispy wings, 12 pcs', 770], ['Honey and creamy wings', 800], ['Dhaka wings, 12 pcs', 800] ] },
+  { id: 'chicken', en: 'Fried chicken', img: '1586793783658-261cddf883ef', items: [
+    ['Chicken', [['1 pc', 280], ['3 pcs', 800], ['9 pcs', 2400]]], ['Nuggets', [['6 pcs', 350], ['12 pcs', 650]]], ['Hot and crispy wings, 6 pcs', 400] ] },
+  { id: 'rolls', en: 'Rolls and wraps', img: '1626700051175-6818013e1d4f', items: [
+    ['Behari spin roll', 350], ['Twister roll', 450], ['Kabab roll', 350], ['Malai boti roll', 350], ['Hot dog roll', 350], ['Afghani roll', 350], ['Arabic shawarma', 400] ] },
+  { id: 'steaks', en: 'Chicken steaks', img: '1633436375795-12b3b339712f', items: [ ['Texan creamy', 1200], ['Pepper with mushroom', 1200], ['Crispy chicken', 1200] ] },
+  { id: 'pasta', en: 'Pasta', img: '1645112411341-6c4fd023714a', items: [ ['Alfredo', 1050], ['Penne pasta', 900], ['Flaming pasta', 900], ['Chicken lasagna', 1050], ['Special pasta', 1100] ] },
+  { id: 'fillet', en: 'Fillet o fish', img: '1579208030886-b937da0925dc', items: [ ['Fillet o fish', [['1 pc', 350], ['3 pcs', 950], ['6 pcs', 1850], ['9 pcs', 2700], ['12 pcs', 3600]]] ] },
+  { id: 'fries', en: 'Fries and dips', img: '1518013431117-eb1465fa5752', items: [
+    ['Plain fries', [['Regular', 150], ['Large', 250]]], ['Crispy fries', 300], ['Loaded fries', 800], ['Crispy loaded fries', 900],
+    ['Cheese slice', 80], ['Mayo dip', 80], ['Garlic dip', 100], ['Bone fire dip', 100], ['Classic dip', 100] ] },
+  { id: 'bdrinks', en: 'Drinks', img: '1594971475674-6a97f8fe8c2b', items: [
+    ['Tin pack', 130], ['NR drink', 100], ['Drink, 500 ml', 130], ['Drink, 1 litre', 170], ['Drink, 1.5 litre', 230], ['Drink, 2.25 litre', 260],
+    ['Mineral water', [['Small', 70], ['Large', 120]]], ['Slice juice', 70] ] },
+];
+
+/* ---------- Render the menus ---------- */
+const priceBtn = (shop, name, opt, p, cls) =>
+  `<button type="button" class="${cls}" data-shop="${shop}" data-name="${esc(name)}" data-opt="${esc(opt)}" data-price="${p}" aria-label="Add ${esc(name)}${opt && opt !== 'Plate' ? ', ' + esc(opt) : ''}, ${rs(p)}">${opt && opt !== 'Plate' ? `<span>${esc(opt)}</span>` : ''}<b>${rs(p)}</b><i aria-hidden="true">+</i></button>`;
+function optsOf(sec, prices){
+  if (typeof prices === 'number') return [['Plate', prices]];
+  if (Array.isArray(prices[0])) return prices;
+  return prices.map((p, i) => [sec.opts[i], p]).filter(([, p]) => p != null);
 }
-const cats = [...document.querySelectorAll('.cats button')];
-cats.forEach(c => c.addEventListener('click', () => { cats.forEach(x => x.setAttribute('aria-pressed', x === c)); showBH(c.dataset.cat, true); }));
-showBH('burgers', false);
-const tickItems = ['Zinger meal Rs 680', 'Fish burger is here', 'Hot wings', 'Pizza and much more', 'Free delivery over Rs 3,000', 'Open till late'];
+const mbook = document.getElementById('mbook'), mnav = document.getElementById('mnav');
+mnav.innerHTML = MENU.map(s => `<a href="#m-${s.id}" data-id="${s.id}">${s.en}</a>`).join('') + '<a href="#m-daig" data-id="daig">Daig orders</a>';
+mbook.innerHTML = MENU.map(s => {
+  const body = s.platters
+    ? `<div class="plat">${s.platters.map(([n, p, c]) => `<article class="pl"><h4>${n}</h4><p>${c}</p>${priceBtn('baithak', n, 'Platter', p, 'pp')}</article>`).join('')}</div>`
+    : `<ul class="mi">${s.items.map(([en, ur, pr]) => `<li data-q="${esc((en + ' ' + ur).toLowerCase())}"><div class="mn"><b>${en}</b><span class="urdu" lang="ur">${ur}</span></div><div class="mo">${optsOf(s, pr).map(([o, p]) => priceBtn('baithak', en, o, p, 'pp')).join('')}</div></li>`).join('')}</ul>`;
+  return `<section class="mc" id="m-${s.id}" aria-labelledby="mh-${s.id}">
+    <figure class="mc-ph"><img src="${UN(s.img, 760, 900)}" alt="" loading="lazy" decoding="async" width="760" height="900"><figcaption><h3 id="mh-${s.id}">${s.en}</h3><span class="urdu" lang="ur">${s.ur}</span>${s.note ? `<small>${s.note}</small>` : ''}</figcaption></figure>
+    ${body}</section>`;
+}).join('') + `<section class="mc daig" id="m-daig" aria-labelledby="mh-daig">
+    <figure class="mc-ph"><img src="${UN('1631515243349-e0cb75fb8d3a', 760, 900)}" alt="" loading="lazy" decoding="async" width="760" height="900"><figcaption><h3 id="mh-daig">Daig and special orders</h3><span class="urdu" lang="ur">اسپیشل آرڈر / تیار دیگیں</span><small>Wedding and event orders taken.</small></figcaption></figure>
+    <div><ul class="chips">${DAIG.map(d => `<li>${d}</li>`).join('')}</ul><p class="daig-p">Daigs are cooked to order, so call a day or two ahead with the dish and the headcount.</p><a class="btn ink" href="tel:+92997300082">Call 0997 300082 to order</a></div></section>`;
+
+// Search: hides dishes that don't match, and any section left empty.
+const mq = document.getElementById('mq'), mnone = document.getElementById('mnone');
+mq.addEventListener('input', () => {
+  const q = mq.value.trim().toLowerCase(); let any = false;
+  mbook.querySelectorAll('.mc').forEach(sec => {
+    let n = 0;
+    sec.querySelectorAll('[data-q]').forEach(li => { const ok = !q || li.dataset.q.includes(q); li.hidden = !ok; if (ok) n++; });
+    sec.querySelectorAll('.pl').forEach(pl => { const ok = !q || pl.textContent.toLowerCase().includes(q); pl.hidden = !ok; if (ok) n++; });
+    if (sec.classList.contains('daig')) n = !q || sec.textContent.toLowerCase().includes(q) ? 1 : 0;
+    sec.hidden = !n; if (n) any = true;
+  });
+  mnone.hidden = any;
+});
+
+// The category bar follows the section on screen, scrolling itself sideways (never the page).
+function spy(nav, book){
+  const links = [...nav.querySelectorAll('a')];
+  let cur = null;
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) cur = e.target.id; });
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + cur; a.classList.toggle('on', on);
+      if (on){ if (a.getAttribute('aria-current') !== 'true'){ a.setAttribute('aria-current', 'true'); nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' }); } }
+      else a.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  book.querySelectorAll(':scope > section').forEach(s => io.observe(s));
+}
+spy(mnav, mbook);
+
+/* Bake House */
+const bhbook = document.getElementById('bhbook'), bhnav = document.getElementById('bhnav');
+bhnav.innerHTML = BH.map(s => `<a href="#b-${s.id}">${s.en}</a>`).join('');
+bhbook.innerHTML = BH.map(s => {
+  let body;
+  if (s.deals) body = s.deals.map(([g, list]) => `<h4 class="dg">${g}</h4><div class="dl" tabindex="0" role="region" aria-label="${g} deals, scrolls sideways">${list.map(([n, p, c, img], i) =>
+    `<article class="dc"><div class="ph"><img src="${UN(img, 560, 400)}" alt="" loading="lazy" decoding="async" width="560" height="400"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="pr">${rs(p)}</span></div><div class="bd"><h5>${n}</h5><p>${c}</p><button type="button" class="dadd" data-shop="bake" data-name="${esc(g + ': ' + n)}" data-opt="Deal" data-price="${p}">Add deal</button></div></article>`).join('')}</div>`).join('');
+  else if (s.pizzas) body = `<p class="pz-note">Every pizza comes in four sizes: small ${rs(800)}, medium ${rs(1300)}, large ${rs(2000)} and family ${rs(2750)}.</p><div class="pz">${s.pizzas.map(([n, img]) =>
+    `<article class="pzc"><img src="${UN(img, 480, 480)}" alt="${esc(n)} pizza" loading="lazy" decoding="async" width="480" height="480"><h5>${n}</h5><div class="sz">${PIZZA_SIZES.map(([o, p]) => `<button type="button" data-shop="bake" data-name="${esc(n)} pizza" data-opt="${o}" data-price="${p}" aria-label="Add ${esc(n)} pizza, ${o}, ${rs(p)}">${o}<small>${p.toLocaleString('en-PK')}</small></button>`).join('')}</div></article>`).join('')}
+    <article class="pzc extra"><h5>Extra topping</h5><p>Vegetable topping</p><div class="sz">${[50, 80, 120, 180].map((p, i) => `<button type="button" data-shop="bake" data-name="Extra vegetable topping" data-opt="${PIZZA_SIZES[i][0]} pizza" data-price="${p}" aria-label="Add vegetable topping for a ${PIZZA_SIZES[i][0].toLowerCase()} pizza, ${rs(p)}">${PIZZA_SIZES[i][0][0]}<small>${p}</small></button>`).join('')}</div>
+      <p>Cheese and chicken topping</p><div class="sz">${[80, 150, 250, 350].map((p, i) => `<button type="button" data-shop="bake" data-name="Extra cheese and chicken topping" data-opt="${PIZZA_SIZES[i][0]} pizza" data-price="${p}" aria-label="Add cheese and chicken topping for a ${PIZZA_SIZES[i][0].toLowerCase()} pizza, ${rs(p)}">${PIZZA_SIZES[i][0][0]}<small>${p}</small></button>`).join('')}</div></article></div>`;
+  else body = `<div class="bl"><img class="bl-ph" src="${UN(s.img, 900, 600)}" alt="" loading="lazy" decoding="async" width="900" height="600"><ul class="bi">${s.items.map(([n, pr]) =>
+    `<li><b>${n}</b><span class="bo">${(typeof pr === 'number' ? [['Each', pr]] : pr).map(([o, p]) => priceBtn('bake', n, o === 'Each' ? '' : o, p, 'bp')).join('')}</span></li>`).join('')}</ul></div>`;
+  return `<section class="bs" id="b-${s.id}" aria-labelledby="bh-${s.id}"><h3 class="bs-h" id="bh-${s.id}">${s.en}</h3>${body}</section>`;
+}).join('');
+spy(bhnav, bhbook);
+
+const tickItems = ['Duo box Rs 680', 'Midnight deal from Rs 520', 'Family festival from Rs 2,500', 'Happy meal with a free toy', 'Pizza and much more', '11 pizzas, 4 sizes'];
 document.getElementById('tickTrack').innerHTML = [...tickItems, ...tickItems].map(t => `<span>${t}</span>`).join('');
 const tmr = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 
@@ -757,7 +942,7 @@ function addItem(it, btn){
   const ex = cart.find(i => i.key === key);
   if (ex) ex.qty++; else cart.push({ ...it, key, qty: 1 });
   save(); updateBadge(true); toast(`Added ${it.name}${it.opt && !['Plate','Each','Glass','Cup','Bowl','Bottle','Pack','Box','Deal'].includes(it.opt) ? ' (' + it.opt + ')' : ''}`);
-  if (btn){ const old = btn.textContent; btn.classList.add('done'); btn.textContent = 'Added'; setTimeout(() => { btn.classList.remove('done'); btn.textContent = old; }, 1100); }
+  if (btn && !btn.classList.contains('done')){ const old = btn.innerHTML; btn.classList.add('done'); btn.textContent = 'Added'; setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = old; }, 1100); }
   if (drawer.classList.contains('open')) renderCart();
 }
 document.addEventListener('click', e => {
