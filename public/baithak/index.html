@@ -700,12 +700,9 @@ footer .brand .name{color:#f6ecdd}
     </div>
   </div>
   <div class="bh-photo">
-    <div class="bh-reel" id="bhReel" role="img" aria-label="Short film: a pizza is made and baked, then served as a plate of all eleven Bake House flavours with one cheesy slice lifted">
-      <canvas class="shot" id="pizzaPlate"></canvas>
-    </div>
+    <div class="bh-reel" id="bhReel" role="img" aria-label="Short film: a pizza is made, baked in a wood-fired oven and served, with a slice lifted and the cheese stretching"></div>
     <span class="bh-cap" id="bhCap" aria-hidden="true"></span>
     <button class="reel-toggle bh-tog" id="bhToggle" type="button" aria-pressed="false">Pause video</button>
-    <div class="stamp" aria-label="11 pizza flavours from 800 rupees">11 pizza<br>flavours<b>Rs 800</b></div>
   </div>
 </section>
 <div class="ticker" aria-hidden="true"><div class="track" id="tickTrack"></div></div>
@@ -935,7 +932,6 @@ spy(bhnav, bhbook);
 /* ---------- Bake House reel: real pizza footage, ending on a plate of all 11 flavours ---------- */
 (function(){
   const box = document.getElementById('bhReel'), cap = document.getElementById('bhCap');
-  const cv = document.getElementById('pizzaPlate'), ctx = cv.getContext('2d');
   const PX = 'https://cdn.pixabay.com/video/';
   // [caption, clip, start as a share of the clip, seconds on screen]
   const SHOTS = [
@@ -945,10 +941,10 @@ spy(bhnav, bhbook);
     ['Into the oven', '2024/03/07/203351-920723989', .2, 3.8],
     ['Baking', '2018/07/08/17177-278954650', .25, 2.8],
     ['Ready', '2023/02/07/149678-796691098', .15, 3.4],
-    ['11 flavours, one plate', null, 0, 8]
+    ['Served hot', '2025/09/06/302135', 0, 6.5, .78]
   ];
   const small = matchMedia('(max-width: 700px)').matches;
-  let vids = null, cur = -1, timer = 0, visible = false, started = false, plateT0 = 0, paused = false;
+  let vids = null, cur = -1, timer = 0, visible = false, started = false, paused = false;
   const tog = document.getElementById('bhToggle');
   tog.addEventListener('click', () => {
     paused = !paused; tog.setAttribute('aria-pressed', paused); tog.textContent = paused ? 'Play video' : 'Pause video';
@@ -957,12 +953,13 @@ spy(bhnav, bhbook);
     else { if (v && v.tagName === 'VIDEO') v.play().catch(() => {}); timer = setTimeout(next, 1500); }
   });
   function build(){
-    vids = SHOTS.map(([, clip], i) => {
-      if (!clip) return cv;
+    vids = SHOTS.map(([, clip, , , hold], i) => {
       const v = document.createElement('video');
       v.className = 'shot'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = i < 2 ? 'auto' : 'metadata';
       (small ? ['small', 'tiny'] : ['medium', 'small']).forEach(q => { const s = document.createElement('source'); s.src = `${PX}${clip}_${q}.mp4`; s.type = 'video/mp4'; v.appendChild(s); });
-      box.insertBefore(v, cv); return v;
+      // the last shot stops on the cheese pull instead of running to the end
+      if (hold) v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime >= v.duration * hold) v.pause(); });
+      box.appendChild(v); return v;
     });
   }
   function seekPlay(v, frac){
@@ -973,8 +970,8 @@ spy(bhnav, bhbook);
   }
   async function next(){
     const n = (cur + 1) % SHOTS.length, el = vids[n];
-    if (el.tagName === 'VIDEO'){ el.preload = 'auto'; await seekPlay(el, SHOTS[n][2]); } else plateT0 = performance.now();
-    el.classList.add('on'); cap.textContent = SHOTS[n][0]; box.parentElement.classList.toggle('plate', el === cv);
+    el.preload = 'auto'; await seekPlay(el, SHOTS[n][2]);
+    el.classList.add('on'); cap.textContent = SHOTS[n][0];
     const prev = vids[cur];
     if (prev && prev !== el) setTimeout(() => { prev.classList.remove('on'); if (prev.tagName === 'VIDEO') prev.pause(); }, 900);
     const after = vids[(n + 1) % SHOTS.length]; if (after.tagName === 'VIDEO') after.preload = 'auto';
@@ -989,117 +986,9 @@ spy(bhnav, bhbook);
     if (visible && !was && !paused){ clearTimeout(timer); if (v && v.tagName === 'VIDEO') v.play().catch(() => {}); timer = setTimeout(next, 1500); }
   }).observe(box);
 
-  // The plate: 11 slices, each cut from a photo of that flavour, with one slice lifted and the cheese stretching.
-  const FLAV = BH.find(s => s.pizzas).pizzas;
-  const imgs = FLAV.map(([, id]) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.src = UN(id, 420, 420); return im; });
-  const N = FLAV.length, LIFT = 4;           // the Cheese lover slice gets lifted
-  let W = 0, H = 0, dpr = 1;
-  const fit = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
-  new ResizeObserver(fit).observe(cv); fit();
-  const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3);
-  function wedge(cx, cy, R, a0, a1){ ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, a0, a1); ctx.closePath(); }
-  function slice(i, cx, cy, R, a0, a1){
-    ctx.save(); wedge(cx, cy, R, a0, a1); ctx.clip();
-    const im = imgs[i];
-    // the middle of each flavour's photo (always pizza) is placed in the middle of its slice
-    if (im.complete && im.naturalWidth){ const m = (a0 + a1) / 2, gx = cx + Math.cos(m) * R * .55, gy = cy + Math.sin(m) * R * .55, sz = R * 1.25; ctx.drawImage(im, im.naturalWidth * .2, im.naturalHeight * .2, im.naturalWidth * .6, im.naturalHeight * .6, gx - sz / 2, gy - sz / 2, sz, sz); }
-    else { ctx.fillStyle = '#d99a3c'; ctx.fill(); }
-    // baked crust ring
-    const g = ctx.createRadialGradient(cx, cy, R * .8, cx, cy, R);
-    g.addColorStop(0, 'rgba(160,90,30,0)'); g.addColorStop(.55, 'rgba(198,128,56,.95)'); g.addColorStop(.85, '#c98a45'); g.addColorStop(1, '#8a5222');
-    ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-    ctx.restore();
-    ctx.strokeStyle = 'rgba(60,30,10,.55)'; ctx.lineWidth = 1.4; wedge(cx, cy, R, a0, a1); ctx.stroke();
-  }
-  function draw(now){
-    requestAnimationFrame(draw);
-    if (!cv.classList.contains('on') || !W || !visible) return;
-    const t = (now - plateT0) / 1000;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const bg = ctx.createRadialGradient(W * .6, H * .5, 10, W * .6, H * .5, Math.max(W, H) * .75);
-    bg.addColorStop(0, '#3a2a1c'); bg.addColorStop(1, '#141110'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    const R = Math.min(W * (small ? .32 : .27), H * .32), cx = W * (small ? .44 : .52), cy = H * (small ? .58 : .55);
-    // wooden board
-    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
-    const wb = ctx.createRadialGradient(cx - R * .3, cy - R * .4, R * .2, cx, cy, R * 1.2);
-    wb.addColorStop(0, '#9b6b3e'); wb.addColorStop(1, '#5e3c20'); ctx.fillStyle = wb;
-    ctx.beginPath(); ctx.arc(cx, cy, R * 1.14, 0, 7); ctx.fill(); ctx.restore();
-    ctx.strokeStyle = 'rgba(40,22,8,.35)'; ctx.lineWidth = 1;
-    for (let k = 1; k < 6; k++){ ctx.beginPath(); ctx.arc(cx, cy, R * (1.14 - k * .012), 0, 7); ctx.stroke(); }
-    const step = Math.PI * 2 / N, base = -.45 - (LIFT + .5) * step;   // turned so the lifted slice points up and to the right
-    // slices settle one after another
-    for (let i = 0; i < N; i++){
-      if (i === LIFT) continue;
-      const k = ease((t - i * .09) / .5);
-      if (k <= 0) continue;
-      const a0 = base + i * step, a1 = a0 + step, mid = (a0 + a1) / 2, off = (1 - k) * R * .25;
-      ctx.globalAlpha = k; slice(i, cx + Math.cos(mid) * off, cy + Math.sin(mid) * off, R, a0, a1); ctx.globalAlpha = 1;
-    }
-    // the lifted slice (Cheese lover), pulled outwards with cheese stretching back to the plate
-    const a0 = base + LIFT * step, a1 = a0 + step, mid = (a0 + a1) / 2;
-    const appear = ease((t - LIFT * .09) / .5), lift = ease((t - 1.9) / 1.8), bob = Math.sin(t * 1.7) * .02 * lift;
-    if (appear > 0){
-      const ux = Math.cos(mid), uy = Math.sin(mid);
-      const dx = ux * R * (.36 + bob) * lift, dy = uy * R * (.36 + bob) * lift - R * .12 * lift;
-      if (lift > .01){
-        // the empty place on the plate, with melted cheese left behind
-        ctx.save(); wedge(cx, cy, R * .94, a0 + .015, a1 - .015); ctx.clip();
-        const gg = ctx.createRadialGradient(cx, cy, 0, cx, cy, R); gg.addColorStop(0, '#6b3f1d'); gg.addColorStop(1, '#4a2b14');
-        ctx.fillStyle = gg; ctx.fill();
-        ctx.fillStyle = 'rgba(246,214,120,.9)';
-        for (let b = 0; b < 9; b++){ const ang = a0 + step * (.15 + .7 * ((b * 53) % 10) / 10), rr = R * (.1 + .75 * ((b * 31) % 10) / 10);
-          ctx.beginPath(); ctx.ellipse(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr, R * .045, R * .025, ang, 0, 7); ctx.fill(); }
-        ctx.restore();
-        // the shadow the lifted slice throws on the board
-        ctx.save(); ctx.globalAlpha = .35 * lift; ctx.fillStyle = '#000'; ctx.filter = 'blur(10px)';
-        wedge(cx + dx + R * .06, cy + dy + R * .16, R, a0, a1); ctx.fill(); ctx.restore();
-        // cheese strings
-        const n = 14;
-        for (let k = 0; k < n; k++){
-          const f = ((k * 7) % n) / (n - 1), ang = a0 + step * (.12 + .76 * f);
-          const r0 = R * (.04 + .32 * ((k * 5) % 7) / 6), r1 = R * (.12 + .3 * ((k * 3) % 5) / 4);
-          const x0 = cx + Math.cos(ang) * r0, y0 = cy + Math.sin(ang) * r0;
-          const x1 = cx + dx + Math.cos(ang) * r1, y1 = cy + dy + Math.sin(ang) * r1;
-          const len = Math.hypot(x1 - x0, y1 - y0), droop = len * (.18 + .06 * (k % 3)) + Math.sin(t * 2 + k) * 3;
-          const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 + droop;
-          const w = Math.max(1, R * (.018 + .012 * (k % 4)) * (1.15 - .5 * lift));
-          ctx.lineCap = 'round';
-          ctx.strokeStyle = '#efc65a'; ctx.lineWidth = w * 1.5;
-          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mx, my, x1, y1); ctx.stroke();
-          ctx.strokeStyle = '#fde7a4'; ctx.lineWidth = w * .7;
-          ctx.beginPath(); ctx.moveTo(x0, y0 - 1); ctx.quadraticCurveTo(mx, my - 1.5, x1, y1 - 1); ctx.stroke();
-        }
-      }
-      ctx.save(); ctx.globalAlpha = appear;
-      ctx.translate(cx + dx, cy + dy); ctx.scale(1 + .08 * lift, 1 + .08 * lift); ctx.rotate(.05 * lift);
-      slice(LIFT, 0, 0, R, a0, a1); ctx.restore(); ctx.globalAlpha = 1;
-      // a few strings hang over the front of the slice too
-      if (lift > .3){
-        ctx.save(); ctx.globalAlpha = (lift - .3) / .7;
-        for (let k = 0; k < 5; k++){
-          const ang = a0 + step * (.25 + .12 * k), r1 = R * (.08 + .05 * k);
-          const x1 = cx + dx + Math.cos(ang) * r1, y1 = cy + dy + Math.sin(ang) * r1;
-          ctx.strokeStyle = 'rgba(253,231,164,.9)'; ctx.lineWidth = Math.max(1, R * .012); ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(x1 - ux * R * .08, y1 + R * .06, x1 - ux * R * .18, y1 - uy * R * .14 + R * .05); ctx.stroke();
-        }
-        ctx.restore();
-      }
-    }
-    // flavour names round the board, once everything has landed
-    const lbl = ease((t - 1.3) / .8);
-    if (lbl > 0 && !small){
-      ctx.globalAlpha = lbl; ctx.font = `600 ${Math.max(11, R * .062)}px Hind, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      for (let i = 0; i < N; i++){ if (i === LIFT) continue;
-        const m = base + (i + .5) * step, x = cx + Math.cos(m) * R * 1.32, y = cy + Math.sin(m) * R * 1.27;
-        ctx.fillStyle = 'rgba(20,16,14,.7)'; const tw = ctx.measureText(FLAV[i][0]).width + 14; ctx.beginPath(); ctx.roundRect(x - tw / 2, y - 11, tw, 22, 11); ctx.fill();
-        ctx.fillStyle = '#f5e3b8'; ctx.fillText(FLAV[i][0], x, y + 1); }
-      ctx.globalAlpha = 1;
-    }
-  }
-  requestAnimationFrame(draw);
 })();
 
-const tickItems = ['Fresh pizza from Rs 800', 'Duo box Rs 680', 'Midnight deal from Rs 520', 'Family festival from Rs 2,500', 'Happy meal with a free toy', 'Pizza and much more', '11 pizzas, 4 sizes'];
+const tickItems = ['Fresh pizza, 11 flavours', 'Duo box Rs 680', 'Midnight deal from Rs 520', 'Family festival from Rs 2,500', 'Happy meal with a free toy', 'Pizza and much more', '11 pizzas, 4 sizes'];
 document.getElementById('tickTrack').innerHTML = [...tickItems, ...tickItems].map(t => `<span>${t}</span>`).join('');
 const tmr = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 
