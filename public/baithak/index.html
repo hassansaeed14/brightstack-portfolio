@@ -620,6 +620,59 @@ footer .brand .name{color:#f6ecdd}
 .map-wrap{display:flex;flex-direction:column;gap:10px}
 .map-note{font-size:14px;color:var(--ink-soft)}
 .map{width:100%;height:100%;min-height:380px;border:0;border-radius:12px;box-shadow:0 0 0 6px #f6f1e6,0 0 0 7px rgba(35,48,90,.2);background:#e2dac9}
+
+/* ===== menu sections that open, with a row and photo per dish ===== */
+.mbook,#bhbook{display:grid;gap:12px;padding-top:12px}
+.cat{background:#f6f1e6;border:1px solid rgba(35,48,90,.16);border-radius:16px;overflow:hidden;scroll-margin-top:130px;box-shadow:0 14px 26px -24px rgba(36,28,23,.6)}
+#bake .cat{background:#fff;border:0;box-shadow:0 1px 0 rgba(23,20,18,.08),0 14px 26px -18px rgba(80,50,0,.45)}
+.cat-h{list-style:none;display:flex;align-items:center;gap:18px;padding:12px 18px 12px 12px;cursor:pointer;transition:background .2s}
+.cat-h::-webkit-details-marker{display:none}
+.cat-h:hover{background:rgba(224,165,38,.12)}
+.cat-h img{width:84px;height:84px;border-radius:12px;object-fit:cover;flex:none;background:#d9cfbd}
+.cat-t{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.cat-t b{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1.1}
+#bake .cat-t b{font-family:var(--heavy);letter-spacing:.5px}
+.cat-t .urdu{font-size:20px;color:var(--lacquer)}
+.cat-t small{flex-basis:100%;font-size:14.5px;color:var(--ink-soft)}
+#bake .cat-t small{color:#5d554b}
+.cat-c{width:38px;height:38px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;border-radius:50%;padding:8px;border:1.5px solid rgba(35,48,90,.35);color:var(--indigo);transition:transform .35s ease,background .2s}
+#bake .cat-c{color:var(--bk);border-color:rgba(23,20,18,.35)}
+.cat[open] .cat-c{transform:rotate(180deg);background:var(--turmeric);border-color:var(--turmeric);color:var(--ink)}
+#bake .cat[open] .cat-c{background:var(--mustard);border-color:var(--mustard)}
+.cat::details-content{height:0;overflow:hidden;transition:height .4s ease,content-visibility .4s allow-discrete}
+.cat[open]::details-content{height:auto}
+.cat-b{padding:4px 18px 18px}
+.rl{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.ri{display:grid;grid-template-columns:64px 1fr;grid-template-areas:"img name" "img opts";column-gap:14px;row-gap:6px;align-items:center;padding:12px 0;border-top:1px dashed rgba(35,48,90,.22)}
+#bake .ri{border-color:rgba(23,20,18,.15)}
+.ri img{grid-area:img;width:64px;height:64px;border-radius:12px;object-fit:cover;background:#d9cfbd;align-self:start}
+.ri-n{grid-area:name;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.ri-n b{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.25}
+#bake .ri-n b{font-family:var(--body);font-weight:600;font-size:17px}
+.ri-n .urdu{font-size:16px;color:var(--lacquer);line-height:1.5}
+.ri-n small{flex-basis:100%;font-size:13.5px;color:var(--ink-soft);line-height:1.45}
+.ri .mo{grid-area:opts;justify-content:flex-start}
+.pq{display:inline-flex;align-items:center;gap:4px}
+.pq-m{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--indigo);background:#fff;color:var(--indigo);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+#bake .pq-m{border-color:var(--bk);color:var(--bk)}
+.pq-m[hidden]{display:none}
+.pq-n{font-style:normal;font-weight:700;background:var(--turmeric);color:var(--ink);border-radius:999px;padding:1px 7px;font-size:12.5px;margin-left:2px}
+.pq-n[hidden]{display:none}
+.pq.in .pp,.pq.in .bp{box-shadow:0 0 0 2px var(--turmeric)}
+.daig-b{padding-top:6px}
+.cat .dl{margin-bottom:6px}
+@media (max-width:900px){.rl{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .cat-h{gap:12px;padding:10px 12px 10px 10px}
+  .cat-h img{width:62px;height:62px;border-radius:10px}
+  .cat-t .urdu{font-size:17px}
+  .cat-c{width:34px;height:34px;padding:7px}
+  .cat-b{padding:2px 12px 14px}
+  .ri{grid-template-columns:56px 1fr;column-gap:12px}
+  .ri img{width:56px;height:56px}
+  .cat .dl{margin:0 -12px;padding:4px 12px 14px}
+}
+@media (prefers-reduced-motion:reduce){.cat::details-content,.cat-c{transition:none}}
 </style>
 </head>
 <body>
@@ -941,7 +994,7 @@ const BH = [
 // One photo per dish (Unsplash), keyed by the dish's English name.
 const PIC = {
   'Halwa puri':'1638690239774-2fcf6ad3db02','Halwa':'1667185487417-c4ca98eb0352','Egg, half or full fry':'1776596098607-0b656ed30b90','Omelette':'1510693206972-df098062cb71',
-  'Sada channa':'1516714435131-44d6b64dc6a2','Dahi':'1627308594190-a057cd4bfac8','Paratha':'1683533743190-89c9b19f9ea6','Roghni naan':'1559561724-4ea348cd867f',
+  'Sada channa':'1516714435131-44d6b64dc6a2','Dahi':'1571212515416-fef01fc43637','Paratha':'1683533743190-89c9b19f9ea6','Roghni naan':'1559561724-4ea348cd867f',
   'Chai':'1619581073186-5b4ae1b0caad','Lassi':'1774428755046-f1a9b662ecb8',
   'Chicken tikka piece':'1610057099431-d73a1c9d2f2f','Malai tikka piece':'1781332150932-e4af32932ee9','Chicken tikka boti, 4 pcs':'1599487488170-d11ec9c172f0',
   'Achari boti, 4 pcs':'1765360024331-25b63e85272e','Malai boti, 4 pcs':'1649295948526-fd64e7248754','Afghani boti, 4 pcs':'1605908580297-f3e1c02e64ff',
@@ -960,18 +1013,18 @@ const PIC = {
   'Chicken red handi':'1772730064970-a7b2735c93b9','Chicken white handi':'1750190623754-9f698db37f96','Chicken makhni handi':'1603894584373-5ac82b2ae398',
   'Mutton rosh':'1608500218861-01091cdc501e','Mutton rosh, per kg':'1608500219063-e5164085cd6f',
   'Grill fish':'1765265432607-cdc1060294ba','Boneless fish':'1665401015549-712c0dc5ef85','Fried fish':'1579208030886-b937da0925dc',
-  'Steam roast':'1598103442097-8b74394b95c6','Chicken piece, 1/8':'1727280376746-b89107a5b0df','Shami kabab, a dozen':'1780130808973-2cbf58cc91e9',
-  'Mix sabzi':'1587040690786-b091531837a2','Saag':'1716959669858-11d415bdead6','Kadhi pakora':'1720949579179-b4d04403f548','Daal mash':'1627366422957-3efa9c6df0fc',
+  'Steam roast':'1598103442097-8b74394b95c6','Chicken piece, 1/8':'1727280376746-b89107a5b0df','Shami kabab, a dozen':'1653982960203-c8361d7bed96',
+  'Mix sabzi':'1587040690786-b091531837a2','Saag':'1716959669858-11d415bdead6','Kadhi pakora':'1772457677641-394bbc0c20f6','Daal mash':'1627366422957-3efa9c6df0fc',
   'Daal channa':'1582576163090-09d3b6f8a969','Shahi daal':'1668236534990-73c4ed23043c','Beef qeema':'1609183556292-f208be1a9644','Beef qorma':'1664741662725-bd131742b7b7',
   'Chicken qeema':'1588594907301-823478af8be5','Chicken qorma':'1603496987674-79600a000f55',
   'Chicken pulao, double':'1719239885399-f87d992e0f18','Chicken pulao, single':'1631515243349-e0cb75fb8d3a','Chicken pulao':'1789992252165-28c05878c442',
   'Kabab pulao':'1645177628172-a94c1f96e6db','Sada pulao':'1630409351211-d62ab2d24da4',
   'Roti':'1780907084884-ded9fddbb474','Plain naan':'1697155406014-04dc649b0953','Till wala naan':'1725483990094-e95226a16db7','Kalwanji roghni naan':'1780907084874-14d202d39bf1',
   'Qeemay wala naan':'1724116382212-2d18c7272318','Chicken wala naan':'1631875962715-e36c2d5189ca','Kashmiri kulcha':'1580689376629-2c4ef0920e79',
-  'Ras malai':'1694402594431-23c594be1745','Kheer':'1606728099646-68d5a0a4d423','Special zarda':'1646578515903-67873a5398f9','Gulab jaman':'1593701461250-d7b22dfd3a77',
+  'Ras malai':'1714799263412-2e0c1f875959','Kheer':'1723130155764-77d9c4980789','Special zarda':'1747518596371-ab78bd612d09','Gulab jaman':'1635952346904-95f2ccfcd029',
   'Gajraila':'1517244683847-7456b63c5969','Gajraila, plate':'1610432589024-5f02f76549cf',
   'Qehwa':'1627435601361-ec25f5b1d0e5','Mineral water':'1523362628745-0c100150b504','Regular drink':'1561641377-f7456d23aa9b','Cold drink':'1625126590447-cb769384e1f0',
-  'Raita and chatni':'1752673508949-f4aeeaef75f0','Special salad':'1512621776951-a57141f2eefd',
+  'Raita and chatni':'1679735107918-15112296e28d','Special salad':'1512621776951-a57141f2eefd',
   // Bake House
   'Crispy mack':'1606755962773-d324e0a13086','Zinger burger':'1655895176036-bf1a11326e5c','Zinger boxer':'1615297928064-24977384d0da','Zingrella burger':'1551782450-a2132b4ba21d',
   'Cheezilla burger':'1568901346375-23c9450c58cd','Zinger stacker':'1551782450-17144efb9c50','Chicken grill':'1594212699903-ec8a3eca50f5','Fish burger':'1627587780063-1655815c958b',
@@ -994,54 +1047,59 @@ function optsOf(sec, prices){
   if (Array.isArray(prices[0])) return prices;
   return prices.map((p, i) => [sec.opts[i], p]).filter(([, p]) => p != null);
 }
-// A dish card: photo, name, and if it comes in sizes, a choice to make first. The price shows once a size is picked.
-function card(shop, name, ur, opts, pic, desc){
-  const one = opts.length === 1, [o0, p0] = opts[0];
-  const add = one ? `data-shop="${shop}" data-name="${esc(name)}" data-opt="${esc(o0)}" data-price="${p0}"` : 'disabled';
-  return `<article class="ic" data-q="${esc((name + ' ' + (ur || '') + ' ' + (desc || '')).toLowerCase())}" data-shop="${shop}" data-name="${esc(name)}">
-    <img src="${UN(pic, 520, 390)}" alt="" loading="lazy" decoding="async" width="520" height="390">
-    <div class="ic-b"><h4>${name}${ur ? `<span class="urdu" lang="ur">${ur}</span>` : ''}</h4>${desc ? `<p>${desc}</p>` : ''}
-      ${one ? '' : `<div class="ic-o" role="radiogroup" aria-label="Choose for ${esc(name)}">${opts.map(([o, p]) => `<button type="button" role="radio" aria-checked="false" data-o="${esc(o)}" data-p="${p}">${esc(o)}</button>`).join('')}</div>`}
-      <div class="ic-f"><span class="ic-p${one ? '' : ' wait'}" aria-live="polite">${one ? rs(p0) : `Choose ${opts.length === 2 && /Full|Leg|1 kg|Plate|Small|Large|Regular/.test(opts[0][0]) ? opts.map(o => o[0].toLowerCase()).join(' or ') : 'a size'}`}</span>
-      <button type="button" class="ic-add" ${add} aria-label="Add ${esc(name)} to your order"><i aria-hidden="true">+</i>Add</button></div></div></article>`;
+// A price button. It adds one to the order; once the dish is in the order it shows how many, with a minus to take one off.
+const qkey = (shop, name, opt) => [shop, name, opt, ''].join('|');
+const priceBtn = (shop, name, opt, p, cls) => `<span class="pq" data-k="${esc(qkey(shop, name, opt))}"><button type="button" class="pq-m" data-k="${esc(qkey(shop, name, opt))}" aria-label="One less ${esc(name)}${opt && opt !== 'Plate' ? ', ' + esc(opt) : ''}" hidden>&minus;</button><button type="button" class="${cls}" data-shop="${shop}" data-name="${esc(name)}" data-opt="${esc(opt)}" data-price="${p}" aria-label="Add ${esc(name)}${opt && opt !== 'Plate' ? ', ' + esc(opt) : ''}, ${rs(p)}">${opt && opt !== 'Plate' && opt !== 'Each' ? `<span>${esc(opt)}</span>` : ''}<b>${rs(p)}</b><i aria-hidden="true">+</i><em class="pq-n" hidden></em></button></span>`;
+function syncQty(){
+  document.querySelectorAll('.pq').forEach(w => {
+    const it = cart.find(i => i.key === w.dataset.k), n = it ? it.qty : 0;
+    const em = w.querySelector('.pq-n'), m = w.querySelector('.pq-m');
+    em.hidden = !n; em.textContent = n ? '× ' + n : ''; m.hidden = !n; w.classList.toggle('in', !!n);
+  });
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('.ic-o button'); if (!b) return;
-  const c = b.closest('.ic'), add = c.querySelector('.ic-add');
-  c.querySelectorAll('.ic-o button').forEach(x => x.setAttribute('aria-checked', x === b));
-  Object.assign(add.dataset, { shop: c.dataset.shop, name: c.dataset.name, opt: b.dataset.o, price: b.dataset.p });
-  add.disabled = false; add.setAttribute('aria-label', `Add ${c.dataset.name}, ${b.dataset.o}, ${rs(+b.dataset.p)}`);
-  const pr = c.querySelector('.ic-p'); pr.textContent = rs(+b.dataset.p); pr.classList.remove('pop', 'wait'); void pr.offsetWidth; pr.classList.add('pop');
+  const m = e.target.closest('.pq-m'); if (!m) return;
+  const it = cart.find(i => i.key === m.dataset.k); if (!it) return;
+  it.qty--; if (it.qty <= 0) cart = cart.filter(i => i !== it);
+  save(); updateBadge(); if (drawer.classList.contains('open')) renderCart();
 });
-// keyboard: arrows move between the choices in a card
-document.addEventListener('keydown', e => {
-  const b = e.target.closest && e.target.closest('.ic-o button'); if (!b) return;
-  const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!k) return;
-  e.preventDefault(); const all = [...b.parentElement.children], n = all[(all.indexOf(b) + k + all.length) % all.length]; n.focus(); n.click();
-});
+const row = (shop, name, ur, opts, pic, desc, cls) => `<li class="ri" data-q="${esc((name + ' ' + (ur || '') + ' ' + (desc || '')).toLowerCase())}">
+  <img src="${UN(pic, 160, 160)}" alt="" loading="lazy" decoding="async" width="160" height="160">
+  <div class="ri-n"><b>${name}</b>${ur ? `<span class="urdu" lang="ur">${ur}</span>` : ''}${desc ? `<small>${desc}</small>` : ''}</div>
+  <div class="mo">${opts.map(([o, p]) => priceBtn(shop, name, o, p, cls)).join('')}</div></li>`;
+const chev = '<svg class="cat-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const cat = (id, en, ur, img, count, note, body) => `<details class="cat" id="${id}"><summary class="cat-h"><img src="${UN(img, 220, 220)}" alt="" loading="lazy" decoding="async" width="220" height="220"><span class="cat-t"><b>${en}</b>${ur ? `<span class="urdu" lang="ur">${ur}</span>` : ''}<small>${count}${note ? ' · ' + note : ''}</small></span>${chev}</summary><div class="cat-b">${body}</div></details>`;
 
 const mbook = document.getElementById('mbook'), mnav = document.getElementById('mnav');
 mnav.innerHTML = MENU.map(s => `<a href="#m-${s.id}" data-id="${s.id}">${s.en}</a>`).join('') + '<a href="#m-daig" data-id="daig">Daig orders</a>';
 mbook.innerHTML = MENU.map(s => {
-  const cards = s.platters
-    ? s.platters.map(([n, p, c]) => card('baithak', n, '', [['Platter', p]], PIC[n], c)).join('')
-    : s.items.map(([en, ur, pr]) => card('baithak', en, ur, optsOf(s, pr), s.id === 'drinks' && en === 'Lassi' ? LASSI_DRINKS : s.id === 'drinks' && en === 'Chai' ? CHAI_DRINKS : PIC[en] || s.img)).join('');
-  return `<section class="mc" id="m-${s.id}" aria-labelledby="mh-${s.id}">
-    <div class="mc-h"><h3 id="mh-${s.id}">${s.en}</h3><span class="urdu" lang="ur">${s.ur}</span>${s.note ? `<small>${s.note}</small>` : ''}</div>
-    <div class="ig">${cards}</div></section>`;
-}).join('') + `<section class="mc daig" id="m-daig" aria-labelledby="mh-daig">
-    <div class="mc-h"><h3 id="mh-daig">Daig and special orders</h3><span class="urdu" lang="ur">اسپیشل آرڈر / تیار دیگیں</span><small>Wedding and event orders taken.</small></div>
-    <div class="daig-in"><img src="${UN('1631515243349-e0cb75fb8d3a', 700, 460)}" alt="" loading="lazy" decoding="async" width="700" height="460"><div><ul class="chips">${DAIG.map(d => `<li>${d}</li>`).join('')}</ul><p class="daig-p">Daigs are cooked to order, so call a day or two ahead with the dish and the headcount.</p><a class="btn ink" href="tel:+92997300082">Call 0997 300082 to order</a></div></div></section>`;
+  const list = s.platters
+    ? s.platters.map(([n, p, c]) => row('baithak', n, '', [['Platter', p]], PIC[n], c, 'pp')).join('')
+    : s.items.map(([en, ur, pr]) => row('baithak', en, ur, optsOf(s, pr), s.id === 'drinks' && en === 'Lassi' ? LASSI_DRINKS : s.id === 'drinks' && en === 'Chai' ? CHAI_DRINKS : PIC[en] || s.img, '', 'pp')).join('');
+  const n = (s.platters || s.items).length;
+  return cat('m-' + s.id, s.en, s.ur, s.img, `${n} ${s.platters ? 'platters' : n === 1 ? 'dish' : 'dishes'}`, s.note, `<ul class="rl">${list}</ul>`);
+}).join('') + cat('m-daig', 'Daig and special orders', 'اسپیشل آرڈر / تیار دیگیں', '1631515243349-e0cb75fb8d3a', `${DAIG.length} dishes`, 'for weddings and events',
+  `<div class="daig-b"><ul class="chips">${DAIG.map(d => `<li>${d}</li>`).join('')}</ul><p class="daig-p">Daigs are cooked to order, so call a day or two ahead with the dish and the headcount.</p><a class="btn ink" href="tel:+92997300082">Call 0997 300082 to order</a></div>`);
 
-// Search: hides dishes that don't match, and any section left empty.
+// Tapping a section in the bar opens it.
+function openFromNav(nav){
+  nav.addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return;
+    const d = document.querySelector(a.getAttribute('href')); if (d && d.tagName === 'DETAILS') d.open = true;
+  });
+}
+openFromNav(mnav);
+
+// Search: opens the sections with a match and hides the dishes that don't match.
 const mq = document.getElementById('mq'), mnone = document.getElementById('mnone');
 mq.addEventListener('input', () => {
   const q = mq.value.trim().toLowerCase(); let any = false;
-  mbook.querySelectorAll('.mc').forEach(sec => {
+  mbook.querySelectorAll('.cat').forEach(sec => {
     let n = 0;
-    sec.querySelectorAll('.ic').forEach(c => { const ok = !q || c.dataset.q.includes(q); c.hidden = !ok; if (ok) n++; });
-    if (sec.classList.contains('daig')) n = !q || sec.textContent.toLowerCase().includes(q) ? 1 : 0;
+    sec.querySelectorAll('.ri').forEach(r => { const ok = !q || r.dataset.q.includes(q); r.hidden = !ok; if (ok) n++; });
+    if (sec.id === 'm-daig') n = !q || sec.textContent.toLowerCase().includes(q) ? 1 : 0;
     sec.hidden = !n; if (n) any = true;
+    if (q && n) sec.open = true;
   });
   mnone.hidden = any;
 });
@@ -1066,15 +1124,23 @@ spy(mnav, mbook);
 const bhbook = document.getElementById('bhbook'), bhnav = document.getElementById('bhnav');
 bhnav.innerHTML = BH.map(s => `<a href="#b-${s.id}">${s.en}</a>`).join('');
 bhbook.innerHTML = BH.map(s => {
-  let body;
-  if (s.deals) body = s.deals.map(([g, list]) => `<h4 class="dg">${g}</h4><div class="dl" tabindex="0" role="region" aria-label="${g} deals, scrolls sideways">${list.map(([n, p, c, img], i) =>
-    `<article class="dc"><div class="ph"><img src="${UN(img, 560, 400)}" alt="" loading="lazy" decoding="async" width="560" height="400"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="pr">${rs(p)}</span></div><div class="bd"><h5>${n}</h5><p>${c}</p><button type="button" class="dadd" data-shop="bake" data-name="${esc(g + ': ' + n)}" data-opt="Deal" data-price="${p}">Add deal</button></div></article>`).join('')}</div>`).join('');
-  else if (s.pizzas) body = `<p class="pz-note">Every pizza comes in small, medium, large and family sizes. Pick a size to see its price.</p><div class="ig">${s.pizzas.map(([n, img]) => card('bake', n + ' pizza', '', PIZZA_SIZES, img)).join('')}
-    ${card('bake', 'Extra vegetable topping', '', [50, 80, 120, 180].map((p, i) => [PIZZA_SIZES[i][0] + ' pizza', p]), '1590947132387-155cc02f3212', 'Added to any pizza.')}
-    ${card('bake', 'Extra cheese and chicken topping', '', [80, 150, 250, 350].map((p, i) => [PIZZA_SIZES[i][0] + ' pizza', p]), '1593504049359-74330189a345', 'Added to any pizza.')}</div>`;
-  else body = `<div class="ig">${s.items.map(([n, pr]) => card('bake', n, '', typeof pr === 'number' ? [['Each', pr]] : pr, n === 'Mineral water' ? BH_WATER : PIC[n] || s.img)).join('')}</div>`;
-  return `<section class="bs" id="b-${s.id}" aria-labelledby="bh-${s.id}"><h3 class="bs-h" id="bh-${s.id}">${s.en}</h3>${body}</section>`;
+  let body, count, img = s.img;
+  if (s.deals){
+    count = s.deals.reduce((t, [, l]) => t + l.length, 0) + ' deals'; img = '1594212699903-ec8a3eca50f5';
+    body = s.deals.map(([g, list]) => `<h4 class="dg">${g}</h4><div class="dl" tabindex="0" role="region" aria-label="${g} deals, scrolls sideways">${list.map(([n, p, c, im], i) =>
+      `<article class="dc"><div class="ph"><img src="${UN(im, 560, 400)}" alt="" loading="lazy" decoding="async" width="560" height="400"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="pr">${rs(p)}</span></div><div class="bd"><h5>${n}</h5><p>${c}</p>${priceBtn('bake', g + ': ' + n, 'Deal', p, 'dadd')}</div></article>`).join('')}</div>`).join('');
+  } else if (s.pizzas){
+    count = s.pizzas.length + ' flavours, 4 sizes'; img = '1565299624946-b28f40a0ae38';
+    body = `<ul class="rl">${s.pizzas.map(([n, im]) => row('bake', n + ' pizza', '', PIZZA_SIZES, im, '', 'bp')).join('')}
+      ${row('bake', 'Extra vegetable topping', '', [50, 80, 120, 180].map((p, i) => [PIZZA_SIZES[i][0] + ' pizza', p]), '1590947132387-155cc02f3212', 'Added to any pizza', 'bp')}
+      ${row('bake', 'Extra cheese and chicken topping', '', [80, 150, 250, 350].map((p, i) => [PIZZA_SIZES[i][0] + ' pizza', p]), '1593504049359-74330189a345', 'Added to any pizza', 'bp')}</ul>`;
+  } else {
+    count = s.items.length + (s.items.length === 1 ? ' item' : ' items');
+    body = `<ul class="rl">${s.items.map(([n, pr]) => row('bake', n, '', typeof pr === 'number' ? [['Each', pr]] : pr, n === 'Mineral water' ? BH_WATER : PIC[n] || s.img, '', 'bp')).join('')}</ul>`;
+  }
+  return cat('b-' + s.id, s.en, '', img, count, '', body);
 }).join('');
+openFromNav(bhnav);
 spy(bhnav, bhbook);
 
 /* ---------- Bake House reel: real pizza footage, ending on a plate of all 11 flavours ---------- */
@@ -1148,6 +1214,7 @@ const subtotal = () => cart.reduce((s, i) => s + i.price * i.qty, 0);
 const count = () => cart.reduce((s, i) => s + i.qty, 0);
 const cartBtn = document.getElementById('cartBtn');
 function updateBadge(bump){
+  if (typeof syncQty === 'function') syncQty();
   document.getElementById('cartCount').textContent = count();
   document.getElementById('cartLbl').textContent = count() ? 'Your order ' + rs(subtotal()) : 'Your order';
   document.body.classList.toggle('has-cart', count() > 0);
@@ -1165,7 +1232,7 @@ function addItem(it, btn){
   const ex = cart.find(i => i.key === key);
   if (ex) ex.qty++; else cart.push({ ...it, key, qty: 1 });
   save(); updateBadge(true); toast(`Added ${it.name}${it.opt && !['Plate','Each','Glass','Cup','Bowl','Bottle','Pack','Box','Deal'].includes(it.opt) ? ' (' + it.opt + ')' : ''}`);
-  if (btn && !btn.classList.contains('done')){ const old = btn.innerHTML; btn.classList.add('done'); btn.textContent = 'Added'; setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = old; }, 1100); }
+  if (btn && !btn.classList.contains('done')){ const old = btn.innerHTML; btn.classList.add('done'); btn.textContent = 'Added'; setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = old; syncQty(); }, 1100); }
   if (drawer.classList.contains('open')) renderCart();
 }
 document.addEventListener('click', e => {
