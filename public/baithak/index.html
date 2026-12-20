@@ -197,8 +197,15 @@ body.bake .to-top{background:#171412;box-shadow:0 10px 24px rgba(0,0,0,.35),inse
 .btn.outline:hover{box-shadow:inset 0 0 0 2px #fff}
 .bh-photo{position:relative;min-height:460px}
 .bh-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bh-reel{position:absolute;inset:0;background:#141110 url('https://cdn.pixabay.com/video/2024/03/07/203351-920723989_tiny.jpg') center/cover}
+.bh-reel .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.bh-reel .shot.on{opacity:1}
+.bh-cap{position:absolute;z-index:2;left:22%;bottom:28px;background:rgba(23,20,18,.72);color:var(--mustard);font-family:var(--heavy);letter-spacing:.8px;font-size:18px;padding:5px 14px;border-radius:999px}
+.bh-cap:empty{display:none}
+.bh-photo.plate .stamp{opacity:0}
+.stamp b{display:block}
 .bh-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bk) 0,rgba(23,20,18,.6) 18%,rgba(23,20,18,0) 50%)}
-.stamp{position:absolute;z-index:2;right:7%;bottom:11%;width:178px;height:178px;border-radius:50%;background:var(--ketchup);color:#fff;display:grid;place-content:center;text-align:center;font-family:var(--heavy);font-size:20px;line-height:1.05;letter-spacing:.5px;transform:rotate(-9deg);box-shadow:0 16px 34px rgba(0,0,0,.45);border:3px dashed rgba(255,255,255,.55);outline:6px solid var(--ketchup)}
+.stamp{position:absolute;z-index:2;right:7%;bottom:11%;transition:opacity .6s;width:178px;height:178px;border-radius:50%;background:var(--ketchup);color:#fff;display:grid;place-content:center;text-align:center;font-family:var(--heavy);font-size:20px;line-height:1.05;letter-spacing:.5px;transform:rotate(-9deg);box-shadow:0 16px 34px rgba(0,0,0,.45);border:3px dashed rgba(255,255,255,.55);outline:6px solid var(--ketchup)}
 .stamp b{display:block;font-size:46px;font-weight:400;margin-top:4px}
 .ticker{background:var(--mustard);color:var(--bk);overflow:hidden;white-space:nowrap;font-family:var(--heavy);font-size:24px;letter-spacing:1px;padding:10px 0;position:relative;z-index:2}
 .ticker .track{display:inline-flex;gap:38px;padding-right:38px;animation:tick 28s linear infinite}
@@ -319,6 +326,7 @@ footer .brand .name{color:#f6ecdd}
   .bh-photo::before{background:linear-gradient(0deg,var(--bk) 0,rgba(23,20,18,0) 45%)}
   .bh-hero .copy{padding:10px 5vw 60px}
   .stamp{width:130px;height:130px;font-size:16px;bottom:8%}
+  .bh-cap{left:16px;bottom:14px;font-size:15px}
   .stamp b{font-size:34px}
   .cats{top:104px}
   .dishes{column-gap:0}
@@ -690,8 +698,11 @@ footer .brand .name{color:#f6ecdd}
     </div>
   </div>
   <div class="bh-photo">
-    <img src="https://images.unsplash.com/photo-1655895176036-bf1a11326e5c?w=1100&h=900&fit=crop&q=72&auto=format" alt="Crispy chicken burger with lettuce and cheese">
-    <div class="stamp" aria-label="Zinger meal for 680 rupees">Zinger, fries<br>and drink<b>Rs 680</b></div>
+    <div class="bh-reel" id="bhReel" role="img" aria-label="Short film: a pizza is made and baked, then served as a plate of all eleven Bake House flavours with one cheesy slice lifted">
+      <canvas class="shot" id="pizzaPlate"></canvas>
+    </div>
+    <span class="bh-cap" id="bhCap" aria-hidden="true"></span>
+    <div class="stamp" aria-label="11 pizza flavours from 800 rupees">11 pizza<br>flavours<b>Rs 800</b></div>
   </div>
 </section>
 <div class="ticker" aria-hidden="true"><div class="track" id="tickTrack"></div></div>
@@ -918,7 +929,149 @@ bhbook.innerHTML = BH.map(s => {
 }).join('');
 spy(bhnav, bhbook);
 
-const tickItems = ['Duo box Rs 680', 'Midnight deal from Rs 520', 'Family festival from Rs 2,500', 'Happy meal with a free toy', 'Pizza and much more', '11 pizzas, 4 sizes'];
+/* ---------- Bake House reel: real pizza footage, ending on a plate of all 11 flavours ---------- */
+(function(){
+  const box = document.getElementById('bhReel'), cap = document.getElementById('bhCap');
+  const cv = document.getElementById('pizzaPlate'), ctx = cv.getContext('2d');
+  const PX = 'https://cdn.pixabay.com/video/';
+  // [caption, clip, start as a share of the clip, seconds on screen]
+  const SHOTS = [
+    ['Dough', '2026/08/31/373520', .18, 3.5],
+    ['Sauce and toppings', '2023/03/31/156878-813735363', .2, 3.5],
+    ['Cheese', '2016/10/22/6079-188582336', .2, 3.2],
+    ['Into the oven', '2024/03/07/203351-920723989', .2, 3.8],
+    ['Baking', '2018/07/08/17177-278954650', .25, 2.8],
+    ['Ready', '2023/02/07/149678-796691098', .15, 3.4],
+    ['11 flavours, one plate', null, 0, 8]
+  ];
+  const small = matchMedia('(max-width: 700px)').matches;
+  let vids = null, cur = -1, timer = 0, visible = false, started = false, plateT0 = 0;
+  function build(){
+    vids = SHOTS.map(([, clip], i) => {
+      if (!clip) return cv;
+      const v = document.createElement('video');
+      v.className = 'shot'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = i < 2 ? 'auto' : 'metadata';
+      (small ? ['small', 'tiny'] : ['medium', 'small']).forEach(q => { const s = document.createElement('source'); s.src = `${PX}${clip}_${q}.mp4`; s.type = 'video/mp4'; v.appendChild(s); });
+      box.insertBefore(v, cv); return v;
+    });
+  }
+  function seekPlay(v, frac){
+    return new Promise(res => {
+      const go = () => { try { v.currentTime = (v.duration || 0) * frac; } catch (e) {} const p = v.play(); if (p && p.catch) p.catch(() => {}); res(); };
+      if (v.readyState >= 1) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); setTimeout(res, 2500); }
+    });
+  }
+  async function next(){
+    const n = (cur + 1) % SHOTS.length, el = vids[n];
+    if (el.tagName === 'VIDEO'){ el.preload = 'auto'; await seekPlay(el, SHOTS[n][2]); } else plateT0 = performance.now();
+    el.classList.add('on'); cap.textContent = SHOTS[n][0]; box.parentElement.classList.toggle('plate', el === cv);
+    const prev = vids[cur];
+    if (prev && prev !== el) setTimeout(() => { prev.classList.remove('on'); if (prev.tagName === 'VIDEO') prev.pause(); }, 900);
+    const after = vids[(n + 1) % SHOTS.length]; if (after.tagName === 'VIDEO') after.preload = 'auto';
+    cur = n; timer = setTimeout(() => { if (visible) next(); }, SHOTS[n][3] * 1000);
+  }
+  new IntersectionObserver(([en]) => {
+    const was = visible; visible = en.isIntersecting;
+    if (visible && !started){ started = true; if (reduce){ cv.classList.add('on'); box.parentElement.classList.add('plate'); plateT0 = -1e6; cap.textContent = SHOTS[6][0]; return; } build(); next(); return; }
+    if (!vids) return;
+    const v = vids[cur];
+    if (!visible && v && v.tagName === 'VIDEO') v.pause();
+    if (visible && !was){ clearTimeout(timer); if (v && v.tagName === 'VIDEO') v.play().catch(() => {}); timer = setTimeout(next, 1500); }
+  }).observe(box);
+
+  // The plate: 11 slices, each cut from a photo of that flavour, with one slice lifted and the cheese stretching.
+  const FLAV = BH.find(s => s.pizzas).pizzas;
+  const imgs = FLAV.map(([, id]) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.src = UN(id, 420, 420); return im; });
+  const N = FLAV.length, LIFT = 3;           // the Chicken tikka slice gets lifted
+  let W = 0, H = 0, dpr = 1;
+  const fit = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; };
+  new ResizeObserver(fit).observe(cv); fit();
+  const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3);
+  function wedge(cx, cy, R, a0, a1){ ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, a0, a1); ctx.closePath(); }
+  function slice(i, cx, cy, R, a0, a1){
+    ctx.save(); wedge(cx, cy, R, a0, a1); ctx.clip();
+    const im = imgs[i];
+    if (im.complete && im.naturalWidth){ const s = R * 2.3; ctx.drawImage(im, cx - s / 2, cy - s / 2, s, s); }
+    else { ctx.fillStyle = '#d99a3c'; ctx.fill(); }
+    // baked crust ring
+    const g = ctx.createRadialGradient(cx, cy, R * .8, cx, cy, R);
+    g.addColorStop(0, 'rgba(160,90,30,0)'); g.addColorStop(.55, 'rgba(198,128,56,.95)'); g.addColorStop(.85, '#c98a45'); g.addColorStop(1, '#8a5222');
+    ctx.fillStyle = g; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(60,30,10,.55)'; ctx.lineWidth = 1.4; wedge(cx, cy, R, a0, a1); ctx.stroke();
+  }
+  function draw(now){
+    requestAnimationFrame(draw);
+    if (!cv.classList.contains('on') || !W || !visible) return;
+    const t = (now - plateT0) / 1000;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const bg = ctx.createRadialGradient(W * .6, H * .5, 10, W * .6, H * .5, Math.max(W, H) * .75);
+    bg.addColorStop(0, '#3a2a1c'); bg.addColorStop(1, '#141110'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    const R = Math.min(W * (small ? .36 : .28), H * .33), cx = W * (small ? .5 : .56), cy = H * (small ? .56 : .52);
+    // wooden board
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
+    const wb = ctx.createRadialGradient(cx - R * .3, cy - R * .4, R * .2, cx, cy, R * 1.2);
+    wb.addColorStop(0, '#9b6b3e'); wb.addColorStop(1, '#5e3c20'); ctx.fillStyle = wb;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.14, 0, 7); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = 'rgba(40,22,8,.35)'; ctx.lineWidth = 1;
+    for (let k = 1; k < 6; k++){ ctx.beginPath(); ctx.arc(cx, cy, R * (1.14 - k * .012), 0, 7); ctx.stroke(); }
+    const step = Math.PI * 2 / N, base = -Math.PI / 2;
+    // slices settle one after another
+    for (let i = 0; i < N; i++){
+      if (i === LIFT) continue;
+      const k = ease((t - i * .09) / .5);
+      if (k <= 0) continue;
+      const a0 = base + i * step, a1 = a0 + step, mid = (a0 + a1) / 2, off = (1 - k) * R * .25;
+      ctx.globalAlpha = k; slice(i, cx + Math.cos(mid) * off, cy + Math.sin(mid) * off, R, a0, a1); ctx.globalAlpha = 1;
+    }
+    // the lifted slice and its cheese
+    const a0 = base + LIFT * step, a1 = a0 + step, mid = (a0 + a1) / 2;
+    const appear = ease((t - LIFT * .09) / .5), lift = ease((t - 1.9) / 1.6), bob = Math.sin(t * 1.6) * .015 * lift;
+    if (appear > 0){
+      const dx = Math.cos(mid) * R * .22 * lift, dy = -R * (.62 + bob) * lift;
+      // cheese strands from the plate gap up to the lifted slice
+      if (lift > .02){
+        const strands = 9;
+        for (let s = 0; s < strands; s++){
+          const u = (s + .5) / strands, ang = a0 + step * (.15 + .7 * u), rr = R * (.25 + .6 * ((s * 37) % 10) / 10);
+          const x0 = cx + Math.cos(ang) * rr, y0 = cy + Math.sin(ang) * rr;
+          const x1 = x0 + dx, y1 = y0 + dy;
+          const sway = Math.sin(t * 2.2 + s) * 4 * lift, sag = (y0 - y1) * .25;
+          const w = (5 - 3 * lift) * (1 + (s % 3) * .35);
+          const g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#f7d774'); g.addColorStop(1, '#ffe9a8');
+          ctx.strokeStyle = g; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(1.2, w);
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.bezierCurveTo(x0 + sway, y0 - sag, x1 - sway, y1 + sag, x1, y1); ctx.stroke();
+          ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = Math.max(.6, w * .3);
+          ctx.beginPath(); ctx.moveTo(x0 - 1, y0); ctx.bezierCurveTo(x0 + sway - 1, y0 - sag, x1 - sway - 1, y1 + sag, x1 - 1, y1); ctx.stroke();
+        }
+        // melted cheese left in the gap
+        ctx.save(); wedge(cx, cy, R * .93, a0 + .02, a1 - .02); ctx.clip();
+        ctx.fillStyle = 'rgba(70,40,18,.85)'; ctx.fill();
+        ctx.fillStyle = 'rgba(247,215,116,.85)';
+        for (let b = 0; b < 7; b++){ const ang = a0 + step * (.2 + .6 * ((b * 53) % 10) / 10), rr = R * (.2 + .7 * ((b * 31) % 10) / 10);
+          ctx.beginPath(); ctx.ellipse(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr, R * .05, R * .03, ang, 0, 7); ctx.fill(); }
+        ctx.restore();
+      }
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 30 * lift; ctx.shadowOffsetY = 22 * lift;
+      ctx.globalAlpha = appear;
+      ctx.translate(cx + dx, cy + dy); ctx.rotate(-.08 * lift); ctx.scale(1 + .06 * lift, 1 + .06 * lift);
+      slice(LIFT, 0, 0, R, a0, a1); ctx.restore(); ctx.globalAlpha = 1;
+    }
+    // flavour names round the board, once everything has landed
+    const lbl = ease((t - 1.3) / .8);
+    if (lbl > 0 && !small){
+      ctx.globalAlpha = lbl; ctx.font = `600 ${Math.max(11, R * .062)}px Hind, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (let i = 0; i < N; i++){ if (i === LIFT) continue;
+        const m = base + (i + .5) * step, x = cx + Math.cos(m) * R * 1.32, y = cy + Math.sin(m) * R * 1.27;
+        ctx.fillStyle = 'rgba(20,16,14,.7)'; const tw = ctx.measureText(FLAV[i][0]).width + 14; ctx.beginPath(); ctx.roundRect(x - tw / 2, y - 11, tw, 22, 11); ctx.fill();
+        ctx.fillStyle = '#f5e3b8'; ctx.fillText(FLAV[i][0], x, y + 1); }
+      ctx.globalAlpha = 1;
+    }
+  }
+  requestAnimationFrame(draw);
+})();
+
+const tickItems = ['Fresh pizza from Rs 800', 'Duo box Rs 680', 'Midnight deal from Rs 520', 'Family festival from Rs 2,500', 'Happy meal with a free toy', 'Pizza and much more', '11 pizzas, 4 sizes'];
 document.getElementById('tickTrack').innerHTML = [...tickItems, ...tickItems].map(t => `<span>${t}</span>`).join('');
 const tmr = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 
