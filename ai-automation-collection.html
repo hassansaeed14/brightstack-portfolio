@@ -205,7 +205,8 @@ $('chips').onclick=function(e){var b=e.target.closest('button');if(!b)return;fil
     var t=now*.001,u=cl(y/tt),p=cl((y-tt)/tl),asp=innerWidth/innerHeight,mob=asp<1,e=sm(u);
     var q=p*(K-1),f=q-Math.floor(q),i0=Math.min(K-1,Math.floor(q)),i1=Math.min(K-1,i0+1),k=sm(f);k=lerp(k,f<.5?0:1,.0);
     var dw=sm(cl(f*1.6))*(f<.5?1:1);A.copy(N[i0]);B.copy(N[i1]);var pos=A.lerp(B,sm(cl((f-.15)/.7)));
-    var H=mob?[0,3.2,17]:[-3.2,.2,11.5],T=mob?[0,-1.4,8.4]:[-2.3,0,6];
+    // On wide screens the camera sits left of the orb, so the orb lands in the right part of the screen; the shift follows the screen's width.
+    var sx=Math.min(1.8,asp),H=mob?[0,3.2,17]:[-1.95*sx,.2,11.5],T=mob?[0,-1.4,8.4]:[-1.35*sx,0,6];
     var ox=lerp(H[0],T[0],e),oy=lerp(H[1],T[1],e),oz=lerp(H[2],T[2],e);
     cam.position.set(pos.x+ox+mx*.8,pos.y+oy-my*.5+lerp(1.6,.2,e),pos.z+oz);look.set(pos.x+ox,pos.y+oy,pos.z-1);cam.lookAt(look);
     net.rotation.y=Math.sin(t*.15)*.03+mx*.04;
