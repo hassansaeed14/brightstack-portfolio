@@ -202,6 +202,8 @@ test.describe('home page', () => {
       { href: "https://wa.me/923175091910?text=Hi%20BrightStack%2C%20I'd%20like%20to%20talk%20about%20a%20project.", target: '_blank', rel: 'noopener' },
       { href: 'https://www.fiverr.com/brightstackco', target: '_blank', rel: 'noopener' },
       { href: 'https://www.linkedin.com/in/hassan-saeed-30a845394', target: '_blank', rel: 'noopener noreferrer' },
+      { href: 'https://www.freelancer.com/u/brightstack14', target: '_blank', rel: 'noopener' },
+      { href: 'https://contra.com/hassan_saeed_b5igjeq7', target: '_blank', rel: 'noopener' },
     ])
     expect(decodeURIComponent(links[0].href.split('subject=')[1])).toBe('Project enquiry — BrightStack')
   })
@@ -224,7 +226,7 @@ test.describe('home page', () => {
       s.style.overflowWrap = ''
       return { text: s.textContent, lines: Math.round(wrapped / oneLine), splitsWord }
     }))
-    expect(values).toHaveLength(4)
+    expect(values).toHaveLength(6)
     for (const v of values) {
       expect(v.lines, v.text).toBeLessThanOrEqual(2)
       expect(v.splitsWord, v.text).toBe(false)
