@@ -100,6 +100,24 @@ spline-viewer{position:absolute;inset:0;width:100%;height:100%;display:none}
 .sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
 .sec-h h2{font-size:clamp(32px,4.2vw,56px);line-height:1.04;letter-spacing:-.04em;font-weight:800;max-width:600px}
 .sec-h p{max-width:360px;color:var(--muted);font-size:15px}
+.about{padding-top:60px;padding-bottom:60px}
+.about-k{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:26px}
+.about-text{font-size:clamp(26px,3.6vw,50px);line-height:1.22;letter-spacing:-.03em;font-weight:700;max-width:1080px;color:var(--text)}
+.about-text .aw{color:rgba(248,250,252,.16);transition:color .25s linear}
+.about-text .aw.lit{color:var(--text)}
+.steps{list-style:none;position:relative;padding:0 0 0 64px;margin:0;display:grid;gap:56px}
+.steps::before,.steps::after{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--line)}
+.steps::after{background:linear-gradient(var(--cyan),var(--purple));transform-origin:top;transform:scaleY(var(--fill,1))}
+.step{position:relative;display:grid;grid-template-columns:110px 1fr;gap:28px;align-items:start}
+.step::before{content:"";position:absolute;left:-49px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 14px rgba(0,229,255,.5)}
+.step-n{font:700 clamp(40px,5vw,64px)/1 'JetBrains Mono',monospace;color:transparent;-webkit-text-stroke:1px rgba(0,229,255,.55)}
+.step h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;margin-bottom:8px}
+.step p{color:var(--muted);max-width:560px;font-size:16px;line-height:1.7}
+.js-anim .step{opacity:.25;transition:opacity .5s ease}
+.js-anim .step.on{opacity:1}
+.split-line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.split-line>span{display:inline-block}
+@media(max-width:768px){.about{padding-top:30px;padding-bottom:30px}.steps{padding-left:44px;gap:40px}.steps::before,.steps::after{left:13px}.step{grid-template-columns:1fr;gap:6px}.step::before{left:-37px;top:8px}.step-n{font-size:34px}}
 .tech-wrap{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:20px;align-items:stretch}
 .avatar-stage{position:relative;border-radius:var(--r-lg);background:radial-gradient(ellipse at 50% 100%,rgba(0,229,255,.22),transparent 60%),var(--surface);border:1px solid var(--line);overflow:hidden}
 #avatarCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -321,6 +339,11 @@ main{overflow-x:clip}
     <div class="scroll-indicator"><div class="scroll-line"></div>SCROLL TO EXPLORE</div>
   </section>
 
+  <section class="section about" id="about" aria-labelledby="aboutTitle">
+    <h2 class="about-k" id="aboutTitle">About us</h2>
+    <p class="about-text" id="aboutText">BrightStack Co. is a small studio of three friends from Mansehra, Pakistan. We design and build websites, web apps and AI tools, and we test every piece on real phones and browsers before it reaches a client. You talk directly to the people who write the code, from the first call to launch day.</p>
+  </section>
+
   <section class="section reveal" id="collections">
     <div class="sec-h"><h2>Four ways we build.</h2><p>Each collection is a body of finished, working pieces. Open one to see the details.</p></div>
     <div class="bento">
@@ -393,6 +416,16 @@ main{overflow-x:clip}
       <div class="tech-stage"><canvas id="techCanvas" aria-hidden="true"></canvas><div class="tech-tip" id="techTip" aria-hidden="true"></div></div>
     </div>
     <ul class="tech-list" aria-label="Our tech stack"><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Node.js</li><li>Three.js</li><li>Firebase</li><li>Tailwind CSS</li><li>Vite</li><li>PyTorch</li><li>Gemini</li><li>Figma</li><li>Git</li><li>HTML5</li><li>CSS</li><li>Qt (PyQt6)</li><li>scikit-learn</li></ul>
+  </section>
+
+  <section class="section" id="process" aria-labelledby="processTitle">
+    <div class="sec-h"><h2 id="processTitle">How a project runs.</h2><p>Four steps, with something you can see and comment on at each one.</p></div>
+    <ol class="steps">
+      <li class="step"><span class="step-n">01</span><div><h3>Talk</h3><p>We learn what you need and who it is for, then send a written scope with a fixed price and a date.</p></div></li>
+      <li class="step"><span class="step-n">02</span><div><h3>Design</h3><p>You get a clickable prototype to try on your phone and comment on, before any code is written.</p></div></li>
+      <li class="step"><span class="step-n">03</span><div><h3>Build</h3><p>We build it, share a live link as it grows, and test it on phones, tablets and desktops.</p></div></li>
+      <li class="step"><span class="step-n">04</span><div><h3>Launch</h3><p>We put it live, hand over everything you need to run it, and stay on hand for fixes.</p></div></li>
+    </ol>
   </section>
 
   <section class="section reveal">
@@ -850,6 +883,38 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   tl.to('.hero-content > *', { y: -90, opacity: 0, stagger: .08, ease: 'none' }, 0)
     .to('.spline-stage', { opacity: .15, ease: 'none' }, 0)
     .to('.scroll-indicator', { opacity: 0, duration: .25, ease: 'none' }, 0);
+});
+
+// Scroll-driven reveals, in the spirit of an editorial portfolio. With reduced motion everything is simply shown.
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  document.documentElement.classList.add('js-anim');
+
+  // About: the statement lights up word by word as it scrolls through the screen.
+  const about = document.getElementById('aboutText');
+  if(!about.dataset.split){ about.dataset.split = 1;
+    about.innerHTML = about.textContent.trim().split(/\s+/).map(w => `<span class="aw">${w}</span>`).join(' '); }
+  const words = about.querySelectorAll('.aw');
+  const st1 = ScrollTrigger.create({ trigger: about, start: 'top 80%', end: 'bottom 45%', scrub: true,
+    onUpdate: s => { const n = Math.round(s.progress * words.length); words.forEach((w, i) => w.classList.toggle('lit', i < n)); } });
+
+  // Section headings rise out of a mask when they come into view.
+  const heads = gsap.utils.toArray('.sec-h h2, .projects-list-header h2');
+  heads.forEach(h => { if(!h.querySelector('.split-line')) h.innerHTML = `<span class="split-line"><span>${h.innerHTML}</span></span>`; });
+  const tws = heads.map(h => gsap.from(h.querySelector('.split-line > span'), { yPercent: 105, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } }));
+
+  // Featured projects slide in one after another.
+  const rows = gsap.from('.project-row', { x: -60, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.projects-rows', start: 'top 82%', once: true } });
+
+  // Tech stack: the stage opens up as it scrolls in.
+  const stage = gsap.fromTo('.tech-wrap', { scale: .9, opacity: .3 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '.tech-wrap', start: 'top 95%', end: 'top 45%', scrub: .6 } });
+
+  // Process: the line fills as you scroll and each step lights up when the line reaches it.
+  const steps = document.querySelector('.steps'), items = [...steps.querySelectorAll('.step')];
+  const st2 = ScrollTrigger.create({ trigger: steps, start: 'top 70%', end: 'bottom 60%', scrub: true,
+    onUpdate: s => { steps.style.setProperty('--fill', s.progress.toFixed(3)); items.forEach((it, i) => it.classList.toggle('on', s.progress >= i / items.length - .02)); } });
+  steps.style.setProperty('--fill', 0);
+
+  return () => { document.documentElement.classList.remove('js-anim'); st1.kill(); st2.kill(); words.forEach(w => w.classList.add('lit')); steps.style.removeProperty('--fill'); };
 });
 </script>
 </body>
