@@ -538,6 +538,28 @@ footer .brand .name{color:#f6ecdd}
   .bi{padding:2px 14px}
   .bi li{flex-direction:column;align-items:flex-start;gap:8px}
 }
+
+/* dropdown items */
+:root{interpolate-size:allow-keywords}
+.has-dd{display:block!important}
+.dd summary{list-style:none;display:flex;align-items:center;gap:10px 16px;cursor:pointer;flex-wrap:wrap;border-radius:8px}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary .mn{flex:1 1 auto}
+@media (max-width:700px){.dd summary .mn,.bi .dd summary b{flex-basis:100%}}
+.bi .dd summary b{flex:1 1 auto}
+.dd-s{font-size:14px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
+#bake .dd-s{color:#5d554b}
+.dd-c{margin-left:auto;width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;border-radius:50%;padding:5px;border:1.5px solid rgba(35,48,90,.35);color:var(--indigo);transition:transform .3s ease,background .2s}
+#bake .dd-c{color:var(--bk);border-color:rgba(23,20,18,.35)}
+.dd summary:hover .dd-c{background:rgba(224,165,38,.25)}
+.dd[open] .dd-c{transform:rotate(180deg)}
+.dd::details-content{height:0;overflow:hidden;transition:height .32s ease,content-visibility .32s allow-discrete}
+.dd[open]::details-content{height:auto}
+.dd-l{list-style:none;margin:10px 0 2px;padding:4px 0 0 14px;border-left:2px solid var(--turmeric);display:grid;gap:2px}
+#bake .dd-l{border-color:var(--mustard)}
+.dd-l li{display:flex!important;justify-content:space-between;align-items:center;gap:12px;padding:7px 0!important;border:0!important;flex-direction:row!important}
+.dd-l li span{font-size:16px}
+@media (prefers-reduced-motion:reduce){.dd::details-content,.dd-c{transition:none}}
 </style>
 </head>
 <body>
@@ -869,12 +891,15 @@ function optsOf(sec, prices){
   if (Array.isArray(prices[0])) return prices;
   return prices.map((p, i) => [sec.opts[i], p]).filter(([, p]) => p != null);
 }
+// Items sold in three or more sizes open like a dropdown, so the list stays short.
+const dropBtn = (shop, name, opt, p, cls) => `<button type="button" class="${cls}" data-shop="${shop}" data-name="${esc(name)}" data-opt="${esc(opt)}" data-price="${p}" aria-label="Add ${esc(name)}, ${esc(opt)}, ${rs(p)}"><b>${rs(p)}</b><i aria-hidden="true">+</i></button>`;
+const dropRow = (shop, name, head, opts, cls) => `<details class="dd"><summary>${head}<span class="dd-s">${opts.length} options, from ${rs(Math.min(...opts.map(o => o[1])))}</span><svg class="dd-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="dd-l">${opts.map(([o, p]) => `<li><span>${esc(o)}</span>${dropBtn(shop, name, o, p, cls)}</li>`).join('')}</ul></details>`;
 const mbook = document.getElementById('mbook'), mnav = document.getElementById('mnav');
 mnav.innerHTML = MENU.map(s => `<a href="#m-${s.id}" data-id="${s.id}">${s.en}</a>`).join('') + '<a href="#m-daig" data-id="daig">Daig orders</a>';
 mbook.innerHTML = MENU.map(s => {
   const body = s.platters
     ? `<div class="plat">${s.platters.map(([n, p, c]) => `<article class="pl"><h4>${n}</h4><p>${c}</p>${priceBtn('baithak', n, 'Platter', p, 'pp')}</article>`).join('')}</div>`
-    : `<ul class="mi">${s.items.map(([en, ur, pr]) => `<li data-q="${esc((en + ' ' + ur).toLowerCase())}"><div class="mn"><b>${en}</b><span class="urdu" lang="ur">${ur}</span></div><div class="mo">${optsOf(s, pr).map(([o, p]) => priceBtn('baithak', en, o, p, 'pp')).join('')}</div></li>`).join('')}</ul>`;
+    : `<ul class="mi">${s.items.map(([en, ur, pr]) => `<li data-q="${esc((en + ' ' + ur).toLowerCase())}"${optsOf(s, pr).length >= 3 ? ' class="has-dd"' : ''}>${optsOf(s, pr).length >= 3 ? dropRow('baithak', en, `<span class="mn"><b>${en}</b><span class="urdu" lang="ur">${ur}</span></span>`, optsOf(s, pr), 'pp') : `<div class="mn"><b>${en}</b><span class="urdu" lang="ur">${ur}</span></div><div class="mo">${optsOf(s, pr).map(([o, p]) => priceBtn('baithak', en, o, p, 'pp')).join('')}</div>`}</li>`).join('')}</ul>`;
   return `<section class="mc${s.items && s.items.length <= 5 ? ' sm' : ''}" id="m-${s.id}" aria-labelledby="mh-${s.id}">
     <figure class="mc-ph"><img src="${UN(s.img, 760, 900)}" alt="" loading="lazy" decoding="async" width="760" height="900"><figcaption><h3 id="mh-${s.id}">${s.en}</h3><span class="urdu" lang="ur">${s.ur}</span>${s.note ? `<small>${s.note}</small>` : ''}</figcaption></figure>
     ${body}</section>`;
@@ -924,7 +949,8 @@ bhbook.innerHTML = BH.map(s => {
     <article class="pzc extra"><h5>Extra topping</h5><p>Vegetable topping</p><div class="sz">${[50, 80, 120, 180].map((p, i) => `<button type="button" data-shop="bake" data-name="Extra vegetable topping" data-opt="${PIZZA_SIZES[i][0]} pizza" data-price="${p}" aria-label="Add vegetable topping for a ${PIZZA_SIZES[i][0].toLowerCase()} pizza, ${rs(p)}">${PIZZA_SIZES[i][0][0]}<small>${p}</small></button>`).join('')}</div>
       <p>Cheese and chicken topping</p><div class="sz">${[80, 150, 250, 350].map((p, i) => `<button type="button" data-shop="bake" data-name="Extra cheese and chicken topping" data-opt="${PIZZA_SIZES[i][0]} pizza" data-price="${p}" aria-label="Add cheese and chicken topping for a ${PIZZA_SIZES[i][0].toLowerCase()} pizza, ${rs(p)}">${PIZZA_SIZES[i][0][0]}<small>${p}</small></button>`).join('')}</div></article></div>`;
   else body = `<div class="bl"><img class="bl-ph" src="${UN(s.img, 900, 600)}" alt="" loading="lazy" decoding="async" width="900" height="600"><ul class="bi">${s.items.map(([n, pr]) =>
-    `<li><b>${n}</b><span class="bo">${(typeof pr === 'number' ? [['Each', pr]] : pr).map(([o, p]) => priceBtn('bake', n, o === 'Each' ? '' : o, p, 'bp')).join('')}</span></li>`).join('')}</ul></div>`;
+    typeof pr !== 'number' && pr.length >= 3 ? `<li class="has-dd">${dropRow('bake', n, `<b>${n}</b>`, pr, 'bp')}</li>`
+    : `<li><b>${n}</b><span class="bo">${(typeof pr === 'number' ? [['Each', pr]] : pr).map(([o, p]) => priceBtn('bake', n, o === 'Each' ? '' : o, p, 'bp')).join('')}</span></li>`).join('')}</ul></div>`;
   return `<section class="bs" id="b-${s.id}" aria-labelledby="bh-${s.id}"><h3 class="bs-h" id="bh-${s.id}">${s.en}</h3>${body}</section>`;
 }).join('');
 spy(bhnav, bhbook);
