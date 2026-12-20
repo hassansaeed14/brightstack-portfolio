@@ -1001,7 +1001,8 @@ spy(bhnav, bhbook);
   function slice(i, cx, cy, R, a0, a1){
     ctx.save(); wedge(cx, cy, R, a0, a1); ctx.clip();
     const im = imgs[i];
-    if (im.complete && im.naturalWidth){ const s = R * 2.3; ctx.drawImage(im, cx - s / 2, cy - s / 2, s, s); }
+    // the middle of each flavour's photo (always pizza) is placed in the middle of its slice
+    if (im.complete && im.naturalWidth){ const m = (a0 + a1) / 2, gx = cx + Math.cos(m) * R * .55, gy = cy + Math.sin(m) * R * .55, sz = R * 1.25; ctx.drawImage(im, im.naturalWidth * .2, im.naturalHeight * .2, im.naturalWidth * .6, im.naturalHeight * .6, gx - sz / 2, gy - sz / 2, sz, sz); }
     else { ctx.fillStyle = '#d99a3c'; ctx.fill(); }
     // baked crust ring
     const g = ctx.createRadialGradient(cx, cy, R * .8, cx, cy, R);
@@ -1043,11 +1044,11 @@ spy(bhnav, bhbook);
       if (lift > .02){
         const strands = 9;
         for (let s = 0; s < strands; s++){
-          const u = (s + .5) / strands, ang = a0 + step * (.15 + .7 * u), rr = R * (.25 + .6 * ((s * 37) % 10) / 10);
+          const u = (s + .5) / strands, ang = a0 + step * (.2 + .6 * u), rr = R * (.3 + .55 * ((s * 37) % 10) / 10);
           const x0 = cx + Math.cos(ang) * rr, y0 = cy + Math.sin(ang) * rr;
           const x1 = x0 + dx, y1 = y0 + dy;
-          const sway = Math.sin(t * 2.2 + s) * 4 * lift, sag = (y0 - y1) * .25;
-          const w = (5 - 3 * lift) * (1 + (s % 3) * .35);
+          const sway = Math.sin(t * 2.2 + s) * 6 * lift + (s % 2 ? 8 : -8) * lift, sag = (y0 - y1) * .3;
+          const w = (R * .05) * (1.1 - .55 * lift) * (1 + (s % 3) * .4);
           const g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#f7d774'); g.addColorStop(1, '#ffe9a8');
           ctx.strokeStyle = g; ctx.lineCap = 'round'; ctx.lineWidth = Math.max(1.2, w);
           ctx.beginPath(); ctx.moveTo(x0, y0); ctx.bezierCurveTo(x0 + sway, y0 - sag, x1 - sway, y1 + sag, x1, y1); ctx.stroke();
