@@ -16,171 +16,97 @@
 <meta name="twitter:title" content="Ember &amp; Oak · sales chat">
 <meta name="twitter:image" content="https://hassansaeed14.github.io/brightstack-portfolio/og-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #020408;
-    --surface: rgba(10, 16, 28, 0.85);
-    --surface-raised: rgba(18, 26, 43, 0.9);
-    --line: rgba(0, 255, 204, 0.22);
-    --border-hover: rgba(255, 183, 3, 0.6);
-    
-    --ink: #f8fafc;
-    --muted: #94a3b8;
-    --faint: #475569;
-    
-    --emerald: #00ffcc;
-    --emerald-dim: rgba(0, 255, 204, 0.12);
-    --amber: #ffb703;
-    --amber-dim: rgba(255, 183, 3, 0.12);
-    --coral: #ff3366;
-    --coral-dim: rgba(255, 51, 102, 0.12);
-    
-    --radius: 20px;
-    --shadow: 0 40px 90px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255,255,255,0.08);
+    --kraft: #efe6d8;
+    --paper: #fbf7f0;
+    --ink: #2a1a12;
+    --muted: #6b5546;
+    --line: #dccdb8;
+    --espresso: #3b2418;
+    --emerald: #4f6d8a;   /* cold lead */
+    --amber: #b86e1f;     /* warm lead */
+    --coral: #b23a22;     /* hot lead */
+    --radius: 14px;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  
-  body {
-    background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif;
-    min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased;
-    background-image: 
-      radial-gradient(circle at 10% 10%, rgba(0,255,204,0.06), transparent 45%),
-      radial-gradient(circle at 90% 90%, rgba(255,183,3,0.05), transparent 45%),
-      var(--bg);
-  }
-
-  .cyber-grid {
-    position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: 0.18;
-    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-    background-size: 50px 50px;
-  }
-
-  header {
-    display: flex; justify-content: space-between; align-items: center; padding: 22px 36px;
-    max-width: 1280px; margin: 0 auto; border-bottom: 1px solid var(--line);
-    background: rgba(2,4,8,0.85); backdrop-filter: blur(16px); position: sticky; top: 0; z-index: 10;
-  }
-  .brand { display: flex; align-items: center; gap: 14px; }
-  .brand-mark {
-    width: 38px; height: 38px; border-radius: 12px;
-    background: linear-gradient(135deg, var(--emerald), var(--amber));
-    box-shadow: 0 0 20px rgba(0,255,204,0.4);
-  }
-  .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; color: #fff; letter-spacing: -0.01em; }
-  .brand-sub { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; font-family: 'JetBrains Mono', monospace; }
-
-  .view-toggle {
-    display: flex; background: var(--surface-raised); border: 1px solid var(--line);
-    border-radius: 14px; padding: 4px; gap: 4px; backdrop-filter: blur(12px);
-  }
-  .view-toggle button {
-    border: none; background: transparent; color: var(--muted);
-    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.5px; font-weight: 700;
-    padding: 8px 16px; border-radius: 10px; cursor: pointer; transition: all 0.2s ease;
-  }
-  .view-toggle button.active { background: var(--emerald); color: var(--bg); box-shadow: 0 0 15px rgba(0,255,204,0.4); }
-
-  .view { display: none; padding: 48px 24px 80px; max-width: 1280px; margin: 0 auto; }
-  .view.active { display: block; animation: fadeIn 0.35s cubic-bezier(.2,.8,.2,1); }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-  .chat-grid { display: grid; grid-template-columns: 1fr 440px; gap: 40px; align-items: start; }
+  body { background: var(--kraft); color: var(--ink); font-family: 'Work Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.55; min-height: 100vh;
+    background-image: radial-gradient(rgba(59,36,24,.07) 1px, transparent 1.2px); background-size: 7px 7px; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 24px; max-width: 1200px; margin: 0 auto; border-bottom: 2px solid var(--ink); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { width: 40px; height: 40px; border-radius: 50%; background: var(--espresso); position: relative; }
+  .brand-mark::after { content: ''; position: absolute; left: 50%; top: 18%; bottom: 18%; width: 3px; margin-left: -1.5px; border-radius: 3px; background: var(--kraft); transform: rotate(18deg); }
+  .brand-name { font-family: 'Zilla Slab', serif; font-weight: 700; font-size: 24px; letter-spacing: .5px; }
+  .view-toggle { display: flex; border: 2px solid var(--ink); border-radius: 999px; padding: 3px; gap: 3px; background: var(--paper); }
+  .view-toggle button { border: 0; background: transparent; color: var(--ink); font: 600 15px 'Work Sans', sans-serif; padding: 7px 18px; border-radius: 999px; cursor: pointer; }
+  .view-toggle button.active { background: var(--ink); color: var(--paper); }
+  .view { display: none; padding: 44px 24px 72px; max-width: 1200px; margin: 0 auto; }
+  .view.active { display: block; }
+  .chat-grid { display: grid; grid-template-columns: 1fr 440px; gap: 48px; align-items: start; }
   @media (max-width: 950px){ .chat-grid { grid-template-columns: 1fr; } }
-
-  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--emerald); font-weight: 700; background: var(--emerald-dim); padding: 6px 14px; border-radius: 20px; display: inline-block; border: 1px solid rgba(0,255,204,0.3); margin-bottom: 20px; }
-  h1 { font-size: clamp(34px, 4.5vw, 48px); line-height: 1.1; margin: 0 0 18px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
-  h1 span { color: var(--amber); text-shadow: 0 0 20px rgba(255,183,3,0.3); }
-  .hero-desc { color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 520px; margin-bottom: 32px; }
-
-  .intent-legend { display: flex; gap: 20px; margin-bottom: 32px; flex-wrap: wrap; }
-  .intent-legend div { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; background: var(--surface); padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; }
-
+  .eyebrow { display: none; }
+  h1 { font-family: 'Zilla Slab', serif; font-size: clamp(36px, 5vw, 58px); line-height: 1.02; margin: 0 0 18px; font-weight: 700; }
+  h1 span { color: inherit; }
+  .hero-desc { color: var(--muted); font-size: 17px; max-width: 46ch; margin-bottom: 28px; }
+  .intent-legend { display: flex; gap: 8px 18px; margin-bottom: 30px; flex-wrap: wrap; font-size: 14px; }
+  .intent-legend div { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
   .try-list { display: flex; flex-direction: column; gap: 10px; }
-  .try-chip {
-    align-self: flex-start; border: 1px solid var(--line); background: var(--surface);
-    color: var(--muted); font-size: 12.5px; padding: 10px 16px; font-family: 'JetBrains Mono', monospace;
-    border-radius: 12px; cursor: pointer; transition: all 0.2s; backdrop-filter: blur(10px);
-  }
-  .try-chip:hover { border-color: var(--amber); color: var(--ink); transform: translateX(4px); background: var(--surface-raised); }
-
-  /* Chat Widget */
-  .widget {
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    box-shadow: var(--shadow); display: flex; flex-direction: column; height: 580px; overflow: hidden; backdrop-filter: blur(20px);
-  }
-  .widget-head {
-    padding: 18px 20px; border-bottom: 1px solid var(--line);
-    display: flex; align-items: center; gap: 12px; background: var(--surface-raised);
-  }
-  .widget-avatar { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--emerald), var(--amber)); }
-  .widget-title { font-size: 14px; font-weight: 700; color: #fff; }
-  .widget-status { font-size: 11px; color: var(--emerald); display: flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; }
-  .widget-status::before { content:''; width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
-
-  .widget-body { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-  .msg { max-width: 82%; padding: 12px 16px; border-radius: 14px; font-size: 13.5px; line-height: 1.6; }
-  .msg.bot { align-self: flex-start; background: var(--surface-raised); border: 1px solid var(--line); border-bottom-left-radius: 4px; color: #fff; }
-  .msg.user { align-self: flex-end; background: var(--emerald); color: var(--bg); border-bottom-right-radius: 4px; font-weight: 700; box-shadow: 0 0 15px rgba(0,255,204,0.3); }
-  .msg.typing { align-self: flex-start; background: var(--surface-raised); border: 1px solid var(--line); display: flex; gap: 6px; padding: 14px 18px; }
+  .try-list::before { content: 'Try asking'; font-weight: 600; font-size: 14px; color: var(--muted); }
+  .try-chip { align-self: flex-start; text-align: left; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font: 15px 'Work Sans', sans-serif; padding: 10px 16px; border-radius: 999px; cursor: pointer; }
+  .try-chip:hover { border-color: var(--ink); }
+  .widget { background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); display: flex; flex-direction: column; height: 580px; overflow: hidden; box-shadow: 8px 8px 0 var(--espresso); }
+  .widget-head { padding: 14px 18px; border-bottom: 1.5px solid var(--line); display: flex; align-items: center; gap: 12px; }
+  .widget-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--espresso); }
+  .widget-title { font-family: 'Zilla Slab', serif; font-size: 18px; font-weight: 700; }
+  .widget-status { font-size: 13px; color: var(--muted); }
+  .widget-body { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { max-width: 84%; padding: 10px 14px; border-radius: 14px; font-size: 15px; line-height: 1.5; }
+  .msg.bot { align-self: flex-start; background: #fff; border: 1.5px solid var(--line); border-bottom-left-radius: 4px; }
+  .msg.user { align-self: flex-end; background: var(--espresso); color: var(--paper); border-bottom-right-radius: 4px; }
+  .msg.typing { align-self: flex-start; background: #fff; border: 1.5px solid var(--line); display: flex; gap: 6px; padding: 14px 16px; }
   .typing span { width: 6px; height: 6px; background: var(--muted); border-radius: 50%; animation: bounce 1.2s infinite; }
   .typing span:nth-child(2){animation-delay:.2s;} .typing span:nth-child(3){animation-delay:.4s;}
-  @keyframes bounce { 0%,60%,100%{transform:translateY(0); opacity:.4;} 30%{transform:translateY(-5px); opacity:1;} }
-
-  .widget-input { display: flex; gap: 10px; padding: 16px; border-top: 1px solid var(--line); background: var(--surface-raised); }
-  .widget-input input {
-    flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--line); border-radius: 12px;
-    padding: 12px 16px; color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; outline: none; transition: border-color 0.2s;
-  }
-  .widget-input input:focus { border-color: var(--emerald); box-shadow: 0 0 10px rgba(0,255,204,0.2); }
-  .widget-input button {
-    background: var(--emerald); color: var(--bg); border: none; border-radius: 12px;
-    padding: 0 20px; font-weight: 800; cursor: pointer; font-size: 13px; transition: all 0.2s; box-shadow: 0 0 15px rgba(0,255,204,0.3);
-  }
-  .widget-input button:hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(0,255,204,0.5); }
-
-  /* Dashboard View */
-  .dash-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
-  .dash-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
-  .dash-sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
-
-  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 36px; }
-  @media (max-width: 900px){ .stat-row { grid-template-columns: repeat(2, 1fr); } }
-  .stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; backdrop-filter: blur(12px); transition: border-color 0.3s; }
-  .stat-card:hover { border-color: var(--amber); }
-  .stat-num { font-family: 'JetBrains Mono', monospace; font-size: 32px; font-weight: 700; color: var(--amber); }
-  .stat-label { color: var(--muted); font-size: 11.5px; margin-top: 8px; text-transform: uppercase; letter-spacing: 1.2px; font-family: 'JetBrains Mono', monospace; }
-
-  .leads-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; backdrop-filter: blur(12px); }
-  .leads-panel-head { padding: 20px 24px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; align-items: center; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; }
-  .leads-panel-head span { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
-
-  table { width: 100%; border-collapse: collapse; }
-  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); padding: 14px 24px; border-bottom: 1px solid var(--line); font-weight: 700; font-family: 'JetBrains Mono', monospace; background: rgba(0,0,0,0.2); }
-  td { padding: 16px 24px; border-bottom: 1px solid var(--line); font-size: 13.5px; vertical-align: middle; }
+  @keyframes bounce { 0%,60%,100%{transform:translateY(0); opacity:.4;} 30%{transform:translateY(-4px); opacity:1;} }
+  @media (prefers-reduced-motion: reduce){ .typing span { animation: none; opacity: .7; } }
+  .widget-input { display: flex; gap: 8px; padding: 12px; border-top: 1.5px solid var(--line); }
+  .widget-input input { flex: 1; min-width: 0; background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 11px 16px; color: var(--ink); font: 15px 'Work Sans', sans-serif; outline: none; }
+  .widget-input input:focus { border-color: var(--ink); }
+  .widget-input button { background: var(--ink); color: var(--paper); border: 0; border-radius: 999px; padding: 0 20px; font-weight: 600; cursor: pointer; font-size: 15px; }
+  .widget-input button:disabled { opacity: .5; cursor: default; }
+  .dash-head { margin-bottom: 26px; }
+  .dash-title { font-family: 'Zilla Slab', serif; font-size: 44px; font-weight: 700; line-height: 1; }
+  .dash-sub { color: var(--muted); margin-top: 8px; }
+  .stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-bottom: 30px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); overflow: hidden; }
+  @media (max-width: 900px){ .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stat-card { padding: 20px 22px; border-right: 1.5px solid var(--line); }
+  .stat-card:last-child { border-right: 0; }
+  .stat-num { font-family: 'Zilla Slab', serif; font-size: 40px; font-weight: 700; line-height: 1; }
+  .stat-label { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .leads-panel { background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; }
+  .leads-panel > div:first-child, .leads-panel table { min-width: 0; }
+  .leads-panel { overflow-x: auto; }
+  .leads-panel-head { padding: 16px 22px; border-bottom: 1.5px solid var(--line); font-family: 'Zilla Slab', serif; font-weight: 700; font-size: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .leads-panel-head span { font: 14px 'Work Sans', sans-serif; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; min-width: 620px; }
+  th { text-align: left; font-size: 14px; color: var(--muted); padding: 12px 22px; border-bottom: 1.5px solid var(--line); font-weight: 600; }
+  td { padding: 14px 22px; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: middle; }
   tr:last-child td { border-bottom: none; }
-  .lead-name { font-weight: 700; color: #fff; }
-  .lead-email { color: var(--muted); font-size: 12px; margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
-
+  .lead-name { font-weight: 600; }
+  .lead-email { color: var(--muted); font-size: 14px; margin-top: 2px; }
   .gauge { width: 130px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--emerald), var(--amber), var(--coral)); position: relative; }
-  .gauge-pointer { position: absolute; top: -3px; width: 4px; height: 14px; background: #fff; border-radius: 2px; box-shadow: 0 0 8px #fff; }
-  .gauge-label { font-size: 11px; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.8px; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
-
-  .empty-state { padding: 60px 20px; text-align: center; color: var(--muted); font-size: 14px; font-family: 'JetBrains Mono', monospace; }
-
-  .footer-nav { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--muted); }
-  .footer-nav a { color: var(--emerald); text-decoration: none; font-weight: 700; }
-/* Small screens: keep content within the viewport. */
-@media (max-width: 600px) {
-  header { flex-wrap: wrap; gap: 12px; }
-}
+  .gauge-pointer { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; background: var(--ink); border-radius: 2px; }
+  .gauge-label { font-size: 14px; margin-top: 6px; font-weight: 600; }
+  .empty-state { padding: 50px 20px; text-align: center; color: var(--muted); }
+  .footer-nav { border-top: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--muted); padding-bottom: 40px !important; }
+  .footer-nav a { color: var(--ink); font-weight: 600; }
+  @media (max-width: 600px) { header { flex-wrap: wrap; } .widget { height: 520px; box-shadow: 5px 5px 0 var(--espresso); } }
 </style>
 <meta name="description" content="Chat with a coffee roaster's assistant that answers questions and scores sales leads. A concept demo by BrightStack Co.">
 </head>
 <body>
-<div class="cyber-grid"></div>
 
 <header>
   <div class="brand">
@@ -200,18 +126,16 @@
 <div class="view active" id="view-chat">
   <div class="chat-grid">
     <div>
-      <div class="eyebrow">// Sales chat</div>
-      <h1>A sales chat that <span>spots likely buyers</span>.</h1>
+      <h1>A sales chat that spots likely buyers.</h1>
       <p class="hero-desc">A simulated chat that answers questions about roasts, wholesale orders and subscriptions, and scores how likely each customer is to buy.</p>
 
       <div class="intent-legend">
-        <div><span class="dot" style="background:var(--emerald)"></span>Cold Prospect (0–33)</div>
-        <div><span class="dot" style="background:var(--amber)"></span>Warm Prospect (34–66)</div>
-        <div><span class="dot" style="background:var(--coral)"></span>Hot Prospect (67–100)</div>
+        <div><span class="dot" style="background:var(--emerald)"></span>Cold, score 0 to 33</div>
+        <div><span class="dot" style="background:var(--amber)"></span>Warm, 34 to 66</div>
+        <div><span class="dot" style="background:var(--coral)"></span>Hot, 67 to 100</div>
       </div>
 
       <div class="try-list">
-        <div class="eyebrow" style="margin-bottom:6px;">// Simulated Inquiries</div>
         <button class="try-chip" onclick="prefill('Do you ship internationally?')">"Do you ship internationally?"</button>
         <button class="try-chip" onclick="prefill('I run a 40-person office and need a recurring wholesale account')">"I run a 40-person office and need a wholesale account"</button>
         <button class="try-chip" onclick="prefill('What is the difference between light and dark roasts?')">"What is the difference between light and dark roasts?"</button>
@@ -222,14 +146,14 @@
       <div class="widget-head">
         <div class="widget-avatar"></div>
         <div>
-          <div class="widget-title">Ember & Oak Concierge</div>
+          <div class="widget-title">Ask Ember &amp; Oak</div>
           <div class="widget-status">Demo: answers come from a fixed FAQ</div>
         </div>
       </div>
       <div class="widget-body" id="chatBody"></div>
       <div class="widget-input">
         <input type="text" id="chatInput" placeholder="Ask about roasts, shipping, wholesale..." onkeydown="if(event.key==='Enter')sendMessage()">
-        <button id="sendBtn" onclick="sendMessage()">Transmit</button>
+        <button id="sendBtn" onclick="sendMessage()">Send</button>
       </div>
     </div>
   </div>
@@ -245,16 +169,16 @@
   </div>
 
   <div class="stat-row">
-    <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-label">Total Sessions</div></div>
-    <div class="stat-card"><div class="stat-num" id="statLeads">0</div><div class="stat-label">Qualified Leads</div></div>
-    <div class="stat-card"><div class="stat-num" id="statHot">0</div><div class="stat-label">Hot Prospects</div></div>
-    <div class="stat-card"><div class="stat-num" id="statResponse">&lt;1.2s</div><div class="stat-label">Response Latency</div></div>
+    <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-label">Conversations</div></div>
+    <div class="stat-card"><div class="stat-num" id="statLeads">0</div><div class="stat-label">Shared an email</div></div>
+    <div class="stat-card"><div class="stat-num" id="statHot">0</div><div class="stat-label">Hot leads</div></div>
+    <div class="stat-card"><div class="stat-num" id="statWarm">0</div><div class="stat-label">Warm leads</div></div>
   </div>
 
   <div class="leads-panel">
-    <div class="leads-panel-head">Active Leads Pipeline <span id="leadsCount">0 records</span></div>
+    <div class="leads-panel-head">Leads <span id="leadsCount">0 records</span></div>
     <table>
-      <thead><tr><th>Contact Identifier</th><th>Commercial Interest</th><th>Intent Score Gauge</th><th>Session Timestamp</th></tr></thead>
+      <thead><tr><th>Customer</th><th>Interested in</th><th>How ready to buy</th><th>When</th></tr></thead>
       <tbody id="leadsTable"></tbody>
     </table>
     <div class="empty-state" id="emptyState" style="display:none;">No leads yet. Start a conversation in the Chat tab.</div>
@@ -267,16 +191,6 @@
   <a href="index.html">← Back to portfolio hub</a>
 </div>
 
-<!-- 3D Card Hover Effect -->
-<script type="module">
-  import VanillaTilt from 'vanilla-tilt';
-  VanillaTilt.init(document.querySelectorAll(".stat-card, .leads-panel, .widget"), {
-    max: 3,
-    speed: 400,
-    glare: true,
-    "max-glare": 0.04,
-  });
-</script>
 <script>
   let conversations = [];
   let currentId = null;
@@ -395,7 +309,7 @@
       messages.push({role:'assistant', content:reply});
     }catch(e){
       hideTyping();
-      addMsg('bot', "Transmission error encountered.");
+      addMsg('bot', "Something went wrong. Please try again.");
     }
 
     document.getElementById('sendBtn').disabled = false;
@@ -424,9 +338,9 @@
   }
 
   function tempLabel(score){
-    if(score >= 67) return {label:'Hot Prospect', color:'var(--coral)'};
-    if(score >= 34) return {label:'Warm Prospect', color:'var(--amber)'};
-    return {label:'Cold Prospect', color:'var(--emerald)'};
+    if(score >= 67) return {label:'Hot', color:'var(--coral)'};
+    if(score >= 34) return {label:'Warm', color:'var(--amber)'};
+    return {label:'Cold', color:'var(--emerald)'};
   }
 
   function renderDashboard(){
@@ -437,6 +351,7 @@
     document.getElementById('statTotal').textContent = total;
     document.getElementById('statLeads').textContent = leads;
     document.getElementById('statHot').textContent = hot;
+    document.getElementById('statWarm').textContent = conversations.filter(c => (c.score||0) >= 34 && (c.score||0) < 67).length;
     document.getElementById('leadsCount').textContent = total + ' records';
 
     const tbody = document.getElementById('leadsTable');
@@ -455,19 +370,18 @@
         <td>${c.interest || '—'}</td>
         <td>
           <div class="gauge"><div class="gauge-pointer" style="left:${score}%"></div></div>
-          <div class="gauge-label" style="color:${t.color}">${t.label} · ${score}</div>
+          <div class="gauge-label" style="color:${t.color}">${t.label}, ${score}</div>
         </td>
-        <td style="color:var(--muted); font-family:'JetBrains Mono',monospace;">${c.time}</td>
+        <td style="color:var(--muted);">${c.time}</td>
       `;
       tbody.appendChild(tr);
     });
   }
 
   seedLeads();
-  addMsg('bot', "Welcome to Ember & Oak. Inquire about our single-origin roast catalog, shipping logistics, subscription benefits, or commercial wholesale accounts.");
+  addMsg('bot', "Hi, welcome to Ember & Oak. Ask me about our roasts, shipping, subscriptions or wholesale accounts.");
   renderDashboard();
 </script>
 
-<a href="index.html" style="position:fixed;bottom:20px;left:20px;background:#03050a;color:#ffffff;border:1px solid rgba(0,255,204,0.3);padding:10px 18px;border-radius:12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:700;text-decoration:none;z-index:999;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,0.5);">← Back to Portfolio</a>
 </body>
 </html>

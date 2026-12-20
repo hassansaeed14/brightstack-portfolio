@@ -16,293 +16,300 @@
 <meta name="twitter:title" content="Glow Studio · salon booking">
 <meta name="twitter:image" content="https://hassansaeed14.github.io/brightstack-portfolio/og-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Pick a service, a date and a free time, and book it at Glow Studio, a salon booking demo by BrightStack Co.">
 <style>
   :root {
-    --bg: #050508;
-    --surface: rgba(18, 14, 28, 0.75);
-    --surface-sunken: rgba(8, 6, 14, 0.85);
-    --line: rgba(168, 85, 247, 0.22);
-    --border-hover: rgba(236, 72, 153, 0.6);
-    
-    --ink: #fdf4ff;
-    --muted: #a78bfa;
-    --faint: #6b21a8;
-    
-    --purple: #a855f7;
-    --purple-soft: rgba(168, 85, 247, 0.12);
-    --pink: #ec4899;
-    --pink-soft: rgba(236, 72, 153, 0.12);
-    --cyan: #06b6d4;
-    
-    --radius: 20px;
-    --shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.08);
+    --paper: #fbf6f3;
+    --card: #ffffff;
+    --ink: #2b1d24;
+    --muted: #6f5d66;
+    --line: #eadfda;
+    --rose: #a8465c;
+    --rose-soft: #f6e6e8;
+    --gold: #9a7536;
+    --sage: #5f7a62;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  
-  body {
-    background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif;
-    min-height: 100vh; overflow-x: hidden;
-    background-image: 
-      radial-gradient(circle at 12% 18%, rgba(168,85,247,0.08), transparent 45%),
-      radial-gradient(circle at 88% 82%, rgba(236,72,153,0.07), transparent 45%),
-      var(--bg);
+  body { background: var(--paper); color: var(--ink); font-family: 'Manrope', system-ui, sans-serif; font-size: 16px; line-height: 1.55; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+  header { max-width: 1160px; margin: 0 auto; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { font-family: 'Italiana', serif; font-size: 30px; letter-spacing: 0.04em; text-decoration: none; }
+  .back-link { font-size: 14px; color: var(--muted); text-decoration: none; }
+  .back-link:hover { color: var(--ink); text-decoration: underline; }
+
+  .intro { max-width: 1160px; margin: 0 auto; padding: 28px 24px 8px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: end; border-top: 1px solid var(--line); }
+  .intro h1 { font-family: 'Italiana', serif; font-weight: 400; font-size: clamp(40px, 6vw, 68px); line-height: 1; letter-spacing: 0.01em; margin-bottom: 14px; }
+  .intro p { color: var(--muted); max-width: 44ch; }
+  .facts { list-style: none; display: grid; gap: 4px; font-size: 14.5px; color: var(--muted); justify-self: end; text-align: right; }
+  .facts b { color: var(--ink); font-weight: 600; }
+
+  .layout { max-width: 1160px; margin: 0 auto; padding: 28px 24px 72px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: start; }
+
+  .book { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 8px 28px 28px; }
+  .step { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .step:last-of-type { border-bottom: 0; }
+  .step h2 { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .step h2 .n { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--rose); color: var(--rose); display: grid; place-items: center; font-size: 13px; }
+  .step.done h2 .n { background: var(--rose); color: #fff; }
+
+  .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .svc { text-align: left; border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 12px 14px; cursor: pointer; display: grid; gap: 2px; }
+  .svc:hover { border-color: #d8c3c8; }
+  .svc[aria-pressed="true"] { border-color: var(--rose); background: var(--rose-soft); }
+  .svc .nm { font-weight: 700; }
+  .svc .mt { font-size: 13.5px; color: var(--muted); }
+
+  .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .cal-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 18px; }
+  .cal-nav button:hover { border-color: var(--rose); color: var(--rose); }
+  .cal-month { font-family: 'Italiana', serif; font-size: 24px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
+  .cal-dow { font-size: 12.5px; color: var(--muted); padding: 4px 0; font-weight: 600; }
+  .cal-day { aspect-ratio: 1; border-radius: 50%; border: 0; background: transparent; cursor: pointer; font-weight: 600; font-size: 14.5px; position: relative; }
+  .cal-day:hover:not(:disabled) { background: var(--rose-soft); }
+  .cal-day:disabled { color: #c4b6bb; cursor: default; }
+  .cal-day.has-booking::after { content: ''; position: absolute; left: 50%; bottom: 14%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--gold); }
+  .cal-day[aria-pressed="true"] { background: var(--rose); color: #fff; }
+  .cal-day[aria-pressed="true"]::after { background: #fff; }
+  .cal-pad { aspect-ratio: 1; }
+
+  .hint { color: var(--muted); font-size: 14.5px; }
+  .slots-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .slot { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 9px 4px; cursor: pointer; font-weight: 600; font-size: 14px; }
+  .slot:hover:not(:disabled) { border-color: var(--rose); }
+  .slot:disabled { color: #b9aab0; text-decoration: line-through; cursor: not-allowed; background: #faf6f5; }
+  .slot[aria-pressed="true"] { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-size: 14px; font-weight: 600; }
+  .field input { font: inherit; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; }
+  .field input:focus { outline: none; border-color: var(--rose); box-shadow: 0 0 0 3px var(--rose-soft); }
+  .err { color: var(--rose); font-size: 14px; min-height: 22px; margin-top: 8px; }
+
+  .book-btn { width: 100%; margin-top: 6px; background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: 15px; font-weight: 700; font-size: 16px; cursor: pointer; }
+  .book-btn:hover:not(:disabled) { background: #46303b; }
+  .book-btn:disabled { background: #d9ccd1; cursor: not-allowed; }
+
+  .side { display: grid; gap: 20px; position: sticky; top: 20px; }
+  .summary { background: var(--ink); color: #f7ecef; border-radius: 18px; padding: 24px; }
+  .summary h2 { font-family: 'Italiana', serif; font-weight: 400; font-size: 28px; margin-bottom: 14px; }
+  .summary dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 15px; }
+  .summary dt { color: #c9b4bc; }
+  .summary dd { text-align: right; font-weight: 600; }
+  .summary .total { border-top: 1px solid rgba(255,255,255,.18); padding-top: 10px; margin-top: 4px; font-size: 17px; }
+  .confirm-box { display: none; margin-top: 16px; background: #eef3ec; color: #24402a; border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+  .confirm-box.show { display: block; }
+  .confirm-box b { display: block; margin-bottom: 2px; }
+
+  .today { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; }
+  .today h2 { font-size: 15px; font-weight: 700; }
+  .today .sub { color: var(--muted); font-size: 13.5px; margin-bottom: 12px; }
+  .appt-list { list-style: none; display: grid; }
+  .appt-item { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+  .appt-name { font-weight: 600; }
+  .appt-service { color: var(--muted); font-size: 13.5px; }
+  .appt-time { font-weight: 700; color: var(--sage); white-space: nowrap; }
+
+  footer { max-width: 1160px; margin: 0 auto; padding: 28px 24px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 900px) {
+    .intro, .layout { grid-template-columns: 1fr; }
+    .facts { justify-self: start; text-align: left; }
+    .side { position: static; }
   }
-
-  .grid-bg {
-    position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: 0.2;
-    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: linear-gradient(to bottom, black, transparent 90%);
+  @media (max-width: 520px) {
+    .book { padding: 4px 18px 20px; }
+    .services, .fields { grid-template-columns: 1fr; }
+    .slots-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-
-  header {
-    display: flex; justify-content: space-between; align-items: center; padding: 22px 36px;
-    max-width: 1160px; margin: 0 auto; border-bottom: 1px solid var(--line);
-    background: rgba(5,5,8,0.85); backdrop-filter: blur(16px); position: sticky; top: 0; z-index: 10;
-  }
-  .brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 19px; letter-spacing: -0.01em; color: #fff; }
-  .brand span { color: var(--pink); text-shadow: 0 0 15px rgba(236,72,153,0.5); }
-  .back-link { font-size: 12.5px; color: var(--muted); text-decoration: none; transition: color 0.3s; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 1px; }
-  .back-link:hover { color: var(--pink); }
-
-  .layout { max-width: 1160px; margin: 0 auto; padding: 48px 24px 80px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; }
-  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
-
-  .card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 32px; backdrop-filter: blur(20px); box-shadow: var(--shadow);
-    transform-style: preserve-3d; will-change: transform; transition: border-color 0.3s ease;
-  }
-  .card:hover { border-color: var(--border-hover); }
-  .card-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; margin-bottom: 24px; color: #fff; letter-spacing: -0.01em; }
-
-  /* Calendar Module */
-  .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-  .cal-nav button {
-    background: var(--surface-sunken); border: 1px solid var(--line); border-radius: 10px; width: 36px; height: 36px;
-    cursor: pointer; color: #fff; transition: all 0.25s; font-size: 16px; font-weight: 700; display: grid; place-items: center;
-  }
-  .cal-nav button:hover { border-color: var(--pink); color: var(--pink); background: var(--pink-soft); transform: scale(1.05); }
-  .cal-month { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; color: var(--pink); text-transform: uppercase; letter-spacing: 1.5px; }
-  
-  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; }
-  .cal-dow { font-size: 11px; color: var(--muted); padding: 8px 0; font-weight: 700; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
-  
-  .cal-day {
-    aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 12px;
-    font-size: 13.5px; cursor: pointer; position: relative; transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-    border: 1px solid var(--line); background: rgba(255,255,255,0.02); font-weight: 600;
-  }
-  .cal-day.muted { color: rgba(255,255,255,0.12); cursor: default; background: transparent; border-color: transparent; }
-  .cal-day:not(.muted):hover { background: var(--pink-soft); border-color: var(--pink); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(236,72,153,0.2); }
-  .cal-day.selected { background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; font-weight: 800; border-color: transparent; box-shadow: 0 0 25px rgba(236,72,153,0.5); transform: scale(1.06); }
-  .cal-day.has-booking::after {
-    content: ''; position: absolute; bottom: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--cyan);
-    box-shadow: 0 0 8px var(--cyan);
-  }
-  .cal-day.selected.has-booking::after { background: #fff; box-shadow: 0 0 8px #fff; }
-
-  .slots-title { font-size: 12px; color: var(--muted); margin: 28px 0 12px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 1px; }
-  .slots-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  @media (max-width: 600px) { .slots-grid { grid-template-columns: repeat(3, 1fr); } }
-
-  .slot {
-    border: 1px solid var(--line); border-radius: 10px; padding: 12px 6px; text-align: center; font-size: 12.5px;
-    cursor: pointer; background: rgba(255,255,255,0.02); color: #fff; transition: all 0.25s; font-family: 'JetBrains Mono', monospace; font-weight: 600;
-  }
-  .slot.taken { color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.01); cursor: not-allowed; text-decoration: line-through; border-color: transparent; }
-  .slot.selected { background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; border-color: transparent; font-weight: 700; box-shadow: 0 0 20px rgba(236,72,153,0.4); transform: scale(1.04); }
-  .slot:not(.taken):not(.selected):hover { border-color: var(--pink); color: var(--pink); background: var(--pink-soft); transform: translateY(-2px); }
-
-  .book-btn {
-    width: 100%; margin-top: 28px; background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; border: none; padding: 15px;
-    border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; transition: all 0.25s;
-    font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 1.5px; box-shadow: 0 0 25px rgba(236,72,153,0.3);
-  }
-  .book-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(236,72,153,0.5); opacity: 0.95; }
-  .book-btn:disabled { background: rgba(255,255,255,0.04); color: var(--muted); cursor: not-allowed; border: 1px solid var(--line); box-shadow: none; }
-
-  /* Sidebar */
-  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
-  .stat-mini { background: var(--surface-sunken); border: 1px solid var(--line); border-radius: 14px; padding: 18px; position: relative; overflow: hidden; }
-  .stat-mini::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--pink); }
-  .stat-mini .v { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 22px; color: var(--pink); }
-  .stat-mini .l { font-size: 11px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; font-family: 'JetBrains Mono', monospace; }
-
-  .appt-list { display: flex; flex-direction: column; gap: 12px; }
-  .appt-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--surface-sunken); border: 1px solid var(--line); border-radius: 12px; font-size: 13.5px; transition: border-color 0.2s; }
-  .appt-item:hover { border-color: var(--purple); }
-  .appt-name { font-weight: 700; color: #fff; }
-  .appt-service { font-size: 11.5px; color: var(--muted); margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
-  .appt-time { font-size: 12.5px; color: var(--cyan); font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-
-  .confirm-box {
-    display: none; margin-top: 20px; background: rgba(6,182,212,0.06); border: 1px solid var(--cyan); border-radius: 12px; padding: 18px; font-size: 13.5px; color: #fff; box-shadow: 0 0 20px rgba(6,182,212,0.15);
-  }
-  .confirm-box.show { display: block; animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-  .confirm-box .c-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: var(--cyan); margin-bottom: 6px; font-size: 15px; letter-spacing: -0.01em; }
-
-  footer { padding: 36px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 48px; font-family: 'JetBrains Mono', monospace; backdrop-filter: blur(16px); }
 </style>
-<meta name="description" content="Pick a date, see which slots are free and book one at Glow Studio, a salon booking demo by BrightStack Co.">
 </head>
 <body>
-<div class="grid-bg"></div>
 
 <header>
-  <div class="brand" role="heading" aria-level="1">Glow <span>Studio</span></div>
+  <a class="brand" href="#top">Glow Studio</a>
   <a href="index.html" class="back-link">← Portfolio Hub</a>
 </header>
 
-<div class="layout" role="main">
-  <div class="card" data-tilt data-tilt-max="3" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.05">
-    <div class="card-title">Reserve Time Slot</div>
-
-    <div class="cal-nav">
-      <button onclick="shiftMonth(-1)">‹</button>
-      <div class="cal-month" id="calMonth">&nbsp;</div>
-      <button onclick="shiftMonth(1)">›</button>
-    </div>
-    <div class="cal-grid" id="calGrid"></div>
-
-    <div class="slots-title">Available slots — <span id="selectedDateLabel" style="color:var(--pink);">select date</span></div>
-    <div class="slots-grid" id="slotsGrid"></div>
-
-    <button class="book-btn" id="bookBtn" disabled onclick="confirmBooking()">Confirm Reservation</button>
-
-    <div class="confirm-box" id="confirmBox">
-      <div class="c-title">✓ Reservation Confirmed</div>
-      <div id="confirmText" style="color:var(--muted); line-height:1.6;"></div>
-    </div>
+<section class="intro" id="top">
+  <div>
+    <h1>Book your appointment</h1>
+    <p>Choose a treatment, pick a day and a free time, and we will see you then.</p>
   </div>
+  <ul class="facts">
+    <li><b>Open</b> Tuesday to Sunday, 9 am to 5 pm</li>
+    <li><b>Need help?</b> Call the front desk</li>
+  </ul>
+</section>
 
-  <div class="card" data-tilt data-tilt-max="3" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.05">
-    <div class="card-title">Today</div>
-    <div class="stat-row">
-      <div class="stat-mini"><div class="v">6</div><div class="l">Bookings</div></div>
-      <div class="stat-mini"><div class="v">$840</div><div class="l">Revenue</div></div>
-    </div>
+<main class="layout">
+  <form class="book" id="bookForm" novalidate>
+    <section class="step" id="s1" aria-labelledby="h1s">
+      <h2 id="h1s"><span class="n">1</span>Treatment</h2>
+      <div class="services" id="services"></div>
+    </section>
 
-    <div class="card-title" style="font-size:15px; margin-bottom:14px;">Active Queue</div>
-    <div class="appt-list">
-      <div class="appt-item"><div><div class="appt-name">Ayesha Malik</div><div class="appt-service">Hair Styling</div></div><div class="appt-time">10:00 AM</div></div>
-      <div class="appt-item"><div><div class="appt-name">Fatima Noor</div><div class="appt-service">Facial</div></div><div class="appt-time">11:30 AM</div></div>
-      <div class="appt-item"><div><div class="appt-name">Sana Raza</div><div class="appt-service">Aesthetic Care</div></div><div class="appt-time">1:00 PM</div></div>
-      <div class="appt-item"><div><div class="appt-name">Hira Ahmed</div><div class="appt-service">Hair Color</div></div><div class="appt-time">2:30 PM</div></div>
-    </div>
-  </div>
-</div>
+    <section class="step" id="s2" aria-labelledby="h2s">
+      <h2 id="h2s"><span class="n">2</span>Day</h2>
+      <div class="cal-nav">
+        <button type="button" onclick="shiftMonth(-1)" aria-label="Previous month">‹</button>
+        <div class="cal-month" id="calMonth" aria-live="polite">&nbsp;</div>
+        <button type="button" onclick="shiftMonth(1)" aria-label="Next month">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </section>
 
-<footer>Glow Studio. A demo by BrightStack Co.</footer>
+    <section class="step" id="s3" aria-labelledby="h3s">
+      <h2 id="h3s"><span class="n">3</span>Time</h2>
+      <p class="hint" id="slotHint">Pick a day first to see the free times.</p>
+      <div class="slots-grid" id="slotsGrid"></div>
+    </section>
 
-<!-- 3D Card Hover Effect Library -->
-<script type="module">
-  import VanillaTilt from 'vanilla-tilt';
-  VanillaTilt.init(document.querySelectorAll(".card"), {
-    max: 4,
-    speed: 400,
-    glare: true,
-    "max-glare": 0.05,
-  });
-</script>
+    <section class="step" id="s4" aria-labelledby="h4s">
+      <h2 id="h4s"><span class="n">4</span>Your details</h2>
+      <div class="fields">
+        <div class="field"><label for="cName">Name</label><input id="cName" autocomplete="name"></div>
+        <div class="field"><label for="cPhone">Phone</label><input id="cPhone" type="tel" autocomplete="tel" placeholder="0300 1234567"></div>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+      <button class="book-btn" id="bookBtn" type="submit" disabled>Book appointment</button>
+    </section>
+  </form>
+
+  <aside class="side">
+    <section class="summary" aria-labelledby="sumH">
+      <h2 id="sumH">Your booking</h2>
+      <dl>
+        <dt>Treatment</dt><dd id="sumSvc">Not chosen</dd>
+        <dt>Day</dt><dd id="sumDay">Not chosen</dd>
+        <dt>Time</dt><dd id="sumTime">Not chosen</dd>
+        <dt class="total">Total</dt><dd class="total" id="sumTotal">Rs 0</dd>
+      </dl>
+      <div class="confirm-box" id="confirmBox" role="status"><b>Appointment booked</b><span id="confirmText"></span></div>
+    </section>
+
+    <section class="today" aria-labelledby="todayH">
+      <h2 id="todayH">Today at the salon</h2>
+      <p class="sub">What the salon owner sees: the day's appointments.</p>
+      <ul class="appt-list" id="apptList">
+        <li class="appt-item"><div><div class="appt-name">Ayesha Malik</div><div class="appt-service">Cut and blow-dry</div></div><div class="appt-time">10:00 am</div></li>
+        <li class="appt-item"><div><div class="appt-name">Fatima Noor</div><div class="appt-service">Facial</div></div><div class="appt-time">11:30 am</div></li>
+        <li class="appt-item"><div><div class="appt-name">Sana Raza</div><div class="appt-service">Manicure</div></div><div class="appt-time">1:00 pm</div></li>
+        <li class="appt-item"><div><div class="appt-name">Hira Ahmed</div><div class="appt-service">Hair colour</div></div><div class="appt-time">2:30 pm</div></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<footer>Glow Studio is a demo salon. Booking demo by BrightStack Co.</footer>
+
 <script>
   const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  // The calendar opens on the current month (the demo bookings below are shown in every month).
-  const today = new Date();
-  let currentMonth = today.getMonth();
-  let currentYear = today.getFullYear();
-  let selectedDay = null;
-  let selectedSlot = null;
-
+  const SERVICES = [
+    { id: 'cut', name: 'Cut and blow-dry', mins: 45, price: 2500 },
+    { id: 'colour', name: 'Hair colour', mins: 120, price: 6000 },
+    { id: 'facial', name: 'Facial', mins: 60, price: 3500 },
+    { id: 'mani', name: 'Manicure', mins: 40, price: 1500 },
+    { id: 'bridal', name: 'Bridal trial', mins: 90, price: 8000 },
+    { id: 'brows', name: 'Brow shaping', mins: 20, price: 800 }
+  ];
+  // Demo data: these days have bookings, and these times are taken on them.
   const bookedDays = [3, 8, 12, 15, 22];
-  const takenSlots = {
-    8: ['9:00 AM','2:00 PM'],
-    12: ['10:30 AM','11:00 AM','3:00 PM'],
-    15: ['9:00 AM']
-  };
-  const allSlots = ['9:00 AM','9:30 AM','10:00 AM','10:30 AM','11:00 AM','1:00 PM','1:30 PM','2:00 PM','2:30 PM','3:00 PM','3:30 PM','4:00 PM'];
+  const takenSlots = { 8: ['9:00 am','2:00 pm'], 12: ['10:30 am','11:00 am','3:00 pm'], 15: ['9:00 am'], 22: ['1:00 pm','1:30 pm'] };
+  const allSlots = ['9:00 am','9:30 am','10:00 am','10:30 am','11:00 am','1:00 pm','1:30 pm','2:00 pm','2:30 pm','3:00 pm','3:30 pm','4:00 pm'];
+  const rs = n => 'Rs ' + n.toLocaleString('en-PK');
+  const $ = id => document.getElementById(id);
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  let currentMonth = today.getMonth(), currentYear = today.getFullYear();
+  let service = null, selectedDay = null, selectedSlot = null;
+
+  function renderServices(){
+    $('services').innerHTML = SERVICES.map(s =>
+      `<button type="button" class="svc" data-id="${s.id}" aria-pressed="${service && service.id === s.id}"><span class="nm">${s.name}</span><span class="mt">${s.mins} min, ${rs(s.price)}</span></button>`).join('');
+  }
+  $('services').addEventListener('click', e => {
+    const b = e.target.closest('.svc'); if (!b) return;
+    service = SERVICES.find(s => s.id === b.dataset.id);
+    renderServices(); update();
+  });
 
   function renderCalendar(){
-    document.getElementById('calMonth').textContent = months[currentMonth] + ' ' + currentYear;
-    const grid = document.getElementById('calGrid');
-    grid.innerHTML = '';
-    ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d=>{
-      const el = document.createElement('div');
-      el.className = 'cal-dow';
-      el.textContent = d;
-      grid.appendChild(el);
-    });
+    $('calMonth').textContent = months[currentMonth] + ' ' + currentYear;
+    const grid = $('calGrid');
+    let html = ['Su','Mo','Tu','We','Th','Fr','Sa'].map(d => `<div class="cal-dow" aria-hidden="true">${d}</div>`).join('');
     const firstDay = new Date(currentYear, currentMonth, 1).getDay();
-    const daysInMonth = new Date(currentYear, currentMonth+1, 0).getDate();
-    for(let i=0; i<firstDay; i++){
-      const el = document.createElement('div');
-      el.className = 'cal-day muted';
-      grid.appendChild(el);
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    for (let i = 0; i < firstDay; i++) html += '<div class="cal-pad"></div>';
+    for (let d = 1; d <= daysInMonth; d++){
+      const date = new Date(currentYear, currentMonth, d);
+      const closed = date.getDay() === 1 || date < today; // closed on Mondays and in the past
+      const label = date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + (closed ? ', not available' : '');
+      html += `<button type="button" class="cal-day${bookedDays.includes(d) ? ' has-booking' : ''}" data-d="${d}" aria-pressed="${d === selectedDay}" aria-label="${label}" ${closed ? 'disabled' : ''}>${d}</button>`;
     }
-    for(let d=1; d<=daysInMonth; d++){
-      const el = document.createElement('div');
-      el.className = 'cal-day' + (bookedDays.includes(d) ? ' has-booking' : '') + (d===selectedDay ? ' selected' : '');
-      el.textContent = d;
-      el.onclick = () => selectDay(d);
-      grid.appendChild(el);
-    }
+    grid.innerHTML = html;
+  }
+  $('calGrid').addEventListener('click', e => {
+    const b = e.target.closest('.cal-day'); if (!b || b.disabled) return;
+    selectedDay = +b.dataset.d; selectedSlot = null;
+    renderCalendar(); renderSlots(); update();
+  });
+
+  function renderSlots(){
+    const grid = $('slotsGrid');
+    if (!selectedDay){ grid.innerHTML = ''; $('slotHint').hidden = false; return; }
+    $('slotHint').hidden = true;
+    const taken = takenSlots[selectedDay] || [];
+    grid.innerHTML = allSlots.map(s => {
+      const t = taken.includes(s);
+      return `<button type="button" class="slot" data-s="${s}" aria-pressed="${s === selectedSlot}" ${t ? 'disabled aria-label="' + s + ', taken"' : ''}>${s}</button>`;
+    }).join('');
+  }
+  $('slotsGrid').addEventListener('click', e => {
+    const b = e.target.closest('.slot'); if (!b || b.disabled) return;
+    selectedSlot = b.dataset.s; renderSlots(); update();
+  });
+
+  function update(){
+    $('sumSvc').textContent = service ? service.name : 'Not chosen';
+    $('sumDay').textContent = selectedDay ? new Date(currentYear, currentMonth, selectedDay).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : 'Not chosen';
+    $('sumTime').textContent = selectedSlot || 'Not chosen';
+    $('sumTotal').textContent = rs(service ? service.price : 0);
+    $('s1').classList.toggle('done', !!service);
+    $('s2').classList.toggle('done', !!selectedDay);
+    $('s3').classList.toggle('done', !!selectedSlot);
+    $('bookBtn').disabled = !(service && selectedDay && selectedSlot);
+    $('confirmBox').classList.remove('show');
   }
 
-  function selectDay(d){
-    selectedDay = d;
-    selectedSlot = null;
-    document.getElementById('selectedDateLabel').textContent = months[currentMonth] + ' ' + d + ', ' + currentYear;
-    renderCalendar();
-    renderSlots(d);
-    document.getElementById('bookBtn').disabled = true;
-    document.getElementById('confirmBox').classList.remove('show');
-  }
-
-  function renderSlots(d){
-    const grid = document.getElementById('slotsGrid');
-    grid.innerHTML = '';
-    const taken = takenSlots[d] || [];
-    allSlots.forEach(s=>{
-      const el = document.createElement('div');
-      const isTaken = taken.includes(s);
-      el.className = 'slot' + (isTaken ? ' taken' : '');
-      el.textContent = s;
-      if(!isTaken){
-        el.onclick = () => selectSlot(s, el);
-      }
-      grid.appendChild(el);
-    });
-  }
-
-  function selectSlot(s, el){
-    document.querySelectorAll('.slot').forEach(x => x.classList.remove('selected'));
-    el.classList.add('selected');
-    selectedSlot = s;
-    document.getElementById('bookBtn').disabled = false;
-    document.getElementById('confirmBox').classList.remove('show');
-  }
-
-  function confirmBooking(){
-    document.getElementById('confirmText').textContent =
-      'Slot successfully reserved for ' + months[currentMonth] + ' ' + selectedDay + ', ' + currentYear + ' at ' + selectedSlot + '.';
-    document.getElementById('confirmBox').classList.add('show');
-  }
+  $('bookForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('cName').value.trim(), phone = $('cPhone').value.replace(/[\s-]/g, '');
+    if (!name){ $('err').textContent = 'Add your name so the salon knows who is coming.'; $('cName').focus(); return; }
+    if (!/^(\+92|0)3\d{9}$/.test(phone)){ $('err').textContent = 'Enter a mobile number like 0300 1234567.'; $('cPhone').focus(); return; }
+    $('err').textContent = '';
+    (takenSlots[selectedDay] = takenSlots[selectedDay] || []).push(selectedSlot);
+    if (!bookedDays.includes(selectedDay)) bookedDays.push(selectedDay);
+    $('confirmText').textContent = `${service.name} for ${name}, ${$('sumDay').textContent} at ${selectedSlot}. That time is now shown as taken.`;
+    $('confirmBox').classList.add('show');
+    selectedSlot = null; renderCalendar(); renderSlots();
+    $('bookBtn').disabled = true;
+  });
 
   function shiftMonth(dir){
     currentMonth += dir;
-    if(currentMonth > 11){ currentMonth = 0; currentYear++; }
-    if(currentMonth < 0){ currentMonth = 11; currentYear--; }
-    selectedDay = null;
-    document.getElementById('selectedDateLabel').textContent = 'select date';
-    document.getElementById('slotsGrid').innerHTML = '';
-    document.getElementById('bookBtn').disabled = true;
-    renderCalendar();
+    if (currentMonth > 11){ currentMonth = 0; currentYear++; }
+    if (currentMonth < 0){ currentMonth = 11; currentYear--; }
+    selectedDay = null; selectedSlot = null;
+    renderCalendar(); renderSlots(); update();
   }
 
-  renderCalendar();
+  renderServices(); renderCalendar(); renderSlots(); update();
 </script>
 
 </body>
