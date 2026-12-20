@@ -256,8 +256,8 @@ nav a.act{color:var(--text)}nav a.act::after{width:100%!important}
 .pbox li a.on{background:rgba(0,229,255,.1);color:var(--cyan)}
 .pbox .empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
 .pfoot{padding:9px 16px;border-top:1px solid var(--border);color:#657083;font:10px 'JetBrains Mono',monospace;display:flex;gap:16px}
-.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(0,229,255,.5);border-radius:50%;pointer-events:none;z-index:400;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s}
-.cur.on{opacity:1}.cur.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(0,229,255,.08)}
+.cur{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;z-index:400;opacity:0;background:radial-gradient(circle at 35% 30%,#b9fbff,#22e6f5 55%,#00bcd4);box-shadow:0 0 28px 6px rgba(0,229,255,.45),0 0 70px 18px rgba(0,229,255,.18);mix-blend-mode:screen;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),opacity .3s,background .3s,box-shadow .3s}
+.cur.on{opacity:.92}.cur.big{width:78px;height:78px;margin:-39px 0 0 -39px;background:radial-gradient(circle,rgba(0,229,255,.18),rgba(0,229,255,.06) 70%);box-shadow:0 0 0 1.5px rgba(0,229,255,.7),0 0 40px 8px rgba(0,229,255,.25)}.cur.down{width:30px;height:30px;margin:-15px 0 0 -15px}
 
 @media(max-width:1000px){header{width:calc(100% - 28px);top:12px}nav{gap:17px}.hero,.section,.projects-list-section{padding-left:30px;padding-right:30px}.spline-stage{right:-160px;width:68%}.hero-content{width:62%}}
 @media(max-width:768px){
@@ -744,12 +744,15 @@ const LINKS = [
   });
 })();
 
-if(fine && !reduce){
+// The glowing cursor follower. With reduced motion it still shows, but sits right on the pointer with no trailing.
+if(fine){
   const c = document.createElement('div'); c.className = 'cur'; c.setAttribute('aria-hidden', 'true'); document.body.append(c);
   let tx = 0, ty = 0, x = 0, y = 0;
-  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; c.classList.add('on'); c.classList.toggle('big', !!e.target.closest('a,button,.project-row,#stack3d')); }, { passive: true });
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; c.classList.add('on'); c.classList.toggle('big', !!e.target.closest('a,button,.project-row,#stack3d,#techCanvas,.bc')); }, { passive: true });
   document.addEventListener('pointerleave', () => c.classList.remove('on'));
-  (function f(){ x += (tx - x) * .2; y += (ty - y) * .2; c.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(f); })();
+  addEventListener('pointerdown', () => c.classList.add('down')); addEventListener('pointerup', () => c.classList.remove('down'));
+  const k = reduce ? 1 : .16;
+  (function f(){ x += (tx - x) * k; y += (ty - y) * k; c.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(f); })();
 }
 
 // Shared with the 3D scenes in src/home/, which load later (see below).
