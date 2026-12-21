@@ -1,0 +1,29 @@
+# Checks every page at phone widths. Runs only on the mobile-fixes branch or by hand.
+name: Mobile audit
+on:
+  push:
+    branches: ['mobile-fixes']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: lts/*
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          npx vite preview --port 4300 --strictPort &
+          npx --yes wait-on@8.0.3 http://localhost:4300/index.html
+          node .github/audit/mobile-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-audit
+          path: audit-out
