@@ -266,14 +266,19 @@ nav{display:none;position:absolute;top:70px;left:0;right:0;padding:18px;flex-dir
 nav.open{display:flex}nav a{padding:5px}.nav-cta{text-align:center}.menu-btn{display:block}.kbtn{display:none}
 .hero{min-height:auto;padding:120px 22px 40px;flex-direction:column;align-items:stretch}
 .hero-content{width:100%;z-index:6}.hero h1{font-size:clamp(44px,13vw,68px)}.hero-description{font-size:14px}.hero-actions{flex-wrap:wrap}
-.spline-stage{position:relative;top:auto;right:auto;width:100%;height:430px;min-height:0;margin-top:-25px;transform:none!important}
-.scene-label{right:15px;bottom:25px}.scroll-indicator{display:none}
+.spline-stage{position:relative;top:auto;right:auto;width:100%;height:430px;min-height:0;margin-top:28px;transform:none!important}
+.mats{left:0;top:0}.switch{right:0;top:0}
+.mats button,.switch button{font-size:10px;padding:7px 10px}
+.stack-hint{bottom:10px;white-space:normal;font-size:10.5px}
+.scene-label{display:none}.scroll-indicator{display:none}
 .section,.projects-list-section{padding:75px 22px}.sec-h,.projects-list-header{align-items:flex-start;flex-direction:column;gap:8px}
 .bento{grid-template-columns:1fr}.bc{grid-column:span 1!important}
 .project-row{grid-template-columns:40px 1fr auto;gap:10px;padding:24px 10px}
 .project-row .p-desc{display:none}
 .cta{min-height:340px;padding:30px 20px}.rings{width:300px;height:300px;margin:-150px 0 0 -150px}
 footer{padding:30px 22px;flex-direction:column;gap:12px;text-align:center}}
+/* Very narrow phones: the scene switch goes under the material buttons so the two never overlap. */
+@media(max-width:400px){.switch{top:46px;right:auto;left:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .w,.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 /* Small screens: keep content within the viewport. */
 main{overflow-x:clip}
