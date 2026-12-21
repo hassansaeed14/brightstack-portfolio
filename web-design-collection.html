@@ -87,7 +87,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:v
   <nav class="nav"><b>BrightStack Co.</b><div class="nl"><a href="index.html">All work</a><a href="uiux-collection.html">UI/UX</a><a href="web-apps-collection.html">Web Apps</a><a href="ai-automation-collection.html">AI</a><a href="https://www.fiverr.com/brightstackco">Fiverr</a></div></nav>
   <div class="hin"><div class="hcopy">
     <div class="il">The Web Design Collection</div>
-    <h1>Five businesses, five <em>entirely different</em> voices.</h1>
+    <h1>Seven businesses, seven <em>entirely different</em> voices.</h1>
     <p class="sf">A bakery shouldn't look like a gym, and a gym shouldn't look like a photographer. Every site here has its own typographic system and palette, <strong>no shared template underneath</strong>. Step into the ring and hear each voice.</p>
     <div class="cta"><a class="btn bi" href="#tour">Enter the ring ↓</a><a class="btn bo" href="https://www.fiverr.com/brightstackco">Message on Fiverr</a></div>
   </div></div>
@@ -103,7 +103,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:v
 <div class="rest"><div class="w">
   <div class="deck">
     <div class="di"><b>6</b><span>Sites live</span></div><div class="di"><b>1</b><span>Planned concept</span></div>
-    <div class="di"><b>5</b><span>Distinct type systems</span></div><div class="di"><b>0</b><span>Templates reused</span></div>
+    <div class="di"><b>7</b><span>Distinct type systems</span></div><div class="di"><b>0</b><span>Templates reused</span></div>
   </div>
   <div class="sh"><div class="k">Packages</div><h2>What each tier buys</h2></div>
   <div class="tiers">
@@ -135,6 +135,7 @@ function cap(i){if(i==idx)return;idx=i;var s=D[i],c=$('cap');c.style.setProperty
   var l=$('cl'),off=!s.h;if(off)l.removeAttribute('href');else l.href=s.h;l.textContent=off?'In progress':'Open site →';l.classList.toggle('off',off);
   [].forEach.call(dots.children,function(b,k){b.classList.toggle('on',k==i)})}
 cap(0);
+addEventListener('scroll',function(){var T=$('tour'),tl=T.offsetHeight-innerHeight;if(scrollY<T.offsetTop-innerHeight*.15)return;cap(Math.round(Math.max(0,Math.min(1,(scrollY-T.offsetTop)/tl))*(D.length-1)))},{passive:true});
 
 /* ---------- WebGL ---------- */
 (function(){
