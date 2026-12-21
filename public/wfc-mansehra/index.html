@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WFC Mansehra</title>
+<meta name="description" content="Wajidshah Fried Chicken, Mansehra. Browse the menu and order on WhatsApp.">
+<meta name="theme-color" content="#B3121B">
+<script>
+  // Set the colour theme before the page paints, so there is no flash.
+  try {
+    var t = localStorage.getItem('wfc-theme');
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#home" id="skipLink">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#home" aria-label="WFC home">
+      <span id="logoSlot" class="logo"></span>
+      <span class="brand-txt"><b>WFC</b><small>Mansehra</small></span>
+    </a>
+    <nav class="nav-wide" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#menu" data-nav="menu">Menu</a>
+      <a href="#cart" data-nav="cart">Cart <span class="badge" data-count hidden>0</span></a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch to dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="ph-bar" id="phBar" hidden>
+  <div class="wrap ph-bar-in">
+    <p id="phBarText"></p>
+    <button type="button" class="link-btn" id="phBarClose">Hide</button>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- HOME -->
+  <section class="view" id="view-home" data-view="home" aria-labelledby="h-home">
+    <div class="hero">
+      <div class="hero-media" id="heroMedia"></div>
+      <div class="hero-copy wrap">
+        <h1 id="h-home" tabindex="-1">Wajidshah Fried Chicken</h1>
+        <p class="lead">Fried chicken, burgers and pizza in Mansehra. Build your order here and send it to us on WhatsApp.</p>
+        <div class="cta">
+          <a class="btn btn-yellow" href="#menu">View Menu</a>
+          <a class="btn btn-ghost" id="callBtn" href="tel:+92997306873">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>
+            Call <span class="num" data-phone>0997-306873</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap brand-strip" id="brandStrip"></div>
+    <div class="wrap home-cats">
+      <h2>What we serve</h2>
+      <div class="cat-tiles" id="catTiles"></div>
+    </div>
+    <div class="wrap how">
+      <h2>How ordering works</h2>
+      <ol class="steps">
+        <li><b>Pick your food</b><span>Add items from the menu to your cart.</span></li>
+        <li><b>Add your details</b><span>Name, phone, and delivery or pickup.</span></li>
+        <li><b>Send on WhatsApp</b><span>Your order opens in WhatsApp, ready to send to WFC.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="view wrap" id="view-menu" data-view="menu" aria-labelledby="h-menu" hidden>
+    <h1 id="h-menu" tabindex="-1">Menu</h1>
+    <div class="menu-tools">
+      <label class="search">
+        <span class="sr">Search the menu</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="search" id="menuSearch" placeholder="Search the menu" autocomplete="off" enterkeyhint="search">
+      </label>
+      <div class="chips" id="catChips" role="group" aria-label="Categories"></div>
+    </div>
+    <p class="sample-note" id="sampleNote" hidden>Sample menu: item names are examples and prices show as TBC until WFC confirms them.</p>
+    <div id="menuList"></div>
+    <p class="empty" id="menuEmpty" hidden></p>
+  </section>
+
+  <!-- CART -->
+  <section class="view wrap narrow" id="view-cart" data-view="cart" aria-labelledby="h-cart" hidden>
+    <h1 id="h-cart" tabindex="-1">Your cart</h1>
+    <div id="cartBody"></div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section class="view wrap narrow" id="view-checkout" data-view="checkout" aria-labelledby="h-checkout" hidden>
+    <h1 id="h-checkout" tabindex="-1">Checkout</h1>
+    <div id="checkoutEmpty" hidden>
+      <p class="empty">Your cart is empty. Add something from the menu first.</p>
+      <a class="btn btn-red" href="#menu">Go to the menu</a>
+    </div>
+    <div id="checkoutMain">
+      <div class="summary" id="coSummary"></div>
+
+      <form id="coForm" novalidate>
+        <div class="err-box" id="errBox" role="alert" tabindex="-1" hidden></div>
+
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" autocomplete="name" maxlength="60" aria-describedby="e-name" required>
+          <p class="err" id="e-name"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-phone">Phone number</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="0300 1234567" aria-describedby="h-phone e-phone" required>
+          <p class="hint" id="h-phone">A Pakistani number, so WFC can call you about the order.</p>
+          <p class="err" id="e-phone"></p>
+        </div>
+
+        <fieldset class="field" id="typeSet" aria-describedby="e-type">
+          <legend>Delivery or pickup</legend>
+          <div class="seg">
+            <label><input type="radio" name="type" id="f-delivery" value="delivery"><span>Delivery</span></label>
+            <label><input type="radio" name="type" id="f-pickup" value="pickup"><span>Pickup</span></label>
+          </div>
+          <p class="err" id="e-type"></p>
+        </fieldset>
+
+        <div class="field" id="addrField" hidden>
+          <label for="f-address">Delivery address</label>
+          <textarea id="f-address" name="address" rows="3" maxlength="250" autocomplete="street-address" aria-describedby="h-address e-address" placeholder="House, street, area and a nearby landmark"></textarea>
+          <p class="hint" id="h-address">Delivery only. Include a landmark so the rider can find you.</p>
+          <p class="err" id="e-address"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-note">Note <span class="opt">(optional)</span></label>
+          <textarea id="f-note" name="note" rows="2" maxlength="300" aria-describedby="e-note" placeholder="For example: extra spicy, no mayo"></textarea>
+          <p class="err" id="e-note"></p>
+        </div>
+
+        <button type="submit" class="btn btn-red btn-block">Review order</button>
+      </form>
+
+      <div class="review" id="review" hidden>
+        <h2 id="h-review" tabindex="-1">Your order is ready to send</h2>
+        <p>Tap the button to open WhatsApp with your order filled in, then press send in WhatsApp.</p>
+        <pre class="msg" id="waPreview"></pre>
+        <a class="btn btn-wa btn-block" id="waLink" href="https://wa.me/923088561789" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.5 11.5 0 0 1-4.5-4c-.6-.8-1.1-2-1.1-3a3.2 3.2 0 0 1 1-2.4 1 1 0 0 1 .8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6a8.6 8.6 0 0 0 1.6 2 7.8 7.8 0 0 0 2.3 1.4c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3a2.4 2.4 0 0 1-.1 1Z"/></svg>
+          Send order on WhatsApp
+        </a>
+        <p class="small">Sends to WFC on WhatsApp <span data-wa-display>+92 308 8561789</span>.</p>
+        <div class="row-btns">
+          <button type="button" class="btn btn-ghost-dark" id="editBtn">Edit details</button>
+          <button type="button" class="btn btn-ghost-dark" id="copyBtn">Copy order text</button>
+        </div>
+        <div class="after" id="afterSend" hidden>
+          <p><b>Sent it in WhatsApp?</b> You can clear the cart and start a new order. Your name, phone and address stay filled in for next time.</p>
+          <button type="button" class="btn btn-red" id="newOrderBtn">Start a new order</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="view wrap narrow" id="view-contact" data-view="contact" aria-labelledby="h-contact" hidden>
+    <h1 id="h-contact" tabindex="-1">Contact</h1>
+    <ul class="contact-list" id="contactList"></ul>
+    <h2>Find us</h2>
+    <div id="addrBlock"></div>
+    <div id="mapBlock"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span id="footLogo"></span>
+    <p><b>Wajidshah Fried Chicken</b>, Mansehra</p>
+    <p class="foot-links" id="footLinks"></p>
+  </div>
+</footer>
+
+<a class="cart-bar" id="cartBar" href="#cart" hidden>
+  <span><b data-count>0</b> <span id="cartBarWord">items</span></span>
+  <span>View cart</span>
+</a>
+
+<nav class="tabbar" aria-label="Main">
+  <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3Z"/></svg>Home</a>
+  <a href="#menu" data-nav="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>Menu</a>
+  <a href="#cart" data-nav="cart"><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span class="badge" data-count hidden>0</span></span>Cart</a>
+  <a href="#contact" data-nav="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Contact</a>
+</nav>
+
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script src="menu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
