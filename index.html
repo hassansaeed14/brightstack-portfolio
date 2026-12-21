@@ -294,6 +294,25 @@ main{overflow-x:clip}
 .contact-card .cgo{margin-top:auto;font-size:13px;font-weight:600;color:var(--muted);transition:color .25s}
 .contact-card:hover .cgo,.contact-card:focus-visible .cgo{color:var(--text)}
 @media(max-width:768px){.contact-grid{grid-template-columns:1fr}.contact-card{min-height:0;padding:22px}}
+
+/* FAQ */
+.faq-list{display:grid;gap:12px;max-width:880px}
+.faq-q{border:1px solid var(--border);border-radius:var(--r-md);background:linear-gradient(180deg,var(--surface2),var(--surface));transition:border-color .3s}
+.faq-q[open]{border-color:var(--border-hover)}
+.faq-q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.faq-q summary::-webkit-details-marker{display:none}
+.faq-q summary::after{content:"+";flex:none;font:400 22px/1 'JetBrains Mono',monospace;color:var(--cyan);transition:transform .3s var(--ease)}
+.faq-q[open] summary::after{transform:rotate(45deg)}
+.faq-q p{padding:0 24px 22px;color:var(--muted);font-size:15px;line-height:1.7;max-width:720px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}footer a:hover{color:var(--cyan)}
+/* Phones: a Hire us button that stays at the bottom of the screen */
+.m-hire{display:none}
+@media(max-width:768px){
+.m-hire{position:fixed;left:14px;right:72px;bottom:14px;z-index:95;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;background:var(--cyan);color:#001014;font-weight:800;font-size:15px;box-shadow:0 12px 30px rgba(0,229,255,.25),0 8px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s,transform .3s}
+.m-hire.show{opacity:1;pointer-events:auto;transform:none}
+.totop{right:14px;bottom:15px}
+footer{padding-bottom:90px}
+.faq-q summary{padding:18px;font-size:16px}.faq-q p{padding:0 18px 18px}}
 </style>
 <meta property="og:title" content="BrightStack Co. — Creative Digital Studio">
 <meta property="og:description" content="BrightStack Co. creates digital products, websites, web applications, UI/UX experiences and intelligent automation systems.">
@@ -443,6 +462,20 @@ main{overflow-x:clip}
     </ol>
   </section>
 
+  <section class="section reveal" id="faq" aria-labelledby="faqTitle">
+    <div class="sec-h">
+      <div><span class="contact-k">// FAQ</span><h2 id="faqTitle">Questions clients ask first.</h2></div>
+      <p>Anything else, just ask. We usually reply within 24 hours.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-q"><summary>How much does a project cost?</summary><p>Every project gets a fixed price in writing before any work starts. Business websites start at $80 and custom web apps at $150, and the scope decides the rest.</p></details>
+      <details class="faq-q"><summary>How long does it take?</summary><p>A small website usually takes 3 to 7 days and a web app 1 to 2 weeks. Bigger projects get a date in the written scope.</p></details>
+      <details class="faq-q"><summary>Do I own the code?</summary><p>Yes. You get the full source code at handover, and it's yours to keep.</p></details>
+      <details class="faq-q"><summary>Do you work with clients outside Pakistan?</summary><p>Yes. We work online with clients anywhere, by email, WhatsApp, Fiverr, Freelancer or Contra.</p></details>
+      <details class="faq-q"><summary>Are the projects on this site real client work?</summary><p>Most are concept demos built with sample data to show what we can make. Ask us about any of them and we'll walk you through how it was built.</p></details>
+    </div>
+  </section>
+
   <section class="section reveal">
     <div class="cta">
       <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -458,7 +491,7 @@ main{overflow-x:clip}
   <section class="section reveal" id="contact" aria-labelledby="contactTitle">
     <div class="sec-h">
       <div><span class="contact-k">// GET IN TOUCH</span><h2 id="contactTitle">Let's talk about your project.</h2></div>
-      <p>Planning a website, web app, UI/UX or automation project? Get in touch.</p>
+      <p>Planning a website, web app, UI/UX or automation project? Get in touch. We usually reply within 24 hours.</p>
     </div>
     <div class="contact-grid">
       <a class="contact-card" href="mailto:19hsnkhan@gmail.com?subject=Project%20enquiry%20%E2%80%94%20BrightStack" style="--cc:var(--cyan)">
@@ -498,10 +531,11 @@ main{overflow-x:clip}
 <footer>
   <div class="footer-brand">Bright<span>Stack</span> Co.</div>
   <div>Mansehra, Pakistan</div>
-  <div>est. 2024</div>
+  <div>est. 2024 · <a href="privacy.html">Privacy</a></div>
 </footer>
 
 <button class="totop" id="totop" aria-label="Back to top">↑</button>
+<a class="m-hire" id="mHire" href="#contact">Hire us <span aria-hidden="true">→</span></a>
 
 <div class="pal" id="pal" hidden data-lenis-prevent role="dialog" aria-modal="true" aria-label="Quick jump">
   <div class="pbox">
@@ -734,7 +768,9 @@ const LINKS = [
   { t: 'Ask BrightStack', s: 'page', h: 'ask-brightstack.html' },
   { t: 'Hire us on Fiverr', s: 'external', h: 'https://www.fiverr.com/brightstackco' },
   { t: 'Hire us on Freelancer', s: 'external', h: 'https://www.freelancer.com/u/brightstack14' },
-  { t: 'Hire us on Contra', s: 'external', h: 'https://contra.com/hassan_saeed_b5igjeq7' }
+  { t: 'Hire us on Contra', s: 'external', h: 'https://contra.com/hassan_saeed_b5igjeq7' },
+  { t: 'FAQ', s: 'page', h: '#faq' },
+  { t: 'Privacy', s: 'page', h: 'privacy.html' }
 ];
 
 (function(){
@@ -947,6 +983,16 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
 
   return () => { document.documentElement.classList.remove('js-anim'); st1.kill(); st2.kill(); words.forEach(w => w.classList.add('lit')); steps.style.removeProperty('--fill'); };
 });
+</script>
+<script>
+// Phones: show the Hire us button once the hero is passed, and hide it while the contact section is on screen.
+(function(){
+  var b = document.getElementById('mHire'), c = document.getElementById('contact'); if(!b || !c) return;
+  var inContact = false;
+  function upd(){ b.classList.toggle('show', scrollY > innerHeight * .7 && !inContact); }
+  new IntersectionObserver(function(es){ inContact = es[0].isIntersecting; upd(); }).observe(c);
+  addEventListener('scroll', upd, { passive: true }); upd();
+})();
 </script>
 </body>
 </html>
