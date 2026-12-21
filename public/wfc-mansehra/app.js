@@ -242,7 +242,7 @@
   $('#sampleNote').hidden = !MENU.some(i => i.sample || !hasPrice(i));
 
   function photoHTML(item) {
-    if (item.photo) return `<div class="photo"><img src="${esc(item.photo)}" alt="${esc(item.name)}" loading="lazy" decoding="async" width="300" height="300"></div>`;
+    if (item.photo) return `<div class="photo"><img src="${esc(item.photo)}" alt="${esc(item.name)}" decoding="async" width="300" height="300"></div>`;
     return `<div class="photo ph-photo">${ICON[item.category] || ''}<small>Photo<br>placeholder</small></div>`;
   }
   function priceHTML(item) {
@@ -274,27 +274,62 @@
         <ul class="sizes">${g.items.map(i => `<li><span class="size">${esc(i.size || i.name)}</span>${priceHTML(i)}<span class="ctl" data-ctl="${esc(i.id)}">${ctlHTML(i)}</span></li>`).join('')}</ul>
       </div></article>`;
   }
-  function renderMenu() {
-    const q = query.trim().toLowerCase();
-    const match = i => (activeCat === 'All' || i.category === activeCat) &&
-      (!q || `${i.name} ${i.group || ''} ${i.desc || ''} ${i.category}`.toLowerCase().includes(q));
-    const cats = CATS.filter(c => activeCat === 'All' || c === activeCat);
-    let shown = 0;
-    $('#menuList').innerHTML = cats.map(c => {
-      const items = MENU.filter(i => i.category === c && match(i));
-      shown += items.length;
-      if (!items.length) return '';
+  // Search: every word must match (any order), and small typos are forgiven ("zingr", "burgr").
+  const norm = s => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+  const stem = w => w.length > 3 ? w.replace(/(es|s)$/, '') : w;
+  const near = (x, y) => { // edit distance of at most 1
+    if (Math.abs(x.length - y.length) > 1) return false;
+    let i = 0, j = 0, edits = 0;
+    while (i < x.length && j < y.length) {
+      if (x[i] === y[j]) { i++; j++; continue; }
+      if (++edits > 1) return false;
+      if (x.length > y.length) i++; else if (y.length > x.length) j++; else { i++; j++; }
+    }
+    return edits + (x.length - i) + (y.length - j) <= 1;
+  };
+  const wordHit = (qw, words) => words.some(w => w.startsWith(qw) || (qw.length > 2 && w.includes(qw)) ||
+    stem(w) === stem(qw) || (qw.length > 3 && (near(stem(qw), stem(w)) || near(qw, w.slice(0, qw.length)))));
+  const itemWords = i => norm(`${i.name} ${i.group || ''} ${i.desc || ''} ${i.category} ${i.size || ''}`).split(' ');
+  function itemMatches(i, q) {
+    if (!q) return true;
+    const words = itemWords(i);
+    return norm(q).split(' ').filter(Boolean).every(qw => wordHit(qw, words));
+  }
+
+  // The whole menu is drawn once. Search and the category chips only show or hide cards,
+  // so photos are not reloaded (no blank boxes) while someone types.
+  let menuBuilt = false;
+  function buildMenu() {
+    $('#menuList').innerHTML = CATS.map(c => {
+      const items = MENU.filter(i => i.category === c);
       const blocks = [], groups = new Map();
       for (const i of items) {
         if (!i.group) { blocks.push(i); continue; }
         if (!groups.has(i.group)) { const g = { group: i.group, items: [] }; groups.set(i.group, g); blocks.push(g); }
         groups.get(i.group).items.push(i);
       }
-      return `<section class="menu-cat" aria-labelledby="cat-${esc(c)}"><h2 id="cat-${esc(c)}">${esc(c)}</h2><div class="grid">${blocks.map(b => b.items ? groupHTML(b) : cardHTML(b)).join('')}</div></section>`;
+      const ids = b => (b.items ? b.items.map(i => i.id) : [b.id]).join(' ');
+      return `<section class="menu-cat" data-sec="${esc(c)}" aria-labelledby="cat-${esc(c)}"><h2 id="cat-${esc(c)}">${esc(c)}</h2><div class="grid">${blocks.map(b => `<div class="cell" data-ids="${esc(ids(b))}">${b.items ? groupHTML(b) : cardHTML(b)}</div>`).join('')}</div></section>`;
     }).join('');
+    menuBuilt = true;
+  }
+  function renderMenu() {
+    if (!menuBuilt) buildMenu();
+    const q = query.trim();
+    const byId = new Map(MENU.map(i => [i.id, i]));
+    let shown = 0;
+    document.querySelectorAll('#menuList .menu-cat').forEach(sec => {
+      const inCat = activeCat === 'All' || sec.dataset.sec === activeCat;
+      let n = 0;
+      sec.querySelectorAll('.cell').forEach(cell => {
+        const ok = inCat && cell.dataset.ids.split(' ').some(id => itemMatches(byId.get(id), q));
+        cell.hidden = !ok; if (ok) n++;
+      });
+      sec.hidden = n === 0; shown += n;
+    });
     const empty = $('#menuEmpty');
     empty.hidden = shown > 0;
-    if (!shown) empty.textContent = q ? `Nothing on the menu matches "${query.trim()}". Try another word or pick All.` : 'No items in this category yet.';
+    if (!shown) empty.textContent = q ? `Nothing on the menu matches "${q}". Try another word or pick All.` : 'No items in this category yet.';
   }
   $('#catChips').addEventListener('click', e => {
     const b = e.target.closest('[data-cat]'); if (!b) return;

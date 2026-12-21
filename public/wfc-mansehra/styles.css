@@ -310,7 +310,7 @@ input:focus, textarea:focus { border-color: var(--focus); outline: none; box-sha
   .cart-bar { left: auto; right: 24px; bottom: 24px; width: 320px; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .card { grid-template-columns: minmax(0, 1fr); }
-  .card .photo { aspect-ratio: 4 / 3; }
+  .card .photo { aspect-ratio: 1; }
   .hero-media { aspect-ratio: 21 / 9; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -320,3 +320,8 @@ input:focus, textarea:focus { border-color: var(--focus); outline: none; box-sha
 .replay.vid-toggle { opacity: .85; }
 .replay.vid-toggle:hover, .replay.vid-toggle:focus-visible { opacity: 1; }
 .replay.vid-toggle svg path[d^="M7 5"] { fill: currentColor; }
+/* Search shows and hides these wrappers; the card inside fills the cell. */
+.cell { display: flex; min-width: 0; }
+.cell > .card { flex: 1; min-width: 0; }
+/* Keep the footer at the bottom when a search shows few items. */
+main { min-height: 72vh; }

@@ -65,7 +65,7 @@ window.WFC_MENU = [
   { id: 'crispy-duo-box',       category: 'Chicken', name: 'Crispy Duo Box',           desc: 'Chicken pieces, large fries and 2 regular drinks',   price: 780,  photo: 'images/crispy-duo-box.jpg', aiPhoto: true },
   { id: 'chicky-meal',          category: 'Chicken', name: 'Chicky Meal',              desc: '6 piece nuggets, fries, a drink and salad',          price: 370,  photo: 'images/chicky-meal.jpg', aiPhoto: true },
   { id: 'family-festival-a',    category: 'Chicken', name: 'Family Festival Deal A',   desc: 'Family deal with chicken pieces and zinger burgers', price: 1350, photo: 'images/family-festival.jpg', aiPhoto: true },
-  { id: 'family-festival-b',    category: 'Chicken', name: 'Family Festival Deal B',   desc: '4 chicken pieces, 4 zingers, 2 rolls and a 1.5 litre drink', price: 1499, photo: 'images/family-festival.jpg', aiPhoto: true },
+  { id: 'family-festival-b',    category: 'Chicken', name: 'Family Festival Deal B',   desc: '4 chicken pieces, 4 zingers, 2 rolls and a 1.5 litre drink', price: 1499, photo: 'images/family-festival-b.jpg', aiPhoto: true },
 
   // Pizza: items with the same "group" show as one card with a row per size
   { id: 'supreme-s',  category: 'Pizza', group: 'Supreme Pizza',              size: 'Small, 7 inch',   name: 'Supreme Pizza, small 7 inch',              price: 450,  photo: 'images/pizza-supreme.jpg' },
