@@ -180,9 +180,12 @@
 
   .footnote { max-width: 1180px; margin: 40px auto 0; padding: 24px 32px 40px; border-top: 1px dashed var(--line); color: var(--faint); font-size: 12px; line-height: 1.7; font-family: 'JetBrains Mono', monospace; }
 /* Small screens: keep content within the viewport. */
+@media (max-width: 880px) { .copilot-layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) {
   .lib, .qa-area { min-width: 0; }
   .qa-area { padding: 32px 18px; }
+  .ask-box input { min-width: 0; padding: 12px; }
+  .ask-box button { padding: 0 14px; }
 }
 </style>
 <meta name="description" content="Explore Atlas, a RAG knowledge copilot providing grounded document answers with citation traces. A concept demo by BrightStack Co.">

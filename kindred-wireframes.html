@@ -83,7 +83,8 @@
 
   /* Studio Workspace Layout */
   .studio-container { display: grid; grid-template-columns: 350px 1fr; gap: 40px; align-items: flex-start; }
-  @media(max-width: 920px){ .studio-container { grid-template-columns: 1fr; justify-items: center; } }
+  @media(max-width: 920px){ .studio-container { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+  @media(max-width: 420px){ .phone { width: 100%; max-width: 340px; } .inspector-pane { padding: 24px 20px; min-width: 0; } }
 
   /* Phone Mockup Frame */
   .phone { width: 340px; height: 720px; background: #010307; border: 2px solid rgba(0,229,255,0.4); border-radius: 48px; padding: 12px; box-shadow: 0 40px 80px -15px rgba(0,229,255,0.3), 0 0 0 1px rgba(0,229,255,0.15); position: relative; flex-shrink: 0; }
