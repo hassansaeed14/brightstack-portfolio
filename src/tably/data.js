@@ -105,7 +105,7 @@ export async function clearTodayOrders(rid) {
 export async function simulateRush(rid, menu, tables, uid, count = 4) {
   const avail = menu.filter(m => m.available)
   const names = ['Ayesha', 'Bilal', 'Sara', 'Usman', 'Hira', 'Zain', 'Maryam', 'Omar']
-  const notes = ['', '', 'Less spicy please', '', 'No onions', 'Extra raita', '']
+  const notes = ['', '', 'Less spicy please', '', 'No onions', 'Please bring it all together', '']
   for (let i = 0; i < count; i++) {
     const n = 1 + Math.floor(Math.random() * 3)
     const picked = [...avail].sort(() => Math.random() - 0.5).slice(0, n)

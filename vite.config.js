@@ -38,7 +38,9 @@ export default defineConfig({
       transformIndexHtml: {
         order: 'pre',
         handler(html) {
-          if (html.includes('site/mascot.js')) return html
+          // Pages that opt out with <body data-no-guide> (Tably's customer menu and kitchen
+          // screen, where the popup would cover the cart and tickets) don't get it.
+          if (html.includes('site/mascot.js') || html.includes('data-no-guide')) return html
           return html.replace('</body>', '  <script type="module" src="/site/mascot.js"></script>\n</body>')
         },
       },
