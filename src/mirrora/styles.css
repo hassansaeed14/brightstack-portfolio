@@ -323,3 +323,12 @@ input[type=range] { accent-color: var(--teal); width: 100%; }
   .report a { color: inherit; text-decoration: none; }
   .finding, .rep-table, .rep-dl { break-inside: avoid; }
 }
+
+/* Launch: overview */
+.try { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+.try p { margin: 0; max-width: 52ch; font-size: 0.92rem; }
+.inside { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+.inside li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.inside h3 { font-size: 1rem; }
+.inside p { margin: 6px 0 0; color: var(--ink-2); font-size: 0.92rem; line-height: 1.5; }
+.inside li:last-child { grid-column: 1 / -1; border-left: 3px solid var(--teal); }

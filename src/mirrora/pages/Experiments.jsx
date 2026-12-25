@@ -304,7 +304,7 @@ function Studio({ ex, lab }) {
                 </tbody>
               </table>
             </div>
-            {!running && run.status !== 'running' && <p className="help">Every row links to the full recorded session. Analysis across runs, behaviour groups and the written report arrive in build step 5.</p>}
+            {!running && run.status !== 'running' && <p className="help">Every row links to the full recorded session. <a href="#/analytics">Open Analytics</a> for step-by-step results, behaviour groups and a written report.</p>}
           </section>
         )}
       </div>

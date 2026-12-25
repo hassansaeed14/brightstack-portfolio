@@ -574,6 +574,106 @@ function ChurnCard() {
 
 
 /* -------------------------------------------------------------------------- */
+/* FEATURED PROJECT: MIRRORA                                                  */
+/* -------------------------------------------------------------------------- */
+
+// Numbers from a real run of MIRRORA's sample study (12 synthetic users, seed 2026).
+const MIRRORA_PROFILES = [
+  { name: "First-time visitor", users: 4, done: 4, time: 229 },
+  { name: "Mobile-first user", users: 3, done: 3, time: 74 },
+  { name: "Keyboard-only user", users: 2, done: 2, time: 126 },
+  { name: "Impatient shopper", users: 2, done: 1, time: 58 },
+  { name: "Price-conscious customer", users: 1, done: 1, time: 152 },
+] as const;
+
+function MirroraFeature() {
+  const [pick, setPick] = useState(3);
+  const p = MIRRORA_PROFILES[pick];
+
+  return (
+    <article className="studio-card overflow-hidden">
+      <div className="grid lg:grid-cols-[1.35fr_1fr]">
+        <div className="border-b border-[#1E2024] bg-[#0B0C0E] p-5 sm:p-7 lg:border-r lg:border-b-0">
+          <div className="flex items-center justify-between pb-3 text-xs">
+            <span className="font-semibold text-[#F2F3F5]">Study: order two pastries at Noor Bakehouse</span>
+            <span className="text-[#8E949C]">From a real run</span>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            {[
+              ["Synthetic users", "12"],
+              ["Completed", "92%"],
+              ["Median time", "126s"],
+            ].map(([k, v]) => (
+              <div key={k} className="rounded-[10px] border border-[#1E2024] bg-[#121316] p-3">
+                <p className="text-xs text-[#8E949C]">{k}</p>
+                <p className="mt-1 text-lg font-semibold text-[#F2F3F5]">{v}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 rounded-[10px] border border-[#1E2024] bg-[#121316] p-3" role="group" aria-label="Results by profile">
+            <p className="mb-2 text-xs font-semibold text-[#C9CDD3]">By profile. Pick one.</p>
+            <div className="space-y-1.5">
+              {MIRRORA_PROFILES.map((x, i) => (
+                <button
+                  key={x.name}
+                  type="button"
+                  aria-pressed={i === pick}
+                  onClick={() => setPick(i)}
+                  className={`grid w-full grid-cols-[1fr_auto] items-center gap-3 rounded-[8px] border px-3 py-2 text-left text-xs transition-colors ${
+                    i === pick ? "border-[#C9CDD3] bg-[#0B0C0E]" : "border-[#1E2024] hover:border-[#8E949C]"
+                  }`}
+                >
+                  <span className="text-[#F2F3F5]">{x.name}</span>
+                  <span className="flex items-center gap-2 text-[#8E949C]">
+                    <span className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-[#1E2024] sm:block" aria-hidden="true">
+                      <span className="block h-full rounded-full bg-[#C9CDD3]" style={{ width: `${(x.done / x.users) * 100}%` }} />
+                    </span>
+                    {x.done}/{x.users} done
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="mt-3 rounded-[10px] border border-[#1E2024] bg-[#121316] p-3 text-xs leading-relaxed" aria-live="polite">
+            <p className="font-semibold text-[#F2F3F5]">{p.name}</p>
+            <p className="mt-1 text-[#8E949C]">
+              {p.done} of {p.users} completed, median {p.time} simulated seconds.
+              {p.done < p.users
+                ? " One gave up looking for the next step. The report links to that session and the step where it happened."
+                : " No problems recorded for this profile."}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between p-6 sm:p-8">
+          <div>
+            <p className="text-xs font-semibold text-[#8E949C]">New · React, a browser engine and ML</p>
+            <h3 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-[#F2F3F5] sm:text-3xl">
+              MIRRORA
+            </h3>
+            <p className="mt-3 text-base leading-relaxed text-[#8E949C]">
+              Synthetic user research. MIRRORA creates visitors with different patience, habits and
+              needs, from first-timers to keyboard-only users, sends them through a task on a real
+              website and records every click. Then it groups them by behaviour, flags unusual
+              sessions and writes a report where every finding links to its evidence.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-[#8E949C]">
+              Its first runs found two real bugs in our own demo sites. Set up the sample study and
+              watch 12 users try to order pastries.
+            </p>
+          </div>
+          <div className="mt-6">
+            <a href={`${DEMOS_BASE}mirrora/`} target="_blank" rel="noreferrer" className="silver-link">
+              Open MIRRORA <ArrowUpRight />
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
 /* FEATURED PROJECT: TABLY                                                    */
 /* -------------------------------------------------------------------------- */
 
@@ -700,6 +800,7 @@ export default function SelectedWork() {
       </div>
 
       <div className="mt-10 space-y-6">
+        <MirroraFeature />
         <TablyFeature />
         <GlowFeature />
         <div className="grid gap-6 md:grid-cols-2">

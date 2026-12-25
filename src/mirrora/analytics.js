@@ -222,16 +222,17 @@ export function findings(task, run, sessions) {
   }
   // Large gaps between profiles
   const prof = byProfile(run.results)
-  if (prof.length >= 2) {
-    const lo = prof[0], hi = prof[prof.length - 1]
-    if (hi.rate - lo.rate >= 0.3 && lo.n >= 1) {
+  const solid = prof.filter(p => p.n >= 2)
+  if (solid.length >= 2) {
+    const lo = solid[0], hi = solid[solid.length - 1]
+    if (hi.rate - lo.rate >= 0.3) {
       out.push({
         id: 'profile-gap', kind: 'gap', severity: 'medium',
-        title: `${lo.profile} users did worse than ${hi.profile} users`,
-        observation: `${Math.round(lo.rate * 100)}% of ${lo.profile} users completed (${lo.completed} of ${lo.n}), against ${Math.round(hi.rate * 100)}% of ${hi.profile} users (${hi.completed} of ${hi.n}).`,
+        title: `${lo.profile}: fewer completed than ${hi.profile}`,
+        observation: `${Math.round(lo.rate * 100)}% of the ${lo.profile} group completed (${lo.completed} of ${lo.n}), against ${Math.round(hi.rate * 100)}% of the ${hi.profile} group (${hi.completed} of ${hi.n}).`,
         evidence: run.results.filter(r => r.profileName === lo.profile && r.outcome !== 'completed').map(r => ({ sessionId: r.sessionId, memberId: r.memberId, profile: r.profileName, step: null, available: !!bySession[r.sessionId] })),
-        cause: 'Something in the flow suits one kind of user and not the other; the issues above show which steps.',
-        recommendation: `Run the experiment again with only ${lo.profile} users after a change, and compare.`,
+        cause: 'Something in the flow suits one kind of user and not the other; the other findings show which steps.',
+        recommendation: `After a change, run the experiment again with only ${lo.profile} users, and compare.`,
       })
     }
   }

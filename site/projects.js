@@ -21,6 +21,7 @@ export const PROJECTS = [
   { h: 'wfc-mansehra/', t: 'WFC Mansehra', k: 'web', d: 'A fried chicken ordering site: browse the menu and send the order on WhatsApp.' },
 
   // Web apps
+  { h: 'mirrora/', t: 'MIRRORA', k: 'app', d: 'Synthetic user research: simulated visitors with different habits work through a task on a real website, every step is recorded, and the report groups them by behaviour (k-means) and links each finding to its evidence.' },
   { h: 'tably/', t: 'Tably', k: 'app', d: 'A live restaurant ordering system: customers order from a QR code at the table, orders appear on the kitchen board instantly, and the owner edits the menu and sees today\'s sales. React and Firebase.' },
   { h: 'nexora-flagship-project.html', t: 'Nexora', k: 'app', d: 'An agency dashboard: move tasks on a kanban board, convert currencies and draft client invoices.' },
   { h: 'ledger-pro/', t: 'Ledger Pro', k: 'app', d: "Tracks a small business's income, spending, budgets and savings goals, works out insights and imports and exports CSV." },

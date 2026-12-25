@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
-// MIRRORA, build step 1: the app shell, navigation and every section are reachable and accessible.
+// MIRRORA: the app shell, navigation and every section are reachable and accessible.
 const SECTIONS = ['Overview', 'Profiles', 'Populations', 'Experiments', 'Live runs', 'Analytics', 'Reports']
 
 test.describe('MIRRORA', () => {
@@ -11,9 +11,8 @@ test.describe('MIRRORA', () => {
     await page.goto('mirrora/index.html')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('a hundred different visitors')
     await expect(page.getByRole('navigation', { name: 'MIRRORA sections' }).getByRole('link')).toHaveCount(SECTIONS.length)
-    await expect(page.locator('.step')).toHaveCount(6)
-    await expect(page.locator('.step.done')).toHaveCount(4)
-    await expect(page.locator('.step.now')).toContainText('Analytics and reports')
+    await expect(page.locator('.inside > li')).toHaveCount(7)
+    await expect(page.locator('.soon')).toHaveCount(0)
     expect(errors).toEqual([])
   })
 
@@ -26,6 +25,22 @@ test.describe('MIRRORA', () => {
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await expect(page).toHaveTitle(new RegExp(`^${name} · MIRRORA`))
     }
+  })
+
+  test('the sample study is set up once and opens ready to run', async ({ page }) => {
+    await page.goto('mirrora/index.html')
+    await page.evaluate(() => localStorage.removeItem('mirrora:v1'))
+    await page.reload()
+    await page.getByRole('button', { name: 'Set up a sample study' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Noor Bakehouse: order two pastries (sample)')
+    await expect(page.getByRole('button', { name: 'Run experiment' })).toBeEnabled()
+    await page.goto('mirrora/index.html')
+    await page.getByRole('button', { name: 'Open the sample study' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Noor Bakehouse: order two pastries (sample)')
+    const lab = await page.evaluate(() => JSON.parse(localStorage.getItem('mirrora:v1')))
+    expect(lab.experiments).toHaveLength(1)
+    expect(lab.populations.filter(p => p.name === 'Bakery visitors (sample)')).toHaveLength(1)
+    expect(lab.populations[0].size).toBe(12)
   })
 
   test('a section link works when opened directly', async ({ page }) => {

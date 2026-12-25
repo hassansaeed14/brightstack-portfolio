@@ -77,6 +77,9 @@ test.describe('MIRRORA analysis maths', () => {
     expect(fs[0].observation).not.toContain(fs[0].cause)
     expect(fs.find(f => f.kind === 'form-error').severity).toBe('medium')
     expect(fs.some(f => f.kind === 'gap')).toBe(true)
+    // A profile with a single user is too small to compare
+    const tiny = [sess(1, { profile: 'Solo', outcome: 'abandoned' }), ...Array.from({ length: 5 }, (_, i) => sess(i + 2))]
+    expect(findings(TASK, { results: tiny.map(result) }, tiny).some(f => f.kind === 'gap')).toBe(false)
     // Sessions cleared from the browser: findings still come from stored issue types
     const fs2 = findings(TASK, run, [])
     expect(fs2.find(f => f.kind === 'keyboard').evidence.every(e => !e.available)).toBe(true)
