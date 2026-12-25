@@ -13,13 +13,13 @@ export function startTech({ canvas: cv, tip, reduce, lite }){
   cam.position.set(0, 0, 22);
   sc.add(new THREE.AmbientLight(0xffffff, 1.6));
   const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(-5, 7, 10); sc.add(key);
-  const rimA = new THREE.DirectionalLight(0x00e5ff, .7); rimA.position.set(8, 3, -4); sc.add(rimA);
-  const rimB = new THREE.DirectionalLight(0x8b5cf6, .6); rimB.position.set(-8, -4, -3); sc.add(rimB);
+  const rimA = new THREE.DirectionalLight(0xf2f3f5, .7); rimA.position.set(8, 3, -4); sc.add(rimA);
+  const rimB = new THREE.DirectionalLight(0x8e949c, .6); rimB.position.set(-8, -4, -3); sc.add(rimB);
 
   // A logo drawn twice round the ball (front and back), so it shows as the ball rolls.
   function skin(t){
     const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d');
-    const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#182232'); g.addColorStop(1, '#0b111b');
+    const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#1e2024'); g.addColorStop(1, '#0b0c0e');
     x.fillStyle = g; x.fillRect(0, 0, 512, 256);
     const h = parseInt(t.c.slice(1), 16), lum = (.2126 * (h >> 16) + .7152 * (h >> 8 & 255) + .0722 * (h & 255)) / 255;
     x.fillStyle = lum < .22 ? '#e9eef5' : t.c;

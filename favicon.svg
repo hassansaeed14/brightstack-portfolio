@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#1b2430"/>
-  <path d="M17 17h23a9 9 0 0 1 0 18H25a7 7 0 0 0 0 14h22" fill="none" stroke="#ffc93c" stroke-width="8" stroke-linecap="round"/>
-  <circle cx="46" cy="18" r="5" fill="#3c3ee8"/>
+  <rect width="64" height="64" rx="14" fill="#0B0C0E"/>
+  <defs>
+    <path id="a" d="M50 7 L7 31 V39 L50 63 L79 46.5 Q86 42 86 34.5 Q86 27 79 23 Z"/>
+    <path id="b" d="M50 34 L7 58 V66 L50 90 L79 73.5 Q86 69 86 61.5 Q86 54 79 50 Z"/>
+    <path id="c" d="M50 61 L7 85 V93 L50 117 L85 97 Q93 92 93 83.5 Q93 75 85 70.5 Z"/>
+    <mask id="mb" maskUnits="userSpaceOnUse" x="-2" y="-2" width="104" height="129"><rect x="-2" y="-2" width="104" height="129" fill="#fff"/><use href="#a" fill="#000" stroke="#000" stroke-width="20" stroke-linejoin="round"/></mask>
+    <mask id="mc" maskUnits="userSpaceOnUse" x="-2" y="-2" width="104" height="129"><rect x="-2" y="-2" width="104" height="129" fill="#fff"/><use href="#b" fill="#000" stroke="#000" stroke-width="20" stroke-linejoin="round"/></mask>
+  </defs>
+  <g transform="translate(13.6 8) scale(0.4)" fill="none" stroke="#C9CDD3" stroke-width="13" stroke-linejoin="round">
+    <use href="#c" mask="url(#mc)"/><use href="#b" mask="url(#mb)"/><use href="#a"/>
+  </g>
 </svg>

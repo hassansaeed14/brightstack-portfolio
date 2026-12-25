@@ -10,15 +10,15 @@ export function startStack({ canvas: cv, hint, input, reduce, lite }){
   r.setPixelRatio(Math.min(devicePixelRatio, lite ? 1.5 : 2));
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, 1, .1, 100); cam.position.set(0, 1.5, 13);
   sc.add(new THREE.AmbientLight(0xffffff, .55));
-  const la = new THREE.PointLight(0x00e5ff, 3, 40); la.position.set(6, 8, 8); sc.add(la);
-  const lb = new THREE.PointLight(0x8b5cf6, 3, 40); lb.position.set(-7, -3, 6); sc.add(lb);
+  const la = new THREE.PointLight(0xf2f3f5, 3, 40); la.position.set(6, 8, 8); sc.add(la);
+  const lb = new THREE.PointLight(0x8e949c, 3, 40); lb.position.set(-7, -3, 6); sc.add(lb);
   const g = new THREE.Group(); g.rotation.set(.45, -.6, 0); sc.add(g);
 
   const data = [
-    { n: 'AI & Automation', d: 'Assistants, workflows and AI prototypes', h: 'ai-automation-collection.html', c: 0xffd8bd, css: '#ffd8bd' },
-    { n: 'UI/UX Design', d: 'Prototypes, journeys and flows', h: 'uiux-collection.html', c: 0x8b5cf6, css: '#b79cff' },
-    { n: 'Web Apps', d: 'Dashboards and API-powered apps', h: 'web-apps-collection.html', c: 0x38bdf8, css: '#7dd3fc' },
-    { n: 'Web Design', d: 'Landing pages and storefronts', h: 'web-design-collection.html', c: 0x00e5ff, css: '#00e5ff' }
+    { n: 'AI & Automation', d: 'Assistants, workflows and AI prototypes', h: 'ai-automation-collection.html', c: 0xc9cdd3, css: '#c9cdd3' },
+    { n: 'UI/UX Design', d: 'Prototypes, journeys and flows', h: 'uiux-collection.html', c: 0x8e949c, css: '#c9cdd3' },
+    { n: 'Web Apps', d: 'Dashboards and API-powered apps', h: 'web-apps-collection.html', c: 0xc9cdd3, css: '#c9cdd3' },
+    { n: 'Web Design', d: 'Landing pages and storefronts', h: 'web-design-collection.html', c: 0xf2f3f5, css: '#f2f3f5' }
   ];
   
   function skinTex(i, d){
@@ -38,7 +38,7 @@ export function startStack({ canvas: cv, hint, input, reduce, lite }){
       x.beginPath(); x.moveTo(60, 200); x.lineTo(140, 150); x.lineTo(230, 180); x.lineTo(330, 90); x.lineTo(450, 60); x.stroke();
     }
     if(i === 3){
-      ['#00e5ff','#ff4b3e','#f2b134','#8b5cf6','#fafbfc'].forEach((cc, k) => { x.fillStyle = cc; x.fillRect(70 + k * 74, 80, 60, 60); });
+      ['#f2f3f5','#ff4b3e','#f2b134','#8e949c','#fafbfc'].forEach((cc, k) => { x.fillStyle = cc; x.fillRect(70 + k * 74, 80, 60, 60); });
       x.fillStyle = d.css; x.font = '700 170px "Plus Jakarta Sans",Arial,sans-serif'; x.textAlign = 'left'; x.fillText('Aa', 90, 300);
     }
     x.globalAlpha = 1; x.fillStyle = d.css; x.textAlign = 'center'; x.font = '700 54px "Plus Jakarta Sans",Arial,sans-serif'; x.shadowColor = d.css; x.shadowBlur = 14; x.fillText(d.n, 256, 452);
@@ -57,7 +57,7 @@ export function startStack({ canvas: cv, hint, input, reduce, lite }){
     const pm = (c, o) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: o || .5, roughness: .3, metalness: .5 });
     if(i === 0){ const ic = new THREE.Mesh(new THREE.IcosahedronGeometry(.42, 1), pm(d.c, .7)); ic.material.wireframe = true; prop.add(ic); prop.add(new THREE.Mesh(new THREE.SphereGeometry(.14, 16, 16), pm(0xffffff, .9))); prop.position.y = .5; }
     if(i === 1){ const pf = [[0,-1.9],[.55,-1],[1.5,.05],[1.62,.22],[1.62,.34],[1.2,.78],[.78,1.02],[0,1.02]].map(p => new THREE.Vector2(p[0], p[1]));
-      const gm = new THREE.Mesh(new THREE.LatheGeometry(pf, 10), new THREE.MeshStandardMaterial({ color: 0xb79cff, metalness: .9, roughness: .15, flatShading: true, emissive: 0x8b5cf6, emissiveIntensity: .35 })); gm.scale.setScalar(.25); gm.position.y = .5; prop.add(gm); }
+      const gm = new THREE.Mesh(new THREE.LatheGeometry(pf, 10), new THREE.MeshStandardMaterial({ color: 0xc9cdd3, metalness: .9, roughness: .15, flatShading: true, emissive: 0x8e949c, emissiveIntensity: .35 })); gm.scale.setScalar(.25); gm.position.y = .5; prop.add(gm); }
     if(i === 2){ prop.userData.bars = []; for(let k = 0; k < 4; k++){ const b = new THREE.Mesh(new THREE.BoxGeometry(.14, .5, .14), pm(d.c, .6)); b.position.x = (k - 1.5) * .24; prop.add(b); prop.userData.bars.push(b); } }
     if(i === 3){ const bx = new THREE.Mesh(new THREE.BoxGeometry(.6, .8, .6), [0xf5eedc, 0x4a1f2e, 0xfafbfc, 0x15181c, 0xf6f3ec, 0xff4b3e].map(c => pm(c, .25))); bx.position.y = .4; prop.add(bx); }
     grp.userData = { mat, glow: 0, lift: 0, prop, skin }; g.add(grp); layers.push(grp);
@@ -69,27 +69,27 @@ export function startStack({ canvas: cv, hint, input, reduce, lite }){
   // The material buttons are wired up in index.html, so a choice made before this loaded still counts.
   const cfg = Object.assign({}, MATS[input.mat] || MATS.glass);
   
-  const floor = new THREE.Mesh(new THREE.RingGeometry(3.6, 3.66, lite ? 64 : 96), new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: .45, side: THREE.DoubleSide }));
+  const floor = new THREE.Mesh(new THREE.RingGeometry(3.6, 3.66, lite ? 64 : 96), new THREE.MeshBasicMaterial({ color: 0xf2f3f5, transparent: true, opacity: .45, side: THREE.DoubleSide }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = -3.4; g.add(floor);
-  const floor2 = new THREE.Mesh(new THREE.RingGeometry(2.4, 2.43, lite ? 64 : 96), new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: .35, side: THREE.DoubleSide }));
+  const floor2 = new THREE.Mesh(new THREE.RingGeometry(2.4, 2.43, lite ? 64 : 96), new THREE.MeshBasicMaterial({ color: 0x8e949c, transparent: true, opacity: .35, side: THREE.DoubleSide }));
   floor2.rotation.x = -Math.PI / 2; floor2.position.y = -3.4; g.add(floor2);
-  const pil = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x9ff4ff, transparent: true, opacity: 0 }));
+  const pil = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xdfe2e6, transparent: true, opacity: 0 }));
   pil.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(24), 3)); g.add(pil);
-  const core = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, 7, 12), new THREE.MeshBasicMaterial({ color: 0x9ff4ff, transparent: true, opacity: .5, blending: THREE.AdditiveBlending, depthWrite: false })); g.add(core);
+  const core = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, 7, 12), new THREE.MeshBasicMaterial({ color: 0xdfe2e6, transparent: true, opacity: .5, blending: THREE.AdditiveBlending, depthWrite: false })); g.add(core);
 
   const N = lite ? 120 : 250, pa = new Float32Array(N * 3); for(let i = 0; i < N; i++) pa.set([(Math.random() - .5) * 16, (Math.random() - .5) * 12, (Math.random() - .5) * 10], i * 3);
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pa, 3));
-  sc.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xbff6ff, size: .055, transparent: true, opacity: .7 })));
+  sc.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xdfe2e6, size: .055, transparent: true, opacity: .7 })));
 
   const ac = document.createElement('canvas'); ac.width = ac.height = 256; const ax = ac.getContext('2d'), gr = ax.createRadialGradient(128, 128, 0, 128, 128, 128);
-  gr.addColorStop(0, 'rgba(0,229,255,.45)'); gr.addColorStop(.45, 'rgba(139,92,246,.15)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); ax.fillStyle = gr; ax.fillRect(0, 0, 256, 256);
+  gr.addColorStop(0, 'rgba(242,243,245,.225)'); gr.addColorStop(.45, 'rgba(201,205,211,.075)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); ax.fillStyle = gr; ax.fillRect(0, 0, 256, 256);
   const aura = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(ac), transparent: true, opacity: .45, blending: THREE.AdditiveBlending, depthWrite: false }));
   aura.scale.set(13, 13, 1); aura.position.set(0, 0, -3); sc.add(aura);
 
   const RP = lite ? 60 : 120, rp = new Float32Array(RP * 3), rs = [];
   for(let i = 0; i < RP; i++){ const a = Math.random() * 6.283, rd = Math.random() * 2.1; rp.set([Math.cos(a) * rd, (Math.random() - .5) * 7, Math.sin(a) * rd], i * 3); rs.push(.008 + Math.random() * .025); }
   const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(rp, 3));
-  const rise = new THREE.Points(rg, new THREE.PointsMaterial({ color: 0xb8f6ff, size: .07, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false })); g.add(rise);
+  const rise = new THREE.Points(rg, new THREE.PointsMaterial({ color: 0xdfe2e6, size: .07, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false })); g.add(rise);
 
   const ray = new THREE.Raycaster(), mv = new THREE.Vector2();
   function pick(e){ const b = cv.getBoundingClientRect(); mv.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1); ray.setFromCamera(mv, cam); const h = ray.intersectObjects(hits)[0]; return h ? h.object.userData.i : -1; }
