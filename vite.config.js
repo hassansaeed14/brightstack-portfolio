@@ -1,11 +1,23 @@
 import { readdirSync, readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { resolve, sep } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import postcss from 'postcss'
 import tailwindcss from 'tailwindcss'
+import tailwindcssV4 from '@tailwindcss/vite'
 
 const root = import.meta.dirname
+
+// Wraps plugins so their transform hook only runs on files inside home/.
+function homeOnly(plugins) {
+  const dir = resolve(root, 'home')
+  const inHome = id => resolve(id.split('?')[0]).startsWith(dir + sep)
+  return plugins.map(p => {
+    if (!p.transform) return p
+    const t = typeof p.transform === 'function' ? { handler: p.transform } : p.transform
+    return { ...p, transform: { ...t, handler(code, id, ...rest) { return inHome(id) ? t.handler.call(this, code, id, ...rest) : undefined } } }
+  })
+}
 
 // Every top-level page plus project folders that have their own index.html.
 const pages = [
@@ -19,6 +31,9 @@ export default defineConfig({
   base: './',
   plugins: [
     react(),
+    // Tailwind 4 for the home page only. Its transform is limited to CSS under home/, so Chai Khana's
+    // Tailwind 3 CSS is left alone, and home/index.css limits class scanning to home/ with source("./").
+    ...homeOnly(tailwindcssV4()),
     {
       // sitemap.xml isn't referenced by any page, so Vite wouldn't emit it on its own.
       name: 'copy-sitemap',
