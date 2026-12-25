@@ -1,5 +1,5 @@
-// Stacky: BrightStack's little helper, shown on every page of the site (the build adds this script
-// to each page). Stacky greets visitors, explains the project on the current page, describes any
+// Zara: BrightStack's assistant, shown on every page of the site (the build adds this script
+// to each page). She greets visitors, explains the project on the current page, describes any
 // project link the visitor hovers, suggests another project, and opens the site-wide search
 // (Ctrl/Cmd+K). It lives in a shadow root so no page's CSS can change it, and it never covers
 // the page's own bottom-right buttons (chat widgets, back-to-top).
@@ -10,8 +10,8 @@ const ROOT = siteRoot(new URL('../', import.meta.url).href.replace(/assets\/$/, 
 const url = h => new URL(h, ROOT).href
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 const store = {
-  get(k) { try { return localStorage.getItem('stacky:' + k) } catch { return null } },
-  set(k, v) { try { localStorage.setItem('stacky:' + k, v) } catch { /* storage blocked */ } },
+  get(k) { try { return localStorage.getItem('zara:' + k) } catch { return null } },
+  set(k, v) { try { localStorage.setItem('zara:' + k, v) } catch { /* storage blocked */ } },
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const here = projectFor(location.pathname)
@@ -19,32 +19,37 @@ const pagePath = location.pathname.replace(/^.*brightstack-portfolio\//, '').rep
 const isHome = pagePath === '' || pagePath === 'index.html'
 const demos = PROJECTS.filter(p => p.k !== 'page')
 
+const AVATAR = new URL('./zara.webp', import.meta.url).href
+
 const CSS = `
 :host{all:initial}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
-.dock{position:fixed;left:18px;bottom:var(--b,18px);z-index:2147482000;display:flex;align-items:flex-end;gap:10px;pointer-events:none}
-.bot{pointer-events:auto;position:relative;width:96px;height:108px;border:0;background:none;cursor:pointer;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55));transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.bot:hover{transform:translateY(-4px) scale(1.04)}
-.bot:focus-visible{outline:2px solid #c9cdd3;outline-offset:4px;border-radius:16px}
-.bot svg{width:100%;height:100%;overflow:visible}
-.float{animation:bob 4.2s ease-in-out infinite}
-.l1{animation:lift1 4.2s ease-in-out infinite}.l3{animation:lift3 4.2s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-5px)}}
-@keyframes lift1{50%{transform:translateY(-2.5px)}}
-@keyframes lift3{50%{transform:translateY(2px)}}
-.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
-@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
-.glow{animation:glow 2.4s ease-in-out infinite}
-@keyframes glow{50%{opacity:.35}}
-.arm{transform-box:fill-box;transform-origin:10% 50%}
-.wave .arm{animation:wave .9s ease-in-out 2}
-@keyframes wave{25%{transform:rotate(-38deg)}75%{transform:rotate(14deg)}}
-.talk .mouth{animation:talk .28s ease-in-out infinite alternate}
-.mouth{transform-box:fill-box;transform-origin:center}
-@keyframes talk{to{transform:scaleY(2.4)}}
-.hop{animation:hop .5s cubic-bezier(.16,1,.3,1)}
-@keyframes hop{40%{transform:translateY(-12px) scale(1.05,.95)}}
-.bubble{pointer-events:auto;position:relative;width:min(330px,calc(100vw - 120px));margin-bottom:46px;padding:14px 16px 14px;border:1px solid #2a2d32;border-radius:14px 14px 14px 4px;background:rgba(18,19,22,.97);backdrop-filter:blur(12px);color:#f2f3f5;font-size:14px;line-height:1.55;box-shadow:0 24px 60px -20px rgba(0,0,0,.9);opacity:0;transform:translateY(10px) scale(.96);transform-origin:0 100%;transition:opacity .35s,transform .45s cubic-bezier(.16,1,.3,1);visibility:hidden}
+.dock{position:fixed;left:18px;bottom:var(--b,18px);z-index:2147482000;display:flex;align-items:flex-end;gap:12px;pointer-events:none}
+.bot{pointer-events:auto;position:relative;width:78px;height:78px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;perspective:400px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.bot:hover{transform:translateY(-4px)}
+.bot:focus-visible{outline:2px solid #c9cdd3;outline-offset:5px}
+.face{position:absolute;inset:0;border-radius:50%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.16,1,.3,1);animation:breathe 5s ease-in-out infinite}
+.face img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #2a2d32;box-shadow:0 16px 34px -10px rgba(0,0,0,.8),0 0 0 4px rgba(11,12,14,.65)}
+@keyframes breathe{50%{transform:translateY(-3px) scale(1.015)}}
+/* soft light that turns around the photo; brighter while she talks */
+.ring{position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from var(--a,0deg),transparent 0 60%,rgba(242,243,245,.75) 75%,transparent 90%);-webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);mask:radial-gradient(circle,transparent 62%,#000 64%);opacity:.35;animation:turn 6s linear infinite;transition:opacity .3s}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes turn{to{--a:360deg}}
+.talk .ring{opacity:1;animation-duration:1.6s}
+.dot{position:absolute;right:3px;bottom:5px;width:14px;height:14px;border-radius:50%;background:#7bd88f;border:3px solid #0b0c0e}
+.dot::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #7bd88f;animation:ping 2.4s ease-out infinite}
+@keyframes ping{from{transform:scale(.8);opacity:.9}to{transform:scale(2);opacity:0}}
+/* little voice bars beside her while she talks */
+.voice{position:absolute;right:-16px;top:50%;display:flex;gap:2px;align-items:center;height:18px;margin-top:-9px;opacity:0;transition:opacity .2s}
+.voice i{width:3px;height:6px;border-radius:2px;background:#c9cdd3;animation:bar .5s ease-in-out infinite alternate}
+.voice i:nth-child(2){animation-delay:.15s}.voice i:nth-child(3){animation-delay:.3s}
+@keyframes bar{to{height:18px}}
+.talk .voice{opacity:1}
+.hop .face{animation:hop .55s cubic-bezier(.16,1,.3,1)}
+@keyframes hop{40%{transform:translateY(-10px) scale(1.04)}}
+.wave .face{animation:nod 1.4s ease-in-out}
+@keyframes nod{20%{transform:rotate(-8deg) translateY(-4px)}45%{transform:rotate(6deg)}70%{transform:rotate(-3deg)}}
+.bubble{pointer-events:auto;position:relative;width:min(330px,calc(100vw - 110px));margin-bottom:40px;padding:14px 16px 14px;border:1px solid #2a2d32;border-radius:14px 14px 14px 4px;background:rgba(18,19,22,.97);backdrop-filter:blur(12px);color:#f2f3f5;font-size:14px;line-height:1.55;box-shadow:0 24px 60px -20px rgba(0,0,0,.9);opacity:0;transform:translateY(10px) scale(.96);transform-origin:0 100%;transition:opacity .35s,transform .45s cubic-bezier(.16,1,.3,1);visibility:hidden}
 .bubble.on{opacity:1;transform:none;visibility:visible}
 .who{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;font-size:12px;color:#8e949c}
 .who b{color:#c9cdd3;font-weight:600}
@@ -74,45 +79,22 @@ const CSS = `
 .item span{display:block;color:#8e949c;font-size:12.5px;margin-top:2px}
 .item.sel{background:#1e2024;color:#f2f3f5}
 .empty{padding:22px;color:#8e949c;text-align:center;font-size:14px}
-@media (max-width:600px){.bot{width:58px;height:66px}.bubble{margin-bottom:38px;font-size:13.5px}.dock{left:10px}}
+@media (max-width:600px){.bot{width:60px;height:60px}.bubble{margin-bottom:30px;font-size:13.5px}.dock{left:10px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.dock,.scrim{display:none!important}}
 `
 
-// Stacky's body: three stacked rounded plates like the BrightStack mark, a visor face on the top
-// plate, an antenna with a soft light and one waving arm.
-const BOT = `
-<svg viewBox="0 0 100 112" aria-hidden="true">
-  <defs>
-    <linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f3f5"/><stop offset=".45" stop-color="#9da2aa"/><stop offset="1" stop-color="#5f646b"/></linearGradient>
-    <linearGradient id="pd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d43"/><stop offset="1" stop-color="#17181c"/></linearGradient>
-    <radialGradient id="eg"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9cdd3"/></radialGradient>
-  </defs>
-  <ellipse cx="50" cy="108" rx="26" ry="3.5" fill="#000" opacity=".45"/>
-  <g class="float">
-    <g class="l3"><path d="M50 72 L16 88 Q12 90 16 92.5 L46 107 Q50 109 54 107 L82 93 Q90 89 82 85 L54 72 Q50 70 50 72Z" fill="url(#pd)" stroke="url(#pl)" stroke-width="4" stroke-linejoin="round"/></g>
-    <g><path d="M50 56 L16 72 Q12 74 16 76.5 L46 91 Q50 93 54 91 L82 77 Q90 73 82 69 L54 56 Q50 54 50 56Z" fill="url(#pd)" stroke="url(#pl)" stroke-width="4" stroke-linejoin="round"/></g>
-    <g class="arm"><path d="M84 66 q10 -4 12 -14" fill="none" stroke="url(#pl)" stroke-width="4.5" stroke-linecap="round"/><circle cx="96" cy="51" r="4" fill="#c9cdd3"/></g>
-    <g class="l1">
-      <line x1="50" y1="14" x2="50" y2="4" stroke="url(#pl)" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="50" cy="4" r="4.2" fill="#f2f3f5"/><circle class="glow" cx="50" cy="4" r="8" fill="#f2f3f5" opacity=".7" style="filter:blur(3px)"/>
-      <path d="M50 14 L12 32 Q7 34.5 12 37 L46 54 Q50 56 54 54 L84 39 Q93 34.5 84 30 L54 14 Q50 12 50 14Z" fill="url(#pd)" stroke="url(#pl)" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M50 22 L24 34 Q21 35.5 24 37 L47 48.5 Q50 50 53 48.5 L74 38 Q79 35.5 74 33 L53 22 Q50 20.5 50 22Z" fill="#0b0c0e"/>
-      <g class="eyes"><ellipse class="eye" cx="41" cy="34" rx="3.6" ry="4.6" fill="url(#eg)"/><ellipse class="eye" cx="59" cy="34" rx="3.6" ry="4.6" fill="url(#eg)"/></g>
-      <rect class="mouth" x="46" y="41.5" width="8" height="1.8" rx=".9" fill="#c9cdd3"/>
-      <ellipse cx="34" cy="40" rx="3" ry="1.6" fill="#c9cdd3" opacity=".35"/><ellipse cx="66" cy="40" rx="3" ry="1.6" fill="#c9cdd3" opacity=".35"/>
-    </g>
-  </g>
-</svg>`
+// Zara's avatar: her photo in a round frame with a turning light, an online dot and voice bars.
+const BOT = `<span class="face"><span class="ring"></span><img src="${AVATAR}" alt="" width="156" height="156"></span><span class="dot"></span><span class="voice"><i></i><i></i><i></i></span>`
 
-class Stacky extends HTMLElement {
+class Assistant extends HTMLElement {
   connectedCallback() {
     const root = this.attachShadow({ mode: 'open' })
     root.innerHTML = `<style>${CSS}</style>
       <div class="dock" part="dock">
-        <button class="bot" type="button" aria-label="Stacky, BrightStack's helper. Open the menu" aria-expanded="false">${BOT}</button>
-        <div class="bubble" role="dialog" aria-live="polite" aria-label="Stacky says">
-          <div class="who"><b>Stacky</b><span>BrightStack helper</span><button class="x" type="button" aria-label="Close">×</button></div>
+        <button class="bot" type="button" aria-label="Zara, BrightStack's assistant. Open the menu" aria-expanded="false">${BOT}</button>
+        <div class="bubble" role="dialog" aria-live="polite" aria-label="Zara says">
+          <div class="who"><b>Zara</b><span>BrightStack assistant</span><button class="x" type="button" aria-label="Close">×</button></div>
           <div class="msg"></div><div class="acts"></div>
         </div>
       </div>
@@ -120,7 +102,7 @@ class Stacky extends HTMLElement {
         <div class="pal"><label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8e949c" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" placeholder="Search projects and pages" aria-label="Search projects and pages" autocomplete="off"><kbd>Esc</kbd></label><div class="list" role="listbox"></div></div>
       </div>`
     this.$ = s => root.querySelector(s)
-    this.bot = this.$('.bot'); this.svg = this.bot.querySelector('svg'); this.bubble = this.$('.bubble')
+    this.bot = this.$('.bot'); this.svg = this.bot; this.bubble = this.$('.bubble')
     this.msg = this.$('.msg'); this.acts = this.$('.acts'); this.scrim = this.$('.scrim')
     this.input = this.$('.pal input'); this.list = this.$('.list')
     this.bot.addEventListener('click', () => this.bubble.classList.contains('on') && this.mode === 'menu' ? this.close() : this.menu())
@@ -140,13 +122,13 @@ class Stacky extends HTMLElement {
     this.style.setProperty('--b', b + 'px'); this.$('.dock').style.setProperty('--b', b + 'px')
   }
 
-  // The eyes follow the pointer.
+  // She turns slightly toward the pointer.
   eyes() {
     if (reduced) return
-    const g = this.svg.querySelector('.eyes')
+    const f = this.$('.face')
     addEventListener('pointermove', e => {
-      const r = this.bot.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * .35), d = Math.hypot(dx, dy) || 1
-      g.setAttribute('transform', `translate(${(dx / d * 2.4).toFixed(2)} ${(dy / d * 1.8).toFixed(2)})`)
+      const r = this.bot.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight
+      f.style.transform = `rotateY(${(dx * 22).toFixed(1)}deg) rotateX(${(-dy * 16).toFixed(1)}deg)`
     }, { passive: true })
   }
 
@@ -185,18 +167,18 @@ class Stacky extends HTMLElement {
   greet() {
     this.anim('wave', 1900)
     if (here && here.k !== 'page') {
-      this.say(this.card(here, "Hi, I'm Stacky. You're looking at:"), [
+      this.say(this.card(here, "Hi, I'm Zara. You're looking at:"), [
         { label: 'Show me another', a: 'random', main: true },
         { label: 'Search projects', a: 'search' },
         { label: 'Hire us', a: 'hire' },
       ], 'greet')
     } else if (isHome) {
-      this.say(`Hi, I'm <strong>Stacky</strong>. Point at any project on this page and I'll tell you what it does. Or let me pick one for you.`, [
+      this.say(`Hi, I'm <strong>Zara</strong>, BrightStack's assistant. Point at any project on this page and I'll tell you what it does. Or let me pick one for you.`, [
         { label: 'Pick a project', a: 'random', main: true },
         { label: 'Search', a: 'search' },
       ], 'greet')
     } else {
-      this.say(`Hi, I'm <strong>Stacky</strong>. I can tell you about any of our ${demos.length} projects, or find one for you.`, [
+      this.say(`Hi, I'm <strong>Zara</strong>, BrightStack's assistant. I can tell you about any of our ${demos.length} projects, or find one for you.`, [
         { label: 'Pick a project', a: 'random', main: true },
         { label: 'Search', a: 'search' },
       ], 'greet')
@@ -237,7 +219,7 @@ class Stacky extends HTMLElement {
     }
   }
 
-  // Hovering (or focusing) a link to a project makes Stacky describe it.
+  // Hovering (or focusing) a link to a project makes Zara describe it.
   peeks() {
     // A project link, or a card (article) that holds one.
     const find = el => {
@@ -300,8 +282,8 @@ class Stacky extends HTMLElement {
   }
 }
 
-if (!customElements.get('stacky-helper')) {
-  customElements.define('stacky-helper', Stacky)
-  const mount = () => document.body.appendChild(document.createElement('stacky-helper'))
+if (!customElements.get('zara-assistant')) {
+  customElements.define('zara-assistant', Assistant)
+  const mount = () => document.body.appendChild(document.createElement('zara-assistant'))
   document.body ? mount() : addEventListener('DOMContentLoaded', mount)
 }

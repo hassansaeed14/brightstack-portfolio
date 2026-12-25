@@ -5,7 +5,6 @@ import BrightStack3D from "./components/BrightStack3D";
 import CollectionsCarousel from "./components/CollectionsCarousel";
 import SelectedWork from "./components/SelectedWork";
 import StudioSection from "./components/StudioSection";
-import AllProjects from "./components/AllProjects";
 import Background3D from "./components/Background3D";
 import { startMotion } from "./motion";
 
@@ -15,7 +14,6 @@ const whatsapp = "https://wa.me/923374371999";
 const links = [
   ["Work", "#work"],
   ["Services", "#services"],
-  ["Projects", "#projects"],
   ["Studio", "#studio"],
   ["FAQ", "#faq"],
   ["Contact", "#contact"],
@@ -196,7 +194,6 @@ export default function App() {
         <Hero />
         <SelectedWork />
         <CollectionsCarousel />
-        <AllProjects />
         <StudioSection />
 
         <section

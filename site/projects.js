@@ -1,5 +1,5 @@
 // Every page on the site in one list. The home page's project grid, the site-wide search (Ctrl/Cmd+K)
-// and the Stacky helper all read from here, so a new project only needs adding once.
+// and the Zara assistant all read from here, so a new project only needs adding once.
 // h: path from the site root, t: name, k: kind, d: what it is (from the page's own description).
 
 export const KINDS = {
