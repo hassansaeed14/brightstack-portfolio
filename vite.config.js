@@ -31,6 +31,17 @@ export default defineConfig({
   base: './',
   plugins: [
     react(),
+    {
+      // Stacky, the site helper with the site-wide search (site/mascot.js), goes on every page.
+      name: 'stacky-on-every-page',
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html) {
+          if (html.includes('site/mascot.js')) return html
+          return html.replace('</body>', '  <script type="module" src="/site/mascot.js"></script>\n</body>')
+        },
+      },
+    },
     // Tailwind 4 for the home page only. Its transform is limited to CSS under home/, so Chai Khana's
     // Tailwind 3 CSS is left alone, and home/index.css limits class scanning to home/ with source("./").
     ...homeOnly(tailwindcssV4()),
@@ -62,8 +73,7 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             // Give three.js its own chunk. Without this, the bundler's small runtime helpers
-            // land inside the three.js chunk and every page that needs them (sign-in, admin,
-            // client area) downloads three.js too.
+            // land inside the three.js chunk and every page that needs them downloads three.js too.
             { name: 'three', test: /node_modules[\\/]three[\\/]/ },
           ],
         },

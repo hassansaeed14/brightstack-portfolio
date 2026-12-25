@@ -5,6 +5,8 @@ import BrightStack3D from "./components/BrightStack3D";
 import CollectionsCarousel from "./components/CollectionsCarousel";
 import SelectedWork from "./components/SelectedWork";
 import StudioSection from "./components/StudioSection";
+import AllProjects from "./components/AllProjects";
+import Background3D from "./components/Background3D";
 import { startMotion } from "./motion";
 
 const email = "brightstack.coofficial@gmail.com";
@@ -13,6 +15,7 @@ const whatsapp = "https://wa.me/923374371999";
 const links = [
   ["Work", "#work"],
   ["Services", "#services"],
+  ["Projects", "#projects"],
   ["Studio", "#studio"],
   ["FAQ", "#faq"],
   ["Contact", "#contact"],
@@ -112,7 +115,19 @@ function Header() {
           ))}
         </nav>
 
-        <div className="ml-auto hidden md:block">
+        <div className="ml-auto hidden items-center gap-2 md:flex">
+          <button
+            type="button"
+            data-open-search
+            aria-label="Search projects (Ctrl K)"
+            className="btn-secondary min-h-10 gap-2 px-3 text-sm text-[#8E949C]"
+          >
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <kbd className="text-xs">Ctrl K</kbd>
+          </button>
           <a href="#contact" className="btn-secondary min-h-10 px-4 text-sm">
             Contact
           </a>
@@ -166,7 +181,8 @@ export default function App() {
   useEffect(() => startMotion(), []);
 
   return (
-    <div id="top" className="min-h-screen bg-[#0B0C0E] text-[#F2F3F5]">
+    <div id="top" className="min-h-screen text-[#F2F3F5]">
+      <Background3D />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-[8px] focus:bg-[#F2F3F5] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#0B0C0E]"
@@ -176,10 +192,11 @@ export default function App() {
 
       <Header />
 
-      <main id="main">
+      <main id="main" className="relative z-10">
         <Hero />
         <SelectedWork />
         <CollectionsCarousel />
+        <AllProjects />
         <StudioSection />
 
         <section
@@ -256,7 +273,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="border-t border-[#1E2024]">
+      <footer className="relative z-10 border-t border-[#1E2024]">
         <div className="wrap flex flex-wrap items-center justify-between gap-6 py-8">
           <Brand />
           <span className="text-sm text-[#8E949C]">
