@@ -1,5 +1,5 @@
-// Zara: BrightStack's assistant, shown on every page of the site (the build adds this script
-// to each page). She greets visitors, explains the project on the current page, describes any
+// The BrightStack guide: Hassan's photo with a speech bubble, shown on every page of the site (the build
+// adds this script to each page). It greets visitors, explains the project on the current page, describes any
 // project link the visitor hovers, suggests another project, and opens the site-wide search
 // (Ctrl/Cmd+K). It lives in a shadow root so no page's CSS can change it, and it never covers
 // the page's own bottom-right buttons (chat widgets, back-to-top).
@@ -10,8 +10,8 @@ const ROOT = siteRoot(new URL('../', import.meta.url).href.replace(/assets\/$/, 
 const url = h => new URL(h, ROOT).href
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 const store = {
-  get(k) { try { return localStorage.getItem('zara:' + k) } catch { return null } },
-  set(k, v) { try { localStorage.setItem('zara:' + k, v) } catch { /* storage blocked */ } },
+  get(k) { try { return localStorage.getItem('guide:' + k) } catch { return null } },
+  set(k, v) { try { localStorage.setItem('guide:' + k, v) } catch { /* storage blocked */ } },
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 const here = projectFor(location.pathname)
@@ -19,7 +19,7 @@ const pagePath = location.pathname.replace(/^.*brightstack-portfolio\//, '').rep
 const isHome = pagePath === '' || pagePath === 'index.html'
 const demos = PROJECTS.filter(p => p.k !== 'page')
 
-const AVATAR = new URL('./zara.webp', import.meta.url).href
+const AVATAR = new URL('./guide.webp', import.meta.url).href
 
 const CSS = `
 :host{all:initial}
@@ -84,17 +84,17 @@ const CSS = `
 @media print{.dock,.scrim{display:none!important}}
 `
 
-// Zara's avatar: her photo in a round frame with a turning light, an online dot and voice bars.
-const BOT = `<span class="face"><span class="ring"></span><img src="${AVATAR}" alt="" width="156" height="156"></span><span class="dot"></span><span class="voice"><i></i><i></i><i></i></span>`
+// The avatar: Hassan's photo in a round frame with a turning light and voice bars.
+const BOT = `<span class="face"><span class="ring"></span><img src="${AVATAR}" alt="" width="156" height="156"></span><span class="voice"><i></i><i></i><i></i></span>`
 
 class Assistant extends HTMLElement {
   connectedCallback() {
     const root = this.attachShadow({ mode: 'open' })
     root.innerHTML = `<style>${CSS}</style>
       <div class="dock" part="dock">
-        <button class="bot" type="button" aria-label="Zara, BrightStack's assistant. Open the menu" aria-expanded="false">${BOT}</button>
-        <div class="bubble" role="dialog" aria-live="polite" aria-label="Zara says">
-          <div class="who"><b>Zara</b><span>BrightStack assistant</span><button class="x" type="button" aria-label="Close">×</button></div>
+        <button class="bot" type="button" aria-label="BrightStack guide. Open the menu" aria-expanded="false">${BOT}</button>
+        <div class="bubble" role="dialog" aria-live="polite" aria-label="BrightStack guide">
+          <div class="who"><b>Hassan</b><span>BrightStack guide</span><button class="x" type="button" aria-label="Close">×</button></div>
           <div class="msg"></div><div class="acts"></div>
         </div>
       </div>
@@ -122,7 +122,7 @@ class Assistant extends HTMLElement {
     this.style.setProperty('--b', b + 'px'); this.$('.dock').style.setProperty('--b', b + 'px')
   }
 
-  // She turns slightly toward the pointer.
+  // The photo turns slightly toward the pointer.
   eyes() {
     if (reduced) return
     const f = this.$('.face')
@@ -167,18 +167,18 @@ class Assistant extends HTMLElement {
   greet() {
     this.anim('wave', 1900)
     if (here && here.k !== 'page') {
-      this.say(this.card(here, "Hi, I'm Zara. You're looking at:"), [
+      this.say(this.card(here, "Hi, I'm Hassan from BrightStack. You're looking at:"), [
         { label: 'Show me another', a: 'random', main: true },
         { label: 'Search projects', a: 'search' },
         { label: 'Hire us', a: 'hire' },
       ], 'greet')
     } else if (isHome) {
-      this.say(`Hi, I'm <strong>Zara</strong>, BrightStack's assistant. Point at any project on this page and I'll tell you what it does. Or let me pick one for you.`, [
+      this.say(`Hi, I'm <strong>Hassan</strong> from BrightStack. Point at any project on this page and I'll tell you what it does. Or let me pick one for you.`, [
         { label: 'Pick a project', a: 'random', main: true },
         { label: 'Search', a: 'search' },
       ], 'greet')
     } else {
-      this.say(`Hi, I'm <strong>Zara</strong>, BrightStack's assistant. I can tell you about any of our ${demos.length} projects, or find one for you.`, [
+      this.say(`Hi, I'm <strong>Hassan</strong> from BrightStack. I can tell you about any of our ${demos.length} projects, or find one for you.`, [
         { label: 'Pick a project', a: 'random', main: true },
         { label: 'Search', a: 'search' },
       ], 'greet')
@@ -219,7 +219,7 @@ class Assistant extends HTMLElement {
     }
   }
 
-  // Hovering (or focusing) a link to a project makes Zara describe it.
+  // Hovering (or focusing) a link to a project shows its details.
   peeks() {
     // A project link, or a card (article) that holds one.
     const find = el => {
@@ -282,8 +282,8 @@ class Assistant extends HTMLElement {
   }
 }
 
-if (!customElements.get('zara-assistant')) {
-  customElements.define('zara-assistant', Assistant)
-  const mount = () => document.body.appendChild(document.createElement('zara-assistant'))
+if (!customElements.get('bs-guide')) {
+  customElements.define('bs-guide', Assistant)
+  const mount = () => document.body.appendChild(document.createElement('bs-guide'))
   document.body ? mount() : addEventListener('DOMContentLoaded', mount)
 }

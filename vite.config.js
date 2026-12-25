@@ -32,7 +32,7 @@ export default defineConfig({
   plugins: [
     react(),
     {
-      // Zara, the site helper with the site-wide search (site/mascot.js), goes on every page.
+      // The BrightStack guide with the site-wide search (site/mascot.js), goes on every page.
       name: 'stacky-on-every-page',
       transformIndexHtml: {
         order: 'pre',
