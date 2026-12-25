@@ -138,7 +138,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 28px 24px 64px; }
 .col-ready .t-btn { background: #fff; color: var(--ink); }
 
 /* Owner */
-.tabs { display: flex; gap: 6px; margin-bottom: 24px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tabs { display: flex; gap: 6px; margin-bottom: 24px; border-bottom: 1px solid var(--line); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
 .tab { padding: 10px 14px; text-decoration: none; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
 .tab.on { color: var(--ink); border-color: var(--saffron); }
 .lead { max-width: 70ch; color: var(--muted); margin: 0 0 20px; }
