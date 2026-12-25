@@ -660,7 +660,10 @@
     document.getElementById('runLabel').textContent = '▶ Execute Pipeline';
   }
 
-  function resetView() { document.getElementById('canvasScroll').scrollTo({ top: 0, left: 0, behavior: 'smooth' }); }
+  // On a phone the canvas is wider than the screen, so the view starts centred on the main column of nodes.
+  function homeLeft() { const sc = document.getElementById('canvasScroll'); return innerWidth <= 900 ? Math.max(0, 280 + 100 + 130 - sc.clientWidth / 2) : 0; }
+  function resetView() { document.getElementById('canvasScroll').scrollTo({ top: 0, left: homeLeft(), behavior: 'smooth' }); }
+  requestAnimationFrame(() => { document.getElementById('canvasScroll').scrollLeft = homeLeft(); });
   function escapeHtml(str) { const div = document.createElement('div'); div.textContent = str == null ? '' : str; return div.innerHTML; }
 
   render();

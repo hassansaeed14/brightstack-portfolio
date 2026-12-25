@@ -50,7 +50,7 @@ export function startMotion(): () => void {
         e.target.classList.add("in");
         revealObserver.unobserve(e.target);
       }),
-    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+    { threshold: 0.04, rootMargin: "0px 0px -4% 0px" },
   );
   [...targets, ...sections].forEach((el) => revealObserver.observe(el));
   cleanups.push(() => revealObserver.disconnect());

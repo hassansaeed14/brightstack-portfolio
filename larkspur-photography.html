@@ -86,6 +86,8 @@
   @media (max-width: 760px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
   @media (max-width: 600px) { header { padding: 18px 20px; } .wrap { padding: 0 20px; } .nav-links { gap: 16px; } .hero { padding: 36px 0; } }
   .concept-bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--ink); color: var(--paper); font-size: 13.5px; text-align: center; padding: 9px 16px; z-index: 40; }
+  /* Phones: a slimmer concept bar so it covers less of the page. */
+  @media (max-width: 600px) { .concept-bar { font-size: 12px; line-height: 1.4; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); } }
 </style>
 <meta name="description" content="Browse a photographer's portfolio and estimate the cost of a shoot. A concept website by BrightStack Co.">
 </head>

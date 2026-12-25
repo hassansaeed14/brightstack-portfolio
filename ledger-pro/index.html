@@ -183,9 +183,12 @@
     .intro .note{text-align:left}
   }
   @media (max-width:520px){
-    .kpi .v{font-size:21px}
+    .kpi .v{font-size:clamp(17px,5.4vw,21px);white-space:nowrap}
     .fields{grid-template-columns:1fr}
     th.hide-s,td.hide-s{display:none}
+    /* All five sections stay in view: the tabs wrap onto a second line instead of hiding off screen. */
+    .nav{flex-wrap:wrap;overflow-x:visible;gap:4px}
+    .nav button{padding:7px 10px;font-size:13.5px}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
 </style>

@@ -138,6 +138,8 @@
   .footer-nav{margin-top:80px;padding-top:32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
   .footer-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;border-bottom:1px solid var(--ink);padding-bottom:2px;}
   .brand{color:var(--muted);font-size:13.5px;}
+  /* Phones: the three totals share the row evenly instead of pushing the last one off screen. */
+  @media (max-width:600px){.kpi-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kpi{padding:12px 10px;min-width:0}.kpi-label{font-size:10px;letter-spacing:.02em}.kpi-val{font-size:20px;overflow-wrap:anywhere}}
 </style>
 <meta name="description" content="Review Nomad, an editorial invoicing app prototype designed for freelancers, created as a concept demo by BrightStack Co.">
 </head>

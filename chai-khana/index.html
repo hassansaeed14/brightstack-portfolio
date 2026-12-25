@@ -835,9 +835,9 @@
 
   <!-- Floating Round WhatsApp Button (Revision Round Addition) -->
   <a href="#demo-note" data-demo-order 
-     class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20ba5a] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-all duration-300 flex items-center justify-center animate-bounce"
+     id="waFloat" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 bg-[#25D366] hover:bg-[#20ba5a] text-white p-3 sm:p-4 rounded-full shadow-2xl hover:scale-110 transition-all duration-300 flex items-center justify-center md:animate-bounce"
      aria-label="Contact on WhatsApp">
-    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+    <svg class="w-7 h-7 sm:w-8 sm:h-8 fill-current" viewBox="0 0 24 24">
       <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.665.989 3.3 1.503 4.94 1.505 5.548 0 10.064-4.512 10.068-10.066.002-2.693-1.047-5.224-2.955-7.133C16.83 1.55 14.3 1.502 11.622 1.502c-5.552 0-10.069 4.513-10.073 10.068-.001 1.843.491 3.645 1.424 5.248l-.992 3.626 3.71-.973zm11.367-7.36c-.302-.15-1.786-.881-2.062-.982-.277-.1-.478-.15-.679.15-.2.3-.777.982-.953 1.183-.176.2-.351.224-.653.075-.302-.15-1.273-.469-2.426-1.494-.897-.8-1.502-1.79-1.278-2.19.176-.3.176-.462.327-.613.15-.15.302-.35.452-.525.15-.174.2-.3.302-.5.101-.2.05-.376-.026-.525-.075-.15-.679-1.636-.93-2.246-.244-.589-.493-.51-.679-.519-.176-.01-.377-.01-.578-.01-.2 0-.527.075-.803.376-.277.3-1.054 1.03-1.054 2.512s1.08 2.917 1.23 3.117c.15.2 2.124 3.244 5.146 4.545.719.31 1.28.496 1.718.635.722.23 1.38.197 1.9.12.58-.087 1.786-.73 2.037-1.435.251-.704.251-1.306.176-1.435-.075-.129-.276-.204-.577-.354z"/>
     </svg>
   </a>
@@ -1052,6 +1052,15 @@
     }
   </script>
 
+<script>
+  // Phones: the WhatsApp button waits until the visitor scrolls past the hero, so it never covers "Book a Table".
+  (function () {
+    var b = document.getElementById('waFloat'); if (!b) return;
+    var mq = matchMedia('(max-width: 639px)');
+    function upd() { var hide = mq.matches && scrollY < innerHeight * 0.7; b.style.opacity = hide ? '0' : ''; b.style.pointerEvents = hide ? 'none' : ''; b.style.transform = hide ? 'translateY(16px)' : ''; b.tabIndex = hide ? -1 : 0; }
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  })();
+</script>
 <!-- BrightStack portfolio -->
 <div style="font:13px/1.4 system-ui,sans-serif;text-align:center;padding:14px 12px;background:#111;color:#bbb">Designed &amp; built by BrightStack Co. · <a href="../web-design-collection.html" style="color:#fff;text-decoration:underline">More web design work</a> · <a href="../index.html" style="color:#fff;text-decoration:underline">Portfolio</a></div>
 </body>

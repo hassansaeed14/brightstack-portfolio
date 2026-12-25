@@ -332,3 +332,37 @@ input[type=range] { accent-color: var(--teal); width: 100%; }
 .inside h3 { font-size: 1rem; }
 .inside p { margin: 6px 0 0; color: var(--ink-2); font-size: 0.92rem; line-height: 1.5; }
 .inside li:last-child { grid-column: 1 / -1; border-left: 3px solid var(--teal); }
+
+/* Phones: keep every panel inside the screen. Grid tracks get minmax(0, …) so a wide table or the
+   scaled site frame can't stretch the page sideways; wide tables scroll inside their own box. */
+.run-grid > *, .ex-grid > *, .kpis > *, .cards > *, .inside > *, .groups > * { min-width: 0; }
+.ex-grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1100px) {
+  .run-grid, .ex-grid.live { grid-template-columns: minmax(0, 1fr); }
+  .run-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  main { padding: 24px 16px 56px; }
+  .page-head h1, .rep-head h1 { font-size: 1.8rem; overflow-wrap: anywhere; }
+  .ov-head h1 { font-size: 2rem; }
+  .upcoming h1 { font-size: 1.9rem; }
+  .run-controls, .ex-controls, .an-controls { grid-template-columns: minmax(0, 1fr); }
+  .run-controls select { text-overflow: ellipsis; }
+  .mix-row { grid-template-columns: minmax(0, 1fr) 72px 16px; }
+  .mix-row select, .mix-row input { min-width: 0; width: 100%; }
+  .cards, .inside, .groups, .task-pick { grid-template-columns: minmax(0, 1fr); }
+  .psum div { grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); }
+  .rep-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .rep-dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .rep-dl dd { margin-bottom: 10px; }
+  .kpi strong { font-size: 1.45rem; }
+  .ev { grid-template-columns: 46px 72px minmax(0, 1fr); padding: 7px 10px; }
+  .evlog { max-height: 420px; }
+  .stage-empty p { font-size: 1.1rem; padding: 0 16px; }
+  .card-top { flex-wrap: wrap; }
+  .form-acts { flex-wrap: wrap; }
+  .report-acts > div { display: flex; flex-wrap: wrap; gap: 8px; }
+}
+/* Screen-reader-only labels inside a scrolling table are positioned against the table box, so they
+   can't push the page sideways. */
+.table-wrap, .rep-table { position: relative; }

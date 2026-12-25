@@ -79,7 +79,9 @@ const CSS = `
 .item span{display:block;color:#8e949c;font-size:12.5px;margin-top:2px}
 .item.sel{background:#1e2024;color:#f2f3f5}
 .empty{padding:22px;color:#8e949c;text-align:center;font-size:14px}
-@media (max-width:600px){.bot{width:60px;height:60px}.bubble{margin-bottom:30px;font-size:13.5px}.dock{left:10px}}
+@media (max-width:600px){.bot{width:52px;height:52px}.bubble{margin-bottom:26px;font-size:13.5px}.dock{left:10px}}
+.dock{transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .3s}
+.dock.tuck{transform:translateY(calc(100% + var(--b,18px) + 10px));opacity:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.dock,.scrim{display:none!important}}
 `
@@ -108,17 +110,53 @@ class Assistant extends HTMLElement {
     this.bot.addEventListener('click', () => this.bubble.classList.contains('on') && this.mode === 'menu' ? this.close() : this.menu())
     this.$('.x').addEventListener('click', () => { this.close(); store.set('quiet', '1') })
     this.acts.addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (b) this.act(b.dataset.a) })
-    this.place(); addEventListener('resize', () => this.place())
+    this.place(); addEventListener('resize', () => this.place()); setTimeout(() => this.place(), 1200)
     this.eyes()
     this.peeks()
     this.search()
-    if (!store.get('quiet')) setTimeout(() => this.greet(), 1400)
+    // On phones the bubble covers a good part of the screen, so greet once per visit and get out of the way
+    // as soon as the visitor scrolls or taps the page.
+    const phone = matchMedia('(max-width: 700px)').matches
+    let seen = false
+    try { seen = phone && sessionStorage.getItem('guide:greeted') === '1'; if (phone) sessionStorage.setItem('guide:greeted', '1') } catch { /* storage blocked */ }
+    if (!store.get('quiet') && !seen) setTimeout(() => this.greet(), phone ? 2200 : 1400)
+    if (phone) {
+      const y0 = () => scrollY
+      let start = y0()
+      addEventListener('scroll', () => { if (this.mode === 'greet' && Math.abs(scrollY - start) > 80) this.close(); if (this.mode !== 'greet') start = scrollY }, { passive: true })
+      document.addEventListener('pointerdown', e => { if (this.mode === 'greet' && !e.composedPath().includes(this)) this.close() }, { passive: true })
+      // Slide out of the way while the visitor scrolls down (window or an inner scroll box), back on scroll up.
+      const dock = this.$('.dock'), last = new WeakMap()
+      document.addEventListener('scroll', e => {
+        const t = e.target === document ? document.scrollingElement : e.target
+        if (!t || !t.scrollHeight) return
+        const y = t.scrollTop, p = last.get(t) ?? y
+        last.set(t, y)
+        if (this.bubble.classList.contains('on')) return
+        if (y < p - 6) dock.classList.remove('tuck')
+        else if (y > p + 6) dock.classList.add('tuck')
+      }, { passive: true, capture: true })
+      // The first screen of a page usually ends in its main buttons, so the photo waits off screen until
+      // the visitor scrolls back up, and only shows itself unasked for the greeting.
+      dock.classList.add('tuck')
+      this.phone = true
+    }
   }
 
   // Keep clear of fixed bars at the bottom of a page (for example the "Concept project" bar).
   place() {
     let b = 18
     document.querySelectorAll('.concept-bar, [data-bottom-bar]').forEach(el => { const s = getComputedStyle(el); if (s.position === 'fixed' && s.display !== 'none') b = Math.max(b, el.offsetHeight + 12) })
+    // Also sit above any other fixed button or bar in the bottom-left corner (a "Back to portfolio" link, a
+    // floating action button), so the photo never covers it.
+    for (const el of document.body.querySelectorAll('a, button, [role="button"], nav, div, footer')) {
+      if (el === this || el.contains(this)) continue
+      const s = getComputedStyle(el)
+      if (s.position !== 'fixed' || s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0) continue
+      const r = el.getBoundingClientRect()
+      if (!r.width || !r.height || r.left > 96 || r.bottom < innerHeight - 140 || r.top < innerHeight * 0.45 || r.width > innerWidth * 0.9) continue
+      b = Math.max(b, Math.round(innerHeight - r.top + 10))
+    }
     this.style.setProperty('--b', b + 'px'); this.$('.dock').style.setProperty('--b', b + 'px')
   }
 
@@ -138,6 +176,7 @@ class Assistant extends HTMLElement {
     this.mode = mode
     clearTimeout(this.hideT); clearInterval(this.typeT)
     this.bubble.classList.add('on'); this.bot.setAttribute('aria-expanded', 'true')
+    this.$('.dock').classList.remove('tuck')
     this.acts.innerHTML = actions.map(a => a.href
       ? `<a href="${esc(a.href)}" class="${a.main ? 'main' : ''}"${a.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(a.label)}</a>`
       : `<button type="button" data-a="${esc(a.a)}" class="${a.main ? 'main' : ''}">${esc(a.label)}</button>`).join('')
@@ -156,7 +195,7 @@ class Assistant extends HTMLElement {
     }, 30)
   }
 
-  close() { this.peekP = null; clearInterval(this.typeT); this.msg.style.whiteSpace = ''; this.svg.classList.remove('talk'); this.acts.style.visibility = ''; this.bubble.classList.remove('on'); this.bot.setAttribute('aria-expanded', 'false'); this.mode = null }
+  close() { this.peekP = null; clearInterval(this.typeT); this.msg.style.whiteSpace = ''; this.svg.classList.remove('talk'); this.acts.style.visibility = ''; this.bubble.classList.remove('on'); this.bot.setAttribute('aria-expanded', 'false'); if (this.phone && this.mode === 'greet') this.$('.dock').classList.add('tuck'); this.mode = null }
 
   autoHide(ms) { clearTimeout(this.hideT); this.hideT = setTimeout(() => { if (!this.bubble.matches(':hover')) this.close() }, ms) }
 
@@ -183,7 +222,7 @@ class Assistant extends HTMLElement {
         { label: 'Search', a: 'search' },
       ], 'greet')
     }
-    this.autoHide(9000)
+    this.autoHide(matchMedia('(max-width: 700px)').matches ? 6000 : 9000)
   }
 
   menu() {

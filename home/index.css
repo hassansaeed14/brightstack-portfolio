@@ -208,6 +208,17 @@
   filter: none;
 }
 
+/* Phones and touch screens: no blur (costly on big cards) and a shorter, smaller rise, so scrolling stays smooth. */
+@media (max-width: 760px), (pointer: coarse) {
+  .motion-ready .reveal {
+    filter: none;
+    transform: translateY(14px);
+    transition:
+      opacity 0.5s ease-out var(--d, 0s),
+      transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s);
+  }
+}
+
 .motion-ready .tilt-card.in {
   transition:
     transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),

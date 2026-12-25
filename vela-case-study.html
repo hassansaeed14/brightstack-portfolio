@@ -213,7 +213,7 @@ const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
 let shownFV = 0, targetFV = 0, bigScale = 1;
 function calc(){
   const P = +$('amt').value, Y = +$('yrs').value, R = +$('rate').value / 100, r = R / 12;
-  $('amtO').textContent = fmt(P) + '/mo'; $('yrsO').textContent = Y + ' yrs'; $('rateO').textContent = R * 100 + '%';
+  $('amtO').textContent = fmt(P) + '/mo'; $('yrsO').textContent = Y + ' yrs'; $('rateO').textContent = +(R * 100).toFixed(1) + '%';
   const bal = m => r ? P * ((Math.pow(1 + r, m) - 1) / r) : P * m;
   const n = Y * 12, fv = bal(n), put = P * n;
   targetFV = fv; $('contrib').textContent = fmt(put); $('gain').textContent = fmt(fv - put);

@@ -1,228 +1,280 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Web Design Collection | BrightStack Co.</title>
-<link rel="canonical" href="https://hassansaeed14.github.io/brightstack-portfolio/web-design-collection.html">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#F5F1E8;--p2:#fff;--ink:#1C1814;--soft:#6B6055;--line:#DDD5C6;--line2:#C8BCA6;--rust:#b14e29;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#16130f;--p2:#201c17;--ink:#f3ede0;--soft:#a79c8c;--line:#2f2a23;--line2:#463f35;--rust:#e0805a}}
-:root[data-theme="dark"]{--paper:#16130f;--p2:#201c17;--ink:#f3ede0;--soft:#a79c8c;--line:#2f2a23;--line2:#463f35;--rust:#e0805a}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
-:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
-h1,h2,h3{font-family:Fraunces,serif;margin:0;letter-spacing:-.02em}
-.mono{font-family:'IBM Plex Mono',monospace}
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
-.nogl #gl{display:none}
-.w{max-width:1180px;margin:0 auto;padding:0 30px}
-.nav{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0 14px;border-bottom:3px double var(--ink)}
-.nav b{font:700 19px Fraunces,serif}
-.nl{display:flex;gap:22px;font-size:13px;color:var(--soft);font-weight:500;flex-wrap:wrap}.nl a:hover{color:var(--rust)}
-.btn{display:inline-block;padding:13px 26px;font-size:13.5px;font-weight:600;border:1px solid var(--ink);border-radius:2px}
-.bi{background:var(--ink);color:var(--paper)}.bi:hover{background:var(--rust);border-color:var(--rust);color:#fff}
-.bo{background:color-mix(in srgb,var(--paper) 70%,transparent)}.bo:hover{background:var(--ink);color:var(--paper)}
-.btn.off{opacity:.45;pointer-events:none}
-/* hero */
-.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}
-.hero .w{flex:1;display:flex;flex-direction:column;width:100%}
-.hin{flex:1;display:flex;align-items:center;padding:30px 0}
-.hcopy{max-width:520px}
-.il{font:500 11px 'IBM Plex Mono';letter-spacing:.16em;text-transform:uppercase;color:var(--rust);margin-bottom:20px;display:flex;gap:14px;align-items:center}
-.il::after{content:"";height:1px;flex:0 0 100px;background:var(--line2)}
-.hero h1{font-weight:600;font-size:clamp(38px,5.6vw,68px);line-height:1.03;margin-bottom:20px}
-.hero h1 em{font-style:italic;color:var(--rust);text-shadow:1px 1px 0 #8f3c1d,2px 2px 0 #8f3c1d,3px 3px 0 #8f3c1d,4px 4px 0 #8f3c1d,5px 8px 16px rgba(0,0,0,.28)}
-.sf{font-size:17px;color:var(--soft);margin:0 0 24px}.sf strong{color:var(--ink)}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.hint{padding:0 0 26px;font:500 11px 'IBM Plex Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--soft);display:flex;gap:10px;align-items:center}
-.hint i{width:1px;height:26px;background:var(--rust);animation:dr 1.6s ease-in-out infinite;transform-origin:top}
-@keyframes dr{50%{transform:scaleY(.3)}}
-/* tour */
-.tour{position:relative;z-index:1;height:700vh}
-.pin{position:sticky;top:0;height:100vh;pointer-events:none}
-.cap{position:absolute;left:30px;bottom:calc(34px + env(safe-area-inset-bottom,0px));max-width:420px;pointer-events:auto;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line2);padding:22px 22px 20px;box-shadow:0 24px 50px -24px rgba(0,0,0,.45)}
-.cap .c{font:500 11px 'IBM Plex Mono';letter-spacing:.14em;color:var(--soft);display:flex;justify-content:space-between;margin-bottom:12px}
-.cap .k{font:500 10.5px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--ac,var(--rust));margin-bottom:6px}
-.cap h2{font-size:30px;margin-bottom:8px}.cap p{color:var(--soft);font-size:13.5px;margin:0 0 14px}
-.cr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.tr{font:500 10px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line2);padding:3px 9px}
-.dots{display:flex;gap:7px;margin-left:auto}.dots button{width:10px;height:10px;border-radius:50%;background:var(--line2);padding:0}.dots button.on{background:var(--ac,var(--rust));transform:scale(1.3)}
-/* rest */
-.rest{position:relative;z-index:2;background:var(--paper);border-top:3px double var(--ink);padding-top:70px}
-.deck{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:80px}
-.di{padding:22px 20px;border-right:1px solid var(--line)}.di:last-child{border-right:0}
-.di b{font:600 31px/1 Fraunces,serif;color:var(--rust);display:block}.di span{font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;display:block;margin-top:8px}
-.sh{margin-bottom:26px}.sh .k{font:500 11px 'IBM Plex Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:10px}.sh h2{font-size:32px}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);margin-bottom:80px}
-.tc{padding:28px 26px;border-right:1px solid var(--line)}.tc:last-child{border-right:0}.tc.mid{background:var(--p2)}
-.tc h3{font:500 11px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--rust);margin-bottom:10px}
-.tc .p{font:600 30px Fraunces,serif;margin-bottom:14px}
-.tc ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:9px;font-size:13px;color:var(--soft)}.tc li::before{content:"— ";color:var(--line2)}
-.tc small{display:block;border-top:1px solid var(--line);padding-top:13px;font:11.5px 'IBM Plex Mono';color:var(--soft)}.tc small b{color:var(--ink)}
-.close{text-align:center;padding:50px 0 84px}
-.close h2{font-size:clamp(28px,4.4vw,44px);margin-bottom:14px}.close p{color:var(--soft);max-width:520px;margin:0 auto 28px}
-footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:var(--soft);font:12.5px 'IBM Plex Mono'}
-@media(max-width:900px){.tiers{grid-template-columns:1fr}.tc{border-right:0;border-bottom:1px solid var(--line)}.deck{grid-template-columns:1fr 1fr}.di:nth-child(2){border-right:0}.di:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:700px){.w{padding:0 18px}.hin{align-items:flex-start;padding-top:24px}.cap{left:14px;right:14px;max-width:none;padding:16px}.cap h2{font-size:24px}.cap p{font-size:12.5px}.nl a:nth-child(-n+3){display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
-<meta name="description" content="Discover custom website designs and tailored typography systems built for diverse businesses by BrightStack Co.">
-<meta property="og:title" content="The Web Design Collection | BrightStack Co.">
-<meta property="og:description" content="Discover custom website designs and tailored typography systems built for diverse businesses by BrightStack Co.">
-<meta property="og:image" content="https://hassansaeed14.github.io/brightstack-portfolio/og-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://hassansaeed14.github.io/brightstack-portfolio/og-card.png">
-</head>
-<body>
-<canvas id="gl" aria-hidden="true"></canvas>
-
-<header class="hero" id="hero"><div class="w">
-  <nav class="nav"><b>BrightStack Co.</b><div class="nl"><a href="index.html">All work</a><a href="uiux-collection.html">UI/UX</a><a href="web-apps-collection.html">Web Apps</a><a href="ai-automation-collection.html">AI</a><a href="https://www.fiverr.com/brightstackco">Fiverr</a></div></nav>
-  <div class="hin"><div class="hcopy">
-    <div class="il">The Web Design Collection</div>
-    <h1>Seven businesses, seven <em>entirely different</em> voices.</h1>
-    <p class="sf">A bakery shouldn't look like a gym, and a gym shouldn't look like a photographer. Every site here has its own typographic system and palette, <strong>no shared template underneath</strong>. Step into the ring and hear each voice.</p>
-    <div class="cta"><a class="btn bi" href="#tour">Enter the ring ↓</a><a class="btn bo" href="https://www.fiverr.com/brightstackco">Message on Fiverr</a></div>
-  </div></div>
-  <div class="hint"><i></i>Drag to spin · scroll to step inside</div>
-</div></header>
-
-<section class="tour" id="tour"><div class="pin"><div class="cap" id="cap" aria-live="polite">
-  <div class="c"><span id="cn">01 / 07</span><span>Scroll to turn the ring</span></div>
-  <div class="k" id="ck"></div><h2 id="ch"></h2><p id="cp"></p>
-  <div class="cr"><span class="tr" id="ct"></span><a class="btn bi" style="padding:9px 18px" id="cl" href="larkspur-photography.html">Open site →</a><div class="dots" id="dots"></div></div>
-</div></div></section>
-
-<div class="rest"><div class="w">
-  <div class="deck">
-    <div class="di"><b>6</b><span>Sites live</span></div><div class="di"><b>1</b><span>Planned concept</span></div>
-    <div class="di"><b>7</b><span>Distinct type systems</span></div><div class="di"><b>0</b><span>Templates reused</span></div>
-  </div>
-  <div class="sh"><div class="k">Packages</div><h2>What each tier buys</h2></div>
-  <div class="tiers">
-    <div class="tc"><h3>Basic</h3><div class="p">$80</div><ul><li>One-page site</li><li>Fully mobile responsive</li><li>Contact or enquiry form</li><li>3-day delivery</li></ul><small>proof → <b>Larkspur</b></small></div>
-    <div class="tc mid"><h3>Standard</h3><div class="p">$180</div><ul><li>Up to 5 pages or sections</li><li>Custom content layout</li><li>Basic on-page SEO</li><li>5–7 day delivery</li></ul><small>proof → <b>Noor Bakehouse</b></small></div>
-    <div class="tc"><h3>Premium</h3><div class="p">$350+</div><ul><li>Full multi-section site</li><li>Custom design system</li><li>Booking, pricing or scheduling systems</li><li>10–14 day delivery</li></ul><small>proof → <b>Momentum</b> · Ledgerly (planned)</small></div>
-  </div>
-  <section class="close"><h2>Your business doesn't look like anyone else's.</h2><p>The site shouldn't either. Every project here started with the question of what this particular business actually sounds like, before a single colour was chosen.</p><a class="btn bi" href="https://www.fiverr.com/brightstackco">Message on Fiverr</a></section>
-</div>
-<footer>BrightStack Co. · Mansehra, Pakistan</footer></div>
-
-<script type="module">
-import * as THREE from './src/3d/three.js';
-var $=function(i){return document.getElementById(i)},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var D=[
- {n:'Larkspur',t:'Basic',k:'Portrait & wedding photography',h:'larkspur-photography.html',a:'#A3491F',d:'A single-page site for a solo photographer, built around a film contact-sheet strip. Warm rust and bone palette, italic serif headings, and an enquiry form that is the whole conversion path.'},
- {n:'Noor Bakehouse',t:'Standard',k:'Neighbourhood bakery',h:'noor-bakehouse.html',a:'#4A1F2E',d:'A storefront site with a daily-bake ticket as its centrepiece. Plum and gold, a dashed-stamp motif, and an ordering call to action in every section.'},
- {n:'Momentum',t:'Premium',k:'Strength & conditioning studio',h:'momentum-fitness.html',a:'#FF4B3E',d:'Built around a weekly class schedule board, colour-coded by intensity like the whiteboard on the gym wall. Trainer profiles, membership tiers and testimonials.'},
- {n:'Ledgerly',t:'Premium',k:'SaaS product marketing',h:'',a:'#4338CA',d:'A conversion-focused product site for a freelancer budgeting app: dashboard mock in the hero, three-tier pricing and an interactive FAQ. Planned concept, not built yet.'},
- {n:'Chai Khana',t:'Premium',k:'Late-night desi tea café',h:'chai-khana/index.html',a:'#E3A33B',d:'A late-night café site celebrating Karachi\'s chai culture. Deep roasted brown and saffron gold palette, an interactive categorized menu, student combo deals, and direct WhatsApp table booking.'},
- {n:'WFC Mansehra',t:'Premium',k:'Fried chicken ordering site',h:'wfc-mansehra/',a:'#B3121B',d:'An ordering site for a fried chicken shop: a looping cinematic ad on the home page, a searchable menu, a cart that survives a refresh and a checkout that sends the order as a WhatsApp message.'},
- {n:'Baithak & Bake House',t:'Premium',k:'Desi restaurant and bakery',h:'baithak/',a:'#E0A526',d:'A website concept for a Mansehra restaurant and its bakery: BBQ and karahi on one side, burgers, pizza and crispy chicken on the other, in indigo, turmeric and lacquer red.'}];
-
-/* caption */
-var idx=-1,dots=$('dots');
-D.forEach(function(s,i){var b=document.createElement('button');b.setAttribute('aria-label','Show '+s.n);b.onclick=function(){var T=$('tour');scrollTo({top:T.offsetTop+i/(D.length-1)*(T.offsetHeight-innerHeight),behavior:RM?'auto':'smooth'})};dots.appendChild(b)});
-function cap(i){if(i==idx)return;idx=i;var s=D[i],c=$('cap');c.style.setProperty('--ac',s.a);
-  $('cn').textContent='0'+(i+1)+' / 0'+D.length;$('ck').textContent=s.k;$('ch').textContent=s.n;$('cp').textContent=s.d;$('ct').textContent=s.t;
-  var l=$('cl'),off=!s.h;if(off)l.removeAttribute('href');else l.href=s.h;l.textContent=off?'In progress':'Open site →';l.classList.toggle('off',off);
-  [].forEach.call(dots.children,function(b,k){b.classList.toggle('on',k==i)})}
-cap(0);
-addEventListener('scroll',function(){var T=$('tour'),tl=T.offsetHeight-innerHeight;if(scrollY<T.offsetTop-innerHeight*.15)return;cap(Math.round(Math.max(0,Math.min(1,(scrollY-T.offsetTop)/tl))*(D.length-1)))},{passive:true});
-
-/* ---------- WebGL ---------- */
-(function(){
-  var r;try{if(typeof THREE==='undefined')throw 0;r=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true})}catch(e){document.body.classList.add('nogl');return}
-  r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;
-  var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100),ring=new THREE.Group(),R=3.6,PI=Math.PI;
-  scene.fog=new THREE.Fog(0xf5f1e8,14,36);scene.add(ring);
-  scene.add(new THREE.AmbientLight(0xffffff,.85));
-  var dl=new THREE.DirectionalLight(0xfff2dc,1.1);dl.position.set(4,7,6);scene.add(dl);
-  var pl=new THREE.PointLight(0xb5502a,1.2,20);pl.position.set(-5,2,3);scene.add(pl);
-
-  /* textures: each site's identity drawn on canvas */
-  var cvs=[],texs=[];
-  function paint(i){
-    var c=cvs[i],x=c.getContext('2d'),W=512,H=680;x.clearRect(0,0,W,H);x.textBaseline='alphabetic';
-    function lab(t,col){x.font="500 20px 'IBM Plex Mono'";x.fillStyle=col;x.globalAlpha=.7;x.fillText(t.toUpperCase().split('').join(String.fromCharCode(8202)),36,60);x.globalAlpha=1}
-    if(i==0){x.fillStyle='#F6F3EC';x.fillRect(0,0,W,H);lab('Portrait & wedding','#211D1A');x.fillStyle='#211D1A';x.font="italic 600 104px Fraunces";x.fillText('Larkspur',36,360);
-      ['#B5502A','#211D1A','#C9B79A'].forEach(function(col,k){x.fillStyle=col;x.fillRect(36+k*150,470,134,180)})}
-    if(i==1){x.fillStyle='#F5EEDC';x.fillRect(0,0,W,H);lab('Neighbourhood bakery','#4A1F2E');
-      x.strokeStyle='#C08A2E';x.lineWidth=4;x.setLineDash([12,10]);x.beginPath();x.arc(256,250,110,0,PI*2);x.stroke();x.setLineDash([]);
-      x.fillStyle='#4A1F2E';x.textAlign='center';x.font="600 22px 'IBM Plex Mono'";x.fillText("TODAY'S BAKE",256,244);x.fillText('No. 14',256,276);
-      x.font="600 82px Fraunces";x.fillText('Noor',256,520);x.fillText('Bakehouse',256,606);x.textAlign='left'}
-    if(i==2){x.fillStyle='#15181C';x.fillRect(0,0,W,H);lab('Strength studio','#F7F6F3');x.fillStyle='#F7F6F3';x.font="800 92px Inter";x.fillText('MOMEN',36,300);x.fillText('TUM',36,390);
-      [['#FF4B3E',440],['#F2B134',330],['#3fae8a',400],['#FF4B3E',250]].forEach(function(b,k){x.fillStyle=b[0];x.fillRect(36,460+k*48,b[1],30)})}
-    if(i==3){x.fillStyle='#FAFBFC';x.fillRect(0,0,W,H);lab('SaaS · planned concept','#0E1420');x.font="800 96px Inter";x.fillStyle='#0E1420';x.fillText('ledger',36,330);var w=x.measureText('ledger').width;x.fillStyle='#4338CA';x.fillText('ly',36+w,330);
-      [.3,.5,.42,.7,.9].forEach(function(h,k){x.fillStyle='#4338CA';x.globalAlpha=.8;x.fillRect(36+k*92,640-h*220,70,h*220);x.globalAlpha=1})}
-    if(i==4){x.fillStyle='#1C120C';x.fillRect(0,0,W,H);lab('Late-night tea café','#E3A33B');x.fillStyle='#E3A33B';x.font="600 88px Fraunces";x.fillText('Chai',36,320);x.fillText('Khana',36,410);
-      ['#E3A33B','#C47B27','#5A3825'].forEach(function(col,k){x.fillStyle=col;x.fillRect(36+k*148,470,132,180)})}
-    if(i==5){x.fillStyle='#B3121B';x.fillRect(0,0,W,H);lab('Fried chicken · Mansehra','#FFF7EC');x.fillStyle='#FFC21A';x.font="800 150px Inter";x.fillText('WFC',36,330);
-      x.fillStyle='#FFF7EC';x.font="600 40px Inter";x.fillText('Order on WhatsApp',36,400);
-      ['#FFC21A','#FFF7EC','#7A0C12'].forEach(function(col,k){x.fillStyle=col;x.fillRect(36+k*148,470,132,180)})}
-    if(i==6){x.fillStyle='#18213F';x.fillRect(0,0,W,H);lab('Desi restaurant & bakery','#E0A526');x.fillStyle='#E0A526';x.font="600 96px Fraunces";x.fillText('Baithak',36,320);
-      x.fillStyle='#F4DCA6';x.font="italic 600 54px Fraunces";x.fillText('& Bake House',36,392);
-      ['#E0A526','#9E2A1F','#EBE5D8'].forEach(function(col,k){x.fillStyle=col;x.fillRect(36+k*148,470,132,180)})}
-    x.strokeStyle='rgba(0,0,0,.14)';x.lineWidth=2;x.strokeRect(1,1,W-2,H-2);
-    texs[i].needsUpdate=true;
-  }
-  var side=new THREE.MeshStandardMaterial({color:0x26231f,roughness:.7}),geo=new THREE.BoxGeometry(2.5,3.3,.1),mg=new THREE.PlaneGeometry(2.5,3.3),aniso=r.capabilities.getMaxAnisotropy();
-  D.forEach(function(s,i){
-    var c=document.createElement('canvas');c.width=512;c.height=680;cvs.push(c);
-    var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;texs.push(t);paint(i);
-    var front=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.32,roughness:.6});
-    var m=new THREE.Mesh(geo,[side,side,side,side,front,side]),a=i*PI*2/D.length;
-    m.position.set(Math.sin(a)*R,0,Math.cos(a)*R);m.rotation.y=a;ring.add(m);
-    var rf=new THREE.Mesh(mg,new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:.13,side:THREE.DoubleSide}));
-    rf.position.set(Math.sin(a)*(R+.07),-3.8,Math.cos(a)*(R+.07));rf.rotation.y=a;rf.scale.y=-1;ring.add(rf);
-  });
-  if(document.fonts){Promise.all(["italic 600 40px Fraunces","600 40px Fraunces","800 40px Inter","500 20px 'IBM Plex Mono'"].map(function(f){return document.fonts.load(f)})).then(function(){D.forEach(function(s,i){paint(i)})})}
-
-  /* floor, grid, rings, shards */
-  var grid=new THREE.GridHelper(44,44,0x8a7f70,0x8a7f70);grid.position.y=-1.9;grid.material.transparent=true;grid.material.opacity=.28;scene.add(grid);
-  [R+1.9,R-1.9].forEach(function(rad,k){var m=new THREE.Mesh(new THREE.RingGeometry(rad,rad+.05,96),new THREE.MeshBasicMaterial({color:0xb5502a,side:THREE.DoubleSide,transparent:true,opacity:k?.5:.85}));m.rotation.x=-PI/2;m.position.y=-1.88;scene.add(m)});
-  var sh=new THREE.Group(),pal=[0xb5502a,0x6b3f5b,0xff4b3e,0x4338ca,0xc08a2e],S=[];scene.add(sh);
-  for(var i=0;i<34;i++){var m=new THREE.Mesh(new THREE.OctahedronGeometry(.08+Math.random()*.12),new THREE.MeshStandardMaterial({color:pal[i%5],emissive:pal[i%5],emissiveIntensity:.35,roughness:.4}));
-    var an=Math.random()*PI*2,rd=5.4+Math.random()*4.5;m.position.set(Math.cos(an)*rd,-1.4+Math.random()*5,Math.sin(an)*rd);m.userData={sp:.4+Math.random(),ph:Math.random()*6,y:m.position.y};sh.add(m);S.push(m)}
-
-  function theme(){var c=new THREE.Color(getComputedStyle(document.body).backgroundColor);r.setClearColor(c,1);scene.fog.color=c;
-    var dark=(c.r+c.g+c.b)<1;grid.material.color.set(dark?0x6b6254:0x8a7f70)}
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){setTimeout(theme,30)});theme();
-
-  /* interaction */
-  var mx=0,my=0,drag=0,dv=0,dn=false,lx=0,auto=0,cur=0,hero=$('hero'),tour=$('tour');
-  addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(dn){dv=(e.clientX-lx)*.012;drag+=dv;lx=e.clientX}},{passive:true});
-  hero.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;dn=true;lx=e.clientX});
-  addEventListener('pointerup',function(){dn=false});
-  function size(){r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
-  addEventListener('resize',size);size();
-  var cl=function(v){return Math.max(0,Math.min(1,v))},sm=function(v){return v*v*(3-2*v)},lp=function(a,b,t){return a+(b-a)*t};
-  var look=new THREE.Vector3();
-  (function loop(now){
-    requestAnimationFrame(loop);var y=scrollY,tt=tour.offsetTop,tl=tour.offsetHeight-innerHeight;
-    if(document.hidden||y>tt+tour.offsetHeight+50)return;
-    var u=cl(y/tt),p=cl((y-tt)/tl),w=sm(cl((u-.55)/.45)),asp=innerWidth/innerHeight,mob=asp<1;
-    if(!dn){drag+=dv;dv*=.94}
-    if(!RM)auto+=.0028*(1-w);
-    var ha=auto+drag;ha=((ha+PI)%(PI*2)+PI*2)%(PI*2)-PI;
-    var q=p*(D.length-1),ta=(q+(Math.round(q)-q)*.45)*PI*2/D.length,fin=lp(ha,ta,w);
-    cur+=(fin-cur)*.09;ring.rotation.y=-cur;
-    var H=mob?[0,3.2,20]:[-2.7,0,12.5],T=mob?[0,-1.2,10.6]:[-1.6,0,8.7],e=sm(u);
-    var ox=lp(H[0],T[0],e),oy=lp(H[1],T[1],e),oz=lp(H[2],T[2],e);
-    cam.position.set(ox+mx*.9,oy+lp(2.4,.5,e)-my*.5,oz);look.set(ox,oy-.1,0);cam.lookAt(look);
-    var t=now*.001;sh.rotation.y=-t*.05;S.forEach(function(m){m.rotation.x+=.01*m.userData.sp;m.rotation.y+=.014*m.userData.sp;m.position.y=m.userData.y+Math.sin(t*m.userData.sp+m.userData.ph)*.25});
-    pl.position.x=-5+Math.sin(t*.4)*2;
-    if(u>.85)cap(Math.round(p*(D.length-1)));
-    r.render(scene,cam);
-  })(0);
-})();
-</script>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Web Design Collection | BrightStack Co.</title>
+<link rel="canonical" href="https://hassansaeed14.github.io/brightstack-portfolio/web-design-collection.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F1E8;--p2:#fff;--ink:#1C1814;--soft:#6B6055;--line:#DDD5C6;--line2:#C8BCA6;--rust:#b14e29;--ac:#A3491F}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#16130f;--p2:#201c17;--ink:#f3ede0;--soft:#a79c8c;--line:#2f2a23;--line2:#463f35;--rust:#e0805a}}
+:root[data-theme="dark"]{--paper:#16130f;--p2:#201c17;--ink:#f3ede0;--soft:#a79c8c;--line:#2f2a23;--line2:#463f35;--rust:#e0805a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.02em}
+.w{max-width:1180px;margin:0 auto;padding:0 30px;padding-left:max(30px,env(safe-area-inset-left));padding-right:max(30px,env(safe-area-inset-right))}
+.nav{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0 14px;padding-top:max(22px,env(safe-area-inset-top));border-bottom:3px double var(--ink)}
+.nav b{font:700 19px Fraunces,Georgia,serif;white-space:nowrap}
+.nl{display:flex;gap:22px;font-size:13px;color:var(--soft);font-weight:500;flex-wrap:wrap;justify-content:flex-end}.nl a:hover{color:var(--rust)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;font-size:13.5px;font-weight:600;border:1px solid var(--ink);border-radius:2px;transition:background .2s,color .2s,border-color .2s}
+.bi{background:var(--ink);color:var(--paper)}.bi:hover{background:var(--rust);border-color:var(--rust);color:#fff}
+.bo{background:transparent}.bo:hover{background:var(--ink);color:var(--paper)}
+.btn.off{opacity:.45;pointer-events:none}
+.k{font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--rust)}
+
+/* hero */
+.hero{padding:56px 0 8px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero .k{display:flex;gap:14px;align-items:center;margin-bottom:18px}.hero .k::after{content:"";height:1px;flex:0 0 80px;background:var(--line2)}
+.hero h1{font-weight:600;font-size:clamp(34px,5.2vw,64px);line-height:1.04;margin-bottom:18px}
+.hero h1 em{font-style:italic;color:var(--rust)}
+.sf{font-size:16.5px;color:var(--soft);margin:0 0 22px;max-width:46ch}.sf strong{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+
+/* the 3D carousel */
+.show{position:relative;padding:34px 0 10px}
+.show::before{content:"";position:absolute;inset:-40px 0 0;background:radial-gradient(60% 55% at 50% 46%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 70%);transition:background .8s ease;pointer-events:none}
+.stage{position:relative;height:var(--sh);perspective:1300px;perspective-origin:50% 38%;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none;
+  --cw:clamp(176px,46vw,300px);--sh:calc(var(--cw) * 4 / 3 + 96px)}
+.stage.drag{cursor:grabbing}
+.stage:focus-visible{outline:2px solid var(--rust);outline-offset:-2px}
+.floor{position:absolute;left:50%;top:calc(var(--cw) * 4 / 3 + 34px);width:min(900px,120%);height:60px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(40,28,16,.22),transparent 70%);filter:blur(4px)}
+.cv{position:absolute;left:50%;top:18px;width:var(--cw);aspect-ratio:3/4;margin-left:calc(var(--cw) / -2);border-radius:10px;overflow:hidden;container-type:inline-size;
+  transform-style:preserve-3d;will-change:transform,opacity;backface-visibility:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 30px 50px -22px rgba(20,12,4,.55),0 8px 18px -10px rgba(20,12,4,.35)}
+.cv::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.28) calc(46% + var(--o,0) * 14%),rgba(255,255,255,0) calc(62% + var(--o,0) * 14%));mix-blend-mode:soft-light}
+.cv .shade{position:absolute;inset:0;background:#0c0905;opacity:var(--dim,0);pointer-events:none;transition:opacity .2s}
+/* cover art, drawn in HTML so it stays sharp at every size */
+.art{position:absolute;inset:0;padding:8cqw 8cqw;display:flex;flex-direction:column}
+.art .lb{font:500 4cqw/1.2 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;opacity:.72}
+.art .big{margin-top:auto;line-height:.92}
+.art .sw{display:flex;gap:3cqw;margin-top:8cqw}.art .sw i{flex:1;height:30cqw;border-radius:1.5cqw}
+.a0{background:#F6F3EC;color:#211D1A}.a0 .big{font:italic 600 19cqw Fraunces,Georgia,serif}
+.a1{background:#F5EEDC;color:#4A1F2E;text-align:center;align-items:center}.a1 .stamp{margin:10cqw auto 0;width:46cqw;height:46cqw;border:.9cqw dashed #C08A2E;border-radius:50%;display:grid;place-items:center;font:600 4.4cqw/1.4 'IBM Plex Mono',monospace}.a1 .big{font:600 15cqw Fraunces,Georgia,serif}
+.a2{background:#15181C;color:#F7F6F3}.a2 .big{font:800 18cqw Inter,sans-serif;letter-spacing:-.04em}.a2 .bars{display:grid;gap:2.4cqw;margin-top:8cqw}.a2 .bars i{height:5.4cqw;border-radius:1cqw}
+.a3{background:#FAFBFC;color:#0E1420}.a3 .big{font:800 18cqw Inter,sans-serif;letter-spacing:-.04em}.a3 .big span{color:#4338CA}.a3 .chart{display:flex;align-items:flex-end;gap:3cqw;height:34cqw;margin-top:8cqw}.a3 .chart i{flex:1;background:#4338CA;opacity:.82;border-radius:1cqw 1cqw 0 0}
+.a4{background:#1C120C;color:#E3A33B}.a4 .big{font:600 17cqw Fraunces,Georgia,serif}
+.a5{background:#B3121B;color:#FFF7EC}.a5 .big{font:800 30cqw Inter,sans-serif;color:#FFC21A;letter-spacing:-.04em}.a5 .sub{font:600 6.4cqw Inter,sans-serif;margin-top:2cqw}
+.a6{background:#18213F;color:#E0A526}.a6 .big{font:600 18cqw Fraunces,Georgia,serif}.a6 .sub{font:italic 600 9.6cqw Fraunces,Georgia,serif;color:#F4DCA6;margin-top:2cqw}
+.arrows{position:absolute;left:0;right:0;top:calc(18px + var(--cw) * 2 / 3 - 22px);display:flex;justify-content:space-between;padding:0 6px;pointer-events:none}
+.arrows button{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--paper) 82%,transparent);border:1px solid var(--line2);font-size:18px;display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 20px -12px rgba(0,0,0,.5);transition:transform .2s,background .2s}
+.arrows button:hover{transform:scale(1.06);background:var(--paper)}
+/* caption */
+.cap{position:relative;max-width:640px;margin:0 auto;text-align:center;padding:4px 0 0}
+.cap .c{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--soft)}
+.cap .k{color:var(--ac);margin-top:10px;transition:color .4s}
+.cap h2{font-size:clamp(26px,4vw,34px);margin:4px 0 8px}
+.cap p{color:var(--soft);font-size:14.5px;margin:0 auto 16px;max-width:56ch;min-height:4.8em}
+.cr{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.tr{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line2);padding:4px 10px}
+.dots{display:flex;justify-content:center;gap:2px;margin-top:18px}
+.dots button{width:28px;height:28px;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line2);transition:transform .3s,background .3s}
+.dots button[aria-current="true"]::before{background:var(--ac);transform:scale(1.4)}
+.fade{animation:fd .45s ease both}@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+
+/* index of all sites */
+.idx{margin:70px 0 80px;border-top:1px solid var(--ink)}
+.idx a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+.idx a:hover{background:var(--p2);padding-left:12px}
+.idx .n{font:500 12px 'IBM Plex Mono',monospace;color:var(--soft)}
+.idx h3{font-size:21px;font-weight:600}.idx small{display:block;color:var(--soft);font-size:13px}
+.idx .go{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.idx .go i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.idx a[aria-disabled]{pointer-events:none}
+
+/* rest */
+.deck{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:80px}
+.di{padding:22px 20px;border-right:1px solid var(--line)}.di:last-child{border-right:0}
+.di b{font:600 31px/1 Fraunces,Georgia,serif;color:var(--rust);display:block}.di span{font-size:11.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;display:block;margin-top:8px}
+.sh{margin-bottom:26px}.sh .k{margin-bottom:10px}.sh h2{font-size:32px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);margin-bottom:80px}
+.tc{padding:28px 26px;border-right:1px solid var(--line)}.tc:last-child{border-right:0}.tc.mid{background:var(--p2)}
+.tc h3{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);margin-bottom:10px}
+.tc .p{font:600 30px Fraunces,Georgia,serif;margin-bottom:14px}
+.tc ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:9px;font-size:13.5px;color:var(--soft)}.tc li::before{content:"— ";color:var(--line2)}
+.tc small{display:block;border-top:1px solid var(--line);padding-top:13px;font:12px 'IBM Plex Mono',monospace;color:var(--soft)}.tc small b{color:var(--ink)}
+.close{text-align:center;padding:50px 0 84px}
+.close h2{font-size:clamp(28px,4.4vw,44px);margin-bottom:14px}.close p{color:var(--soft);max-width:520px;margin:0 auto 28px}
+footer{border-top:1px solid var(--line);padding:22px 0 max(22px,env(safe-area-inset-bottom));text-align:center;color:var(--soft);font:12.5px 'IBM Plex Mono',monospace}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:0}.tiers{grid-template-columns:1fr}.tc{border-right:0;border-bottom:1px solid var(--line)}.tc:last-child{border-bottom:0}.deck{grid-template-columns:1fr 1fr}.di:nth-child(2){border-right:0}.di:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:700px){
+  .w{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+  .nav{flex-wrap:wrap;row-gap:6px}.nl{gap:6px 16px;justify-content:flex-start}
+  .hero{padding-top:34px}.sf{font-size:15.5px}
+  .show{padding-top:22px}
+  .stage{perspective:900px}
+  .arrows{display:none}
+  .cap p{font-size:14px;min-height:0}
+  .idx{margin:54px 0 64px}.idx a{grid-template-columns:32px minmax(0,1fr);gap:12px}.idx .go{grid-column:2}
+  .di{padding:18px 14px}.di b{font-size:27px}
+  .tc{padding:24px 20px}.sh h2{font-size:27px}
+  .close{padding:30px 0 64px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="description" content="Discover custom website designs and tailored typography systems built for diverse businesses by BrightStack Co.">
+<meta property="og:title" content="The Web Design Collection | BrightStack Co.">
+<meta property="og:description" content="Discover custom website designs and tailored typography systems built for diverse businesses by BrightStack Co.">
+<meta property="og:image" content="https://hassansaeed14.github.io/brightstack-portfolio/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hassansaeed14.github.io/brightstack-portfolio/og-card.png">
+</head>
+<body>
+<div class="w">
+  <nav class="nav" aria-label="Site"><b>BrightStack Co.</b><div class="nl"><a href="index.html">All work</a><a href="uiux-collection.html">UI/UX</a><a href="web-apps-collection.html">Web Apps</a><a href="ai-automation-collection.html">AI</a><a href="https://www.fiverr.com/brightstackco">Fiverr</a></div></nav>
+  <header class="hero">
+    <div>
+      <div class="k">The Web Design Collection</div>
+      <h1>Seven businesses, seven <em>entirely different</em> voices.</h1>
+    </div>
+    <div>
+      <p class="sf">A bakery shouldn't look like a gym, and a gym shouldn't look like a photographer. Every site here has its own typographic system and palette, <strong>no shared template underneath</strong>.</p>
+      <div class="cta"><a class="btn bi" href="#tour">Browse the sites ↓</a><a class="btn bo" href="https://www.fiverr.com/brightstackco">Message on Fiverr</a></div>
+    </div>
+  </header>
+</div>
+
+<main>
+<section class="show" id="tour" aria-label="The seven website designs">
+  <div class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Website covers. Use the arrow keys or swipe to turn.">
+    <div class="floor" aria-hidden="true"></div>
+    <div id="cards" aria-hidden="true"></div>
+    <div class="arrows"><button id="prev" aria-label="Previous site">←</button><button id="next" aria-label="Next site">→</button></div>
+  </div>
+  <div class="w"><div class="cap" id="cap">
+    <div class="c" id="cn">01 / 07</div>
+    <div aria-live="polite"><div class="k" id="ck"></div><h2 id="ch"></h2><p id="cp"></p></div>
+    <div class="cr"><span class="tr" id="ct"></span><a class="btn bi" id="cl" href="larkspur-photography.html">Open site →</a></div>
+    <div class="dots" id="dots" role="group" aria-label="Choose a site"></div>
+  </div></div>
+</section>
+
+<div class="w">
+  <nav class="idx" id="idx" aria-label="All seven sites"></nav>
+  <div class="deck">
+    <div class="di"><b>6</b><span>Sites live</span></div><div class="di"><b>1</b><span>Planned concept</span></div>
+    <div class="di"><b>7</b><span>Distinct type systems</span></div><div class="di"><b>0</b><span>Templates reused</span></div>
+  </div>
+  <div class="sh"><div class="k">Packages</div><h2>What each tier buys</h2></div>
+  <div class="tiers">
+    <div class="tc"><h3>Basic</h3><div class="p">$80</div><ul><li>One-page site</li><li>Fully mobile responsive</li><li>Contact or enquiry form</li><li>3-day delivery</li></ul><small>proof → <b>Larkspur</b></small></div>
+    <div class="tc mid"><h3>Standard</h3><div class="p">$180</div><ul><li>Up to 5 pages or sections</li><li>Custom content layout</li><li>Basic on-page SEO</li><li>5–7 day delivery</li></ul><small>proof → <b>Noor Bakehouse</b></small></div>
+    <div class="tc"><h3>Premium</h3><div class="p">$350+</div><ul><li>Full multi-section site</li><li>Custom design system</li><li>Booking, pricing or scheduling systems</li><li>10–14 day delivery</li></ul><small>proof → <b>Momentum</b> · Ledgerly (planned)</small></div>
+  </div>
+  <section class="close"><h2>Your business doesn't look like anyone else's.</h2><p>The site shouldn't either. Every project here started with the question of what this particular business actually sounds like, before a single colour was chosen.</p><a class="btn bi" href="https://www.fiverr.com/brightstackco">Message on Fiverr</a></section>
+</div>
+</main>
+<footer>BrightStack Co. · Mansehra, Pakistan</footer>
+
+<script type="module">
+var $=function(i){return document.getElementById(i)},RMQ=matchMedia('(prefers-reduced-motion: reduce)');
+var D=[
+ {n:'Larkspur',t:'Basic',k:'Portrait & wedding photography',h:'larkspur-photography.html',a:'#A3491F',d:'A single-page site for a solo photographer, built around a film contact-sheet strip. Warm rust and bone palette, italic serif headings, and an enquiry form that is the whole conversion path.'},
+ {n:'Noor Bakehouse',t:'Standard',k:'Neighbourhood bakery',h:'noor-bakehouse.html',a:'#7A2E48',d:'A storefront site with a daily-bake ticket as its centrepiece. Plum and gold, a dashed-stamp motif, and an ordering call to action in every section.'},
+ {n:'Momentum',t:'Premium',k:'Strength & conditioning studio',h:'momentum-fitness.html',a:'#FF4B3E',d:'Built around a weekly class schedule board, colour-coded by intensity like the whiteboard on the gym wall. Trainer profiles, membership tiers and testimonials.'},
+ {n:'Ledgerly',t:'Premium',k:'SaaS product marketing',h:'',a:'#4338CA',d:'A conversion-focused product site for a freelancer budgeting app: dashboard mock in the hero, three-tier pricing and an interactive FAQ. Planned concept, not built yet.'},
+ {n:'Chai Khana',t:'Premium',k:'Late-night desi tea café',h:'chai-khana/index.html',a:'#E3A33B',d:'A late-night café site celebrating Karachi\'s chai culture. Deep roasted brown and saffron gold palette, an interactive categorized menu, student combo deals, and direct WhatsApp table booking.'},
+ {n:'WFC Mansehra',t:'Premium',k:'Fried chicken ordering site',h:'wfc-mansehra/',a:'#B3121B',d:'An ordering site for a fried chicken shop: a looping cinematic ad on the home page, a searchable menu, a cart that survives a refresh and a checkout that sends the order as a WhatsApp message.'},
+ {n:'Baithak & Bake House',t:'Premium',k:'Desi restaurant and bakery',h:'baithak/',a:'#E0A526',d:'A website concept for a Mansehra restaurant and its bakery: BBQ and karahi on one side, burgers, pizza and crispy chicken on the other, in indigo, turmeric and lacquer red.'}];
+var N=D.length;
+
+/* Cover art for each site, as plain HTML (sharp on every screen, no WebGL needed). */
+var ART=[
+ '<div class="art a0"><span class="lb">Portrait &amp; wedding</span><span class="big">Larkspur</span><span class="sw"><i style="background:#B5502A"></i><i style="background:#211D1A"></i><i style="background:#C9B79A"></i></span></div>',
+ '<div class="art a1"><span class="lb">Neighbourhood bakery</span><span class="stamp">TODAY\'S BAKE<br>No. 14</span><span class="big">Noor<br>Bakehouse</span></div>',
+ '<div class="art a2"><span class="lb">Strength studio</span><span class="big">MOMEN<br>TUM</span><span class="bars"><i style="background:#FF4B3E;width:92%"></i><i style="background:#F2B134;width:70%"></i><i style="background:#3fae8a;width:84%"></i><i style="background:#FF4B3E;width:54%"></i></span></div>',
+ '<div class="art a3"><span class="lb">SaaS · planned concept</span><span class="big">ledger<span>ly</span></span><span class="chart"><i style="height:30%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:70%"></i><i style="height:92%"></i></span></div>',
+ '<div class="art a4"><span class="lb">Late-night tea café</span><span class="big">Chai<br>Khana</span><span class="sw"><i style="background:#E3A33B"></i><i style="background:#C47B27"></i><i style="background:#5A3825"></i></span></div>',
+ '<div class="art a5"><span class="lb">Fried chicken · Mansehra</span><span class="big">WFC</span><span class="sub">Order on WhatsApp</span><span class="sw"><i style="background:#FFC21A"></i><i style="background:#FFF7EC"></i><i style="background:#7A0C12"></i></span></div>',
+ '<div class="art a6"><span class="lb">Desi restaurant &amp; bakery</span><span class="big">Baithak</span><span class="sub">&amp; Bake House</span><span class="sw"><i style="background:#E0A526"></i><i style="background:#9E2A1F"></i><i style="background:#EBE5D8"></i></span></div>'];
+
+var stage=$('stage'),cardsEl=$('cards'),cards=[],dots=$('dots'),idx=$('idx');
+D.forEach(function(s,i){
+  var c=document.createElement('div');c.className='cv';c.innerHTML=ART[i]+'<span class="shade"></span>';cardsEl.appendChild(c);cards.push(c);
+  var b=document.createElement('button');b.setAttribute('aria-label',s.n);b.onclick=function(){go(i,true)};dots.appendChild(b);
+  var a=document.createElement('a');if(s.h)a.href=s.h;else a.setAttribute('aria-disabled','true');
+  a.innerHTML='<span class="n">0'+(i+1)+'</span><span><h3></h3><small></small></span><span class="go"><i style="background:'+s.a+'"></i>'+s.t+(s.h?' · Open →':' · Planned')+'</span>';
+  a.querySelector('h3').textContent=s.n;a.querySelector('small').textContent=s.k;idx.appendChild(a);
+});
+
+/* Caption */
+var shown=-1;
+function caption(i){if(i===shown)return;shown=i;var s=D[i];document.documentElement.style.setProperty('--ac',s.a);
+  $('cn').textContent='0'+(i+1)+' / 0'+N;$('ck').textContent=s.k;$('ch').textContent=s.n;$('cp').textContent=s.d;$('ct').textContent=s.t;
+  var l=$('cl'),off=!s.h;if(off)l.removeAttribute('href');else l.href=s.h;l.textContent=off?'In progress':'Open site →';l.classList.toggle('off',off);
+  var live=$('ck').parentNode;live.classList.remove('fade');void live.offsetWidth;live.classList.add('fade');
+  [].forEach.call(dots.children,function(b,k){if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+
+/* Cover flow: cards sit on a shallow arc. Only transform and opacity change, so phones stay smooth. */
+var cur=0,target=0,vel=0,raf=0,RM=RMQ.matches;
+function wrap(o){o=((o%N)+N)%N;return o>N/2?o-N:o}
+function layout(){
+  var cw=cards[0].offsetWidth,mob=innerWidth<700,gap=cw*(mob?.56:.62),depth=cw*(mob?.55:.5);
+  for(var i=0;i<N;i++){
+    var o=wrap(i-cur),a=Math.abs(o),s=Math.max(-1,Math.min(1,o));
+    var x=s*gap*Math.min(a,1)+(a>1?s*(a-1)*gap*.55:0);
+    var z=-Math.min(a,1)*depth-(a>1?(a-1)*depth*.6:0);
+    var ry=-s*Math.min(a,1)*(mob?38:42);
+    var c=cards[i];c.style.transform='translate3d('+x.toFixed(1)+'px,0,'+z.toFixed(1)+'px) rotateY('+ry.toFixed(2)+'deg)';
+    c.style.opacity=a>2?Math.max(0,1-(a-2)/.7).toFixed(2):1;c.style.zIndex=100-Math.round(a*10);
+    c.style.setProperty('--o',o.toFixed(3));c.style.setProperty('--dim',Math.min(.3,a*.13).toFixed(3));
+    c.style.visibility=a>2.7?'hidden':'visible';
+  }
+  caption(((Math.round(cur)%N)+N)%N);
+}
+function tick(){
+  raf=0;
+  if(RM){cur=target;layout();return}
+  var d=target-cur;vel=vel*.72+d*.085;cur+=vel;
+  if(Math.abs(d)<.0008&&Math.abs(vel)<.0008){cur=target;vel=0;layout();return}
+  layout();raf=requestAnimationFrame(tick);
+}
+function kick(){if(!raf)raf=requestAnimationFrame(tick)}
+function go(i,user){var base=Math.round(target),delta=wrap(i-base);target=base+delta;if(user)pause();kick()}
+function step(n){target=Math.round(target)+n;pause();kick()}
+$('prev').onclick=function(){step(-1)};$('next').onclick=function(){step(1)};
+stage.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}if(e.key==='Enter'){open()}});
+function open(){var s=D[((Math.round(target)%N)+N)%N];if(s.h)location.href=s.h}
+
+/* Swipe or drag; a tap on the front card opens it, a tap on a side card brings it forward. */
+var down=null;
+stage.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;down={x:e.clientX,y:e.clientY,c:target,moved:false,id:e.pointerId,t:performance.now()};});
+addEventListener('pointermove',function(e){if(!down||e.pointerId!==down.id)return;var dx=e.clientX-down.x,dy=e.clientY-down.y;
+  if(!down.moved){if(Math.abs(dx)<8)return;if(Math.abs(dy)>Math.abs(dx)){down=null;return}down.moved=true;stage.classList.add('drag');try{stage.setPointerCapture(e.pointerId)}catch(_){} pause()}
+  var cw=cards[0].offsetWidth;target=down.c-dx/cw;cur=target;vel=0;layout();},{passive:true});
+function up(e){if(!down)return;stage.classList.remove('drag');
+  if(down.moved){var dx=e.clientX-down.x,n=Math.round(-dx/cards[0].offsetWidth);if(!n&&Math.abs(dx)>30)n=dx<0?1:-1;n=Math.max(-2,Math.min(2,n));target=Math.round(down.c)+n;kick()}
+  else{var el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest('.cv');if(c){var i=cards.indexOf(c);if(i===(((Math.round(target)%N)+N)%N))open();else go(i,true)}}
+  down=null}
+addEventListener('pointerup',up);addEventListener('pointercancel',function(){down=null;stage.classList.remove('drag')});
+
+/* Gentle auto-play while the carousel is on screen, until the visitor takes over. */
+var timer=0,inView=false,stopped=false;
+function pause(){stopped=true;clearInterval(timer)}
+function play(){clearInterval(timer);if(stopped||RM||!inView||document.hidden)return;timer=setInterval(function(){target=Math.round(target)+1;kick()},4200)}
+new IntersectionObserver(function(es){inView=es[0].isIntersecting;inView?play():clearInterval(timer)},{threshold:.4}).observe(stage);
+document.addEventListener('visibilitychange',play);
+stage.addEventListener('mouseenter',function(){clearInterval(timer)});stage.addEventListener('mouseleave',play);
+stage.addEventListener('focusin',function(){clearInterval(timer)});
+RMQ.addEventListener('change',function(e){RM=e.matches;RM?clearInterval(timer):play()});
+
+/* Subtle parallax tilt of the whole stage on desktop pointers. */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM){var holder=cardsEl;holder.style.transformStyle='preserve-3d';holder.style.position='absolute';holder.style.inset='0';holder.style.transition='transform .6s cubic-bezier(.2,.7,.2,1)';
+  stage.addEventListener('pointermove',function(e){if(down&&down.moved)return;var r=stage.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;holder.style.transform='rotateX('+(-py*5).toFixed(2)+'deg) rotateY('+(px*7).toFixed(2)+'deg)'});
+  stage.addEventListener('pointerleave',function(){holder.style.transform=''})}
+else{cardsEl.style.position='absolute';cardsEl.style.inset='0';cardsEl.style.transformStyle='preserve-3d'}
+
+addEventListener('resize',layout);
+var hashIdx=D.findIndex(function(s){return s.h&&location.hash==='#'+s.h.replace(/\W.*$/,'')});
+if(hashIdx>0){cur=target=hashIdx}
+layout();
+</script>
+</body>
+</html>
