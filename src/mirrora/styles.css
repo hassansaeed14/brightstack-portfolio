@@ -358,7 +358,7 @@ input[type=range] { accent-color: var(--teal); width: 100%; }
   .kpi strong { font-size: 1.45rem; }
   .ev { grid-template-columns: 46px 72px minmax(0, 1fr); padding: 7px 10px; }
   .evlog { max-height: 420px; }
-  .stage-empty p { font-size: 1.1rem; padding: 0 16px; }
+  .stage-empty p { font-size: 2.8rem; max-width: 18ch; }  /* drawn inside the scaled-down site frame */
   .card-top { flex-wrap: wrap; }
   .form-acts { flex-wrap: wrap; }
   .report-acts > div { display: flex; flex-wrap: wrap; gap: 8px; }
