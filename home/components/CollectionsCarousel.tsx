@@ -11,7 +11,7 @@ interface ServiceItem {
 const SERVICES: ServiceItem[] = [
   {
     title: "Websites",
-    price: "From Rs 50,000",
+    price: "Price on request",
     visual: "browser",
     description:
       "Clear, fast websites, storefronts and booking pages built from scratch for phones and desktops.",

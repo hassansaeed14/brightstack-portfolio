@@ -22,7 +22,7 @@ const links = [
 const faq = [
   [
     "How much does a project cost?",
-    "Websites start from Rs 50,000. Every project gets a fixed price in writing once we agree on the plan.",
+    "Every project gets a fixed price in writing once we agree on the plan.",
   ],
   [
     "How long does it take?",
