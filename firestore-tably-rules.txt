@@ -1,0 +1,37 @@
+    // ---- Tably demo (restaurant ordering). Each restaurant's id is its owner's user id. ----
+    match /restaurants/{rid} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == rid
+        && request.resource.data.ownerUid == rid
+        && request.resource.data.name is string && request.resource.data.name.size() <= 50
+        && request.resource.data.tables is int && request.resource.data.tables >= 1 && request.resource.data.tables <= 40;
+      allow delete: if false;
+
+      match /menu/{itemId} {
+        allow read: if true;
+        allow write: if request.auth != null && request.auth.uid == rid;
+      }
+
+      match /orders/{orderId} {
+        // The owner sees every order; a customer can read only the order they placed.
+        allow read: if request.auth != null
+          && (request.auth.uid == rid || resource.data.customerUid == request.auth.uid);
+        allow create: if request.auth != null
+          && request.resource.data.customerUid == request.auth.uid
+          && request.resource.data.status == 'new'
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.table is int
+          && request.resource.data.table >= 1 && request.resource.data.table <= 99
+          && request.resource.data.items is list
+          && request.resource.data.items.size() >= 1 && request.resource.data.items.size() <= 40
+          && request.resource.data.total is number && request.resource.data.total >= 0
+          && request.resource.data.note.size() <= 200
+          && request.resource.data.name.size() <= 40;
+        // Only the owner (the kitchen) moves an order along, and only its status and times change.
+        allow update: if request.auth != null && request.auth.uid == rid
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['status', 'cookingAt', 'readyAt', 'servedAt'])
+          && request.resource.data.status in ['new', 'cooking', 'ready', 'served'];
+        allow delete: if request.auth != null && request.auth.uid == rid;
+      }
+    }

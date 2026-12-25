@@ -572,6 +572,116 @@ function ChurnCard() {
   );
 }
 
+
+/* -------------------------------------------------------------------------- */
+/* FEATURED PROJECT: TABLY                                                    */
+/* -------------------------------------------------------------------------- */
+
+type TicketStage = "New" | "Cooking" | "Ready";
+const TICKET_STAGES: TicketStage[] = ["New", "Cooking", "Ready"];
+
+function TablyFeature() {
+  const [tickets, setTickets] = useState<
+    Array<{ id: string; table: number; items: string; stage: TicketStage }>
+  >([
+    { id: "a", table: 4, items: "1 Chicken karahi, 3 Garlic naan", stage: "Cooking" },
+    { id: "b", table: 7, items: "2 Smash burger, 1 Loaded fries", stage: "New" },
+    { id: "c", table: 2, items: "1 Chicken alfredo, 1 Cold coffee", stage: "Ready" },
+  ]);
+  const advance = (id: string) =>
+    setTickets((prev) =>
+      prev.map((t) =>
+        t.id === id
+          ? { ...t, stage: TICKET_STAGES[(TICKET_STAGES.indexOf(t.stage) + 1) % TICKET_STAGES.length] }
+          : t,
+      ),
+    );
+
+  return (
+    <article className="studio-card overflow-hidden">
+      <div className="grid lg:grid-cols-[1.35fr_1fr]">
+        <div className="border-b border-[#1E2024] bg-[#0B0C0E] p-5 sm:p-7 lg:border-r lg:border-b-0">
+          <div className="flex items-center justify-between pb-3 text-xs">
+            <span className="font-semibold text-[#F2F3F5]">Kitchen board</span>
+            <span className="text-[#8E949C]">Sample data. Tap a ticket to move it.</span>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {TICKET_STAGES.map((stage) => (
+              <div key={stage} className="rounded-[10px] border border-[#1E2024] bg-[#121316] p-3">
+                <p className="mb-2 text-xs font-semibold text-[#C9CDD3]">
+                  {stage}{" "}
+                  <span className="text-[#8E949C]">
+                    {tickets.filter((t) => t.stage === stage).length}
+                  </span>
+                </p>
+                <div className="space-y-2">
+                  {tickets
+                    .filter((t) => t.stage === stage)
+                    .map((t) => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => advance(t.id)}
+                        className="block w-full rounded-[8px] border border-[#1E2024] bg-[#0B0C0E] p-2.5 text-left text-xs transition-colors hover:border-[#C9CDD3]"
+                        aria-label={`Table ${t.table}, ${stage}. Move to next stage`}
+                      >
+                        <span className="block text-base font-semibold text-[#F2F3F5]">T{t.table}</span>
+                        <span className="mt-1 block leading-snug text-[#8E949C]">{t.items}</span>
+                      </button>
+                    ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_1.2fr]">
+            <div className="rounded-[10px] border border-[#1E2024] bg-[#121316] p-3">
+              <p className="text-xs text-[#8E949C]">Sales today</p>
+              <p className="mt-1 text-lg font-semibold text-[#F2F3F5]">Rs 15,010</p>
+            </div>
+            <div className="rounded-[10px] border border-[#1E2024] bg-[#121316] p-3">
+              <p className="text-xs text-[#8E949C]">Average kitchen time</p>
+              <p className="mt-1 text-lg font-semibold text-[#F2F3F5]">12 min</p>
+            </div>
+            <div className="rounded-[10px] border border-[#1E2024] bg-[#121316] p-3">
+              <p className="text-xs text-[#8E949C]">Customer's phone, table 7</p>
+              <p className="mt-1 text-sm font-semibold text-[#F2F3F5]">
+                Order is{" "}
+                {(tickets.find((t) => t.id === "b")?.stage ?? "New") === "New"
+                  ? "received"
+                  : (tickets.find((t) => t.id === "b")?.stage ?? "").toLowerCase()}
+              </p>
+              <p className="mt-0.5 text-xs text-[#8E949C]">Updates when the kitchen moves T7</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between p-6 sm:p-8">
+          <div>
+            <p className="text-xs font-semibold text-[#8E949C]">New · React and Firebase</p>
+            <h3 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-[#F2F3F5] sm:text-3xl">
+              Tably
+            </h3>
+            <p className="mt-3 text-base leading-relaxed text-[#8E949C]">
+              A live restaurant ordering system. Customers scan the QR code on their table and order
+              from their phone, the ticket lands on the kitchen board in under a second, and the owner
+              changes the menu and sees today's sales as they happen. On a real database, with its own
+              security rules.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-[#8E949C]">
+              Open it on your laptop, scan the code with your phone, and watch your order arrive.
+            </p>
+          </div>
+          <div className="mt-6">
+            <a href={`${DEMOS_BASE}tably/`} target="_blank" rel="noreferrer" className="silver-link">
+              Open live demo <ArrowUpRight />
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function SelectedWork() {
   return (
     <section
@@ -590,6 +700,7 @@ export default function SelectedWork() {
       </div>
 
       <div className="mt-10 space-y-6">
+        <TablyFeature />
         <GlowFeature />
         <div className="grid gap-6 md:grid-cols-2">
           <NexoraCard />
