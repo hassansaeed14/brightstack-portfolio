@@ -231,7 +231,7 @@
 
   function renderServices(){
     $('services').innerHTML = SERVICES.map(s =>
-      `<button type="button" class="svc" data-id="${s.id}" aria-pressed="${service && service.id === s.id}"><span class="nm">${s.name}</span><span class="mt">${s.mins} min, ${rs(s.price)}</span></button>`).join('');
+      `<button type="button" class="svc" data-id="${s.id}" aria-pressed="${!!(service && service.id === s.id)}"><span class="nm">${s.name}</span><span class="mt">${s.mins} min, ${rs(s.price)}</span></button>`).join('');
   }
   $('services').addEventListener('click', e => {
     const b = e.target.closest('.svc'); if (!b) return;

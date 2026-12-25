@@ -4,12 +4,12 @@ import { useSyncExternalStore } from 'react'
 import { TEMPLATES, cleanParams } from './model.js'
 
 const KEY = 'mirrora:v1'
-const empty = () => ({ profiles: [], populations: [] })
+const empty = () => ({ profiles: [], populations: [], sessions: [] })
 
 function read() {
   try {
     const d = JSON.parse(localStorage.getItem(KEY))
-    if (d && Array.isArray(d.profiles) && Array.isArray(d.populations)) return d
+    if (d && Array.isArray(d.profiles) && Array.isArray(d.populations)) return { sessions: [], ...d }
   } catch { /* unreadable or private mode */ }
   return empty()
 }
@@ -51,6 +51,7 @@ export function duplicateProfile(src) {
 // Deleting a profile also removes it from any population mix that used it.
 export function deleteProfile(id) {
   commit({
+    ...state,
     profiles: state.profiles.filter(p => p.id !== id),
     populations: state.populations.map(pop => ({ ...pop, mix: pop.mix.filter(m => m.profileId !== id) })),
   })
@@ -76,5 +77,14 @@ export function savePopulation(pop) {
 
 export const deletePopulation = id => commit({ ...state, populations: state.populations.filter(p => p.id !== id) })
 export const duplicatePopulation = p => savePopulation({ ...p, id: undefined, name: `${p.name} (copy)` })
+
+// Sessions: one synthetic user's run through a task, with every recorded step. Newest first, last 150 kept.
+export function saveSession(session) {
+  const id = uid('s')
+  commit({ ...state, sessions: [{ id, ...session, savedAt: Date.now() }, ...state.sessions].slice(0, 150) })
+  return id
+}
+export const deleteSession = id => commit({ ...state, sessions: state.sessions.filter(s => s.id !== id) })
+export const clearSessions = () => commit({ ...state, sessions: [] })
 
 export function resetLab() { commit(empty()) }

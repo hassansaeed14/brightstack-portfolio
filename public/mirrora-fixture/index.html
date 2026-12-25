@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>MIRRORA test shop</title>
+<style>body{font-family:sans-serif;margin:0}header{padding:12px;background:#eee}section{padding:24px}.spacer{height:2400px}.item{border:1px solid #ccc;padding:12px;margin:8px 0;width:300px}.fake-btn{display:inline-block;padding:6px 10px;background:#333;color:#fff;cursor:pointer}#done{display:none}</style></head>
+<body>
+<!-- A page with problems planted on purpose, used by MIRRORA's automated tests. -->
+<header><nav><a href="#shop">Shop</a> <a href="#about">About</a></nav></header>
+<section id="shop">
+  <div class="item">Green tea <button class="add" onclick="add('tea')">Add to basket</button></div>
+  <div class="spacer"></div>
+  <div class="item">Coffee <span class="add fake-btn" onclick="add('coffee')">Add to basket</span></div>
+  <p>Basket: <span id="count">0</span></p>
+  <button id="checkout">Checkout</button>
+  <button id="pay" onclick="document.getElementById('done').style.display='block'">Pay now</button>
+  <div id="done">Thank you, order placed</div>
+</section>
+<section id="about"><p>About this shop.</p></section>
+<script>let n=0;function add(){n++;document.getElementById('count').textContent=n}</script>
+</body></html>

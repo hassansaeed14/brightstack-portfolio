@@ -9,6 +9,12 @@ import Overview from './pages/Overview.jsx'
 import Upcoming from './pages/Upcoming.jsx'
 import Profiles from './pages/Profiles.jsx'
 import Populations from './pages/Populations.jsx'
+import Runs from './pages/Runs.jsx'
+import { runSession } from './engine.js'
+import { TASKS } from './tasks.js'
+
+// Lets automated tests drive the engine against test pages.
+window.mirroraEngine = { runSession, TASKS }
 
 function useRoute() {
   const read = () => location.hash.replace(/^#\/?/, '')
@@ -76,6 +82,7 @@ function App() {
         {section.id === 'overview' ? <Overview />
           : section.id === 'profiles' ? <Profiles parts={parts} />
           : section.id === 'populations' ? <Populations parts={parts} />
+          : section.id === 'runs' ? <Runs parts={parts} />
           : <Upcoming section={section} />}
       </main>
     </div>
