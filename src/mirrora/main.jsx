@@ -1,0 +1,79 @@
+import { createRoot } from 'react-dom/client'
+import { useEffect, useState } from 'react'
+import '@fontsource-variable/instrument-sans'
+import '@fontsource/jetbrains-mono/400.css'
+import '@fontsource/jetbrains-mono/600.css'
+import './styles.css'
+import { SECTIONS, BUILD_STEP, sectionById } from './routes.js'
+import Overview from './pages/Overview.jsx'
+import Upcoming from './pages/Upcoming.jsx'
+
+function useRoute() {
+  const read = () => (location.hash.replace(/^#\/?/, '').split('/')[0] || 'overview')
+  const [id, setId] = useState(read)
+  useEffect(() => {
+    const on = () => { setId(read()); document.getElementById('main')?.focus({ preventScroll: true }); scrollTo(0, 0) }
+    addEventListener('hashchange', on)
+    return () => removeEventListener('hashchange', on)
+  }, [])
+  return id
+}
+
+export function Mark({ size = 28 }) {
+  // Two halves of a circle facing each other: the user, and their synthetic reflection.
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="mark">
+      <path d="M15 4a12 12 0 0 0 0 24Z" fill="currentColor" />
+      <path d="M17 4a12 12 0 0 1 0 24" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="3 2.4" />
+    </svg>
+  )
+}
+
+function App() {
+  const id = useRoute()
+  const section = sectionById(id)
+  const [navOpen, setNavOpen] = useState(false)
+  useEffect(() => { document.title = `${section.label} · MIRRORA` ; setNavOpen(false) }, [section])
+
+  return (
+    <div className="app">
+      <a className="skip" href="#main">Skip to content</a>
+      <aside className={'side' + (navOpen ? ' open' : '')}>
+        <div className="brand">
+          <Mark />
+          <div>
+            <span className="brand-name">MIRRORA</span>
+            <span className="brand-sub">Synthetic user research</span>
+          </div>
+          <button className="nav-toggle" aria-expanded={navOpen} aria-controls="nav" onClick={() => setNavOpen(o => !o)}>
+            {navOpen ? 'Close' : 'Menu'}
+          </button>
+        </div>
+        <nav id="nav" aria-label="MIRRORA sections">
+          <ul>
+            {SECTIONS.map(s => {
+              const ready = s.step <= BUILD_STEP
+              return (
+                <li key={s.id}>
+                  <a href={`#/${s.id}`} className={s.id === section.id ? 'on' : ''} aria-current={s.id === section.id ? 'page' : undefined}>
+                    <span>{s.label}</span>
+                    {!ready && <span className="soon" title={`Arrives in build step ${s.step}`}>Step {s.step}</span>}
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+        <div className="side-foot">
+          <p>A BrightStack Co. project</p>
+          <a href="../index.html">Back to portfolio</a>
+        </div>
+      </aside>
+      <main id="main" tabIndex={-1}>
+        {section.id === 'overview' ? <Overview /> : <Upcoming section={section} />}
+      </main>
+    </div>
+  )
+}
+
+createRoot(document.getElementById('root')).render(<App />)

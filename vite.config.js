@@ -25,6 +25,7 @@ const pages = [
   'chai-khana/index.html',
   'ledger-pro/index.html',
   'tably/index.html',
+  'mirrora/index.html',
 ]
 
 export default defineConfig({
