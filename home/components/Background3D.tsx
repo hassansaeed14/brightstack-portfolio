@@ -4,7 +4,7 @@ import * as THREE from "three";
 // A slow 3D scene behind the whole home page: graphite plates shaped like the BrightStack layers
 // drift through a dark, foggy space with soft studio reflections and fine dust. The camera eases
 // toward the pointer and glides down as the page scrolls. It renders at a low resolution, stops
-// while the tab is hidden, and shows one still frame for visitors who ask for reduced motion.
+// while the tab is hidden, and moves at half speed for visitors who ask for reduced motion.
 
 function plateShape(r: number, c: { bl: number; tl: number; tr: number; br: number }, hole: boolean) {
   const s = hole ? new THREE.Path() : new THREE.Shape();
@@ -54,7 +54,7 @@ export default function Background3D() {
     el.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0b0c0e, 0.085);
+    scene.fog = new THREE.FogExp2(0x0b0c0e, 0.06);
     const cam = new THREE.PerspectiveCamera(42, 1, 0.1, 80);
     cam.position.set(0, 0, 9);
 
@@ -99,12 +99,12 @@ export default function Background3D() {
     });
     geo.center();
     const mat = new THREE.MeshPhysicalMaterial({
-      color: 0x7d838b,
+      color: 0xa3a9b1,
       metalness: 0.95,
       roughness: 0.22,
       clearcoat: 0.8,
       clearcoatRoughness: 0.12,
-      envMapIntensity: 0.9,
+      envMapIntensity: 1.2,
     });
     const COUNT = small ? 14 : 30;
     const plates = new THREE.InstancedMesh(geo, mat, COUNT);
@@ -114,11 +114,11 @@ export default function Background3D() {
       // Keep the middle of the screen clear so the text stays easy to read.
       const side = i % 2 ? 1 : -1;
       return {
-        p: new THREE.Vector3(side * rnd(4.5, 12), rnd(-14, 6), rnd(-20, -5)),
+        p: new THREE.Vector3(side * rnd(4, 11), rnd(-14, 6), rnd(-16, -3)),
         r: new THREE.Euler(rnd(0, 6.28), rnd(0, 6.28), rnd(0, 6.28)),
-        spin: new THREE.Vector3(rnd(-0.12, 0.12), rnd(-0.16, 0.16), rnd(-0.08, 0.08)),
-        rise: rnd(0.08, 0.22),
-        s: rnd(0.35, 0.85),
+        spin: new THREE.Vector3(rnd(-0.3, 0.3), rnd(-0.4, 0.4), rnd(-0.2, 0.2)),
+        rise: rnd(0.25, 0.55),
+        s: rnd(0.4, 0.95),
       };
     });
 
@@ -175,7 +175,8 @@ export default function Background3D() {
         last = now;
         return;
       }
-      const dt = Math.min(0.05, (now - last) / 1000);
+      // Slower, but still moving, when the system asks for reduced motion.
+      const dt = Math.min(0.05, (now - last) / 1000) * (reduced ? 0.5 : 1);
       last = now;
       items.forEach((it) => {
         it.r.x += it.spin.x * dt;
@@ -185,7 +186,8 @@ export default function Background3D() {
         if (it.p.y > 8) it.p.y = -16;
       });
       place();
-      dust.rotation.y += dt * 0.01;
+      dust.rotation.y += dt * 0.03;
+      dust.position.y = (dust.position.y + dt * 0.25) % 6;
       const scroll = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       cx += (mx * 0.6 - cx) * 0.03;
       cy += (-my * 0.4 - scroll * 5 - cy) * 0.03;
@@ -194,12 +196,7 @@ export default function Background3D() {
       renderer.render(scene, cam);
     };
 
-    if (reduced) {
-      place();
-      renderer.render(scene, cam);
-    } else {
-      raf = requestAnimationFrame(frame);
-    }
+    raf = requestAnimationFrame(frame);
 
     return () => {
       cancelAnimationFrame(raf);

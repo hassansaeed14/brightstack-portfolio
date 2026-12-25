@@ -374,9 +374,11 @@ export default function BrightStack3D({ paused = false }: BrightStack3DProps) {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      const motionAllowed = !pausedRef.current && !reducedMotion.matches;
+      // The logo keeps turning gently even when the visitor's system asks for reduced motion
+      // (Windows "Animation effects" off), just at half speed.
+      const motionAllowed = !pausedRef.current;
       if (motionAllowed) {
-        elapsed += dt;
+        elapsed += dt * (reducedMotion.matches ? 0.5 : 1);
       }
 
       // Smoothly damp scroll and drag values
