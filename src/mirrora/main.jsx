@@ -10,6 +10,7 @@ import Upcoming from './pages/Upcoming.jsx'
 import Profiles from './pages/Profiles.jsx'
 import Populations from './pages/Populations.jsx'
 import Runs from './pages/Runs.jsx'
+import Experiments from './pages/Experiments.jsx'
 import { runSession } from './engine.js'
 import { TASKS } from './tasks.js'
 
@@ -83,6 +84,7 @@ function App() {
           : section.id === 'profiles' ? <Profiles parts={parts} />
           : section.id === 'populations' ? <Populations parts={parts} />
           : section.id === 'runs' ? <Runs parts={parts} />
+          : section.id === 'experiments' ? <Experiments parts={parts} />
           : <Upcoming section={section} />}
       </main>
     </div>

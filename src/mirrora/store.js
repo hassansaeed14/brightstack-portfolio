@@ -4,12 +4,12 @@ import { useSyncExternalStore } from 'react'
 import { TEMPLATES, cleanParams } from './model.js'
 
 const KEY = 'mirrora:v1'
-const empty = () => ({ profiles: [], populations: [], sessions: [] })
+const empty = () => ({ profiles: [], populations: [], sessions: [], experiments: [] })
 
 function read() {
   try {
     const d = JSON.parse(localStorage.getItem(KEY))
-    if (d && Array.isArray(d.profiles) && Array.isArray(d.populations)) return { sessions: [], ...d }
+    if (d && Array.isArray(d.profiles) && Array.isArray(d.populations)) return { sessions: [], experiments: [], ...d }
   } catch { /* unreadable or private mode */ }
   return empty()
 }
@@ -78,13 +78,39 @@ export function savePopulation(pop) {
 export const deletePopulation = id => commit({ ...state, populations: state.populations.filter(p => p.id !== id) })
 export const duplicatePopulation = p => savePopulation({ ...p, id: undefined, name: `${p.name} (copy)` })
 
-// Sessions: one synthetic user's run through a task, with every recorded step. Newest first, last 150 kept.
+// Sessions: one synthetic user's run through a task, with every recorded step. Newest first, last 400 kept.
 export function saveSession(session) {
   const id = uid('s')
-  commit({ ...state, sessions: [{ id, ...session, savedAt: Date.now() }, ...state.sessions].slice(0, 150) })
+  commit({ ...state, sessions: [{ id, ...session, savedAt: Date.now() }, ...state.sessions].slice(0, 400) })
   return id
 }
 export const deleteSession = id => commit({ ...state, sessions: state.sessions.filter(s => s.id !== id) })
 export const clearSessions = () => commit({ ...state, sessions: [] })
+
+// Experiments: a task, a population and a question. Each time it runs, the run keeps a compact
+// result per synthetic user (so its numbers survive even if old sessions are cleared).
+export function saveExperiment(ex) {
+  const clean = {
+    name: String(ex.name || '').trim().slice(0, 80) || 'Untitled experiment',
+    question: String(ex.question || '').trim().slice(0, 300),
+    taskId: ex.taskId, populationId: ex.populationId,
+    timeLimit: Math.max(0, Math.min(3600, Math.round(Number(ex.timeLimit)) || 0)),
+  }
+  if (ex.id && state.experiments.some(e => e.id === ex.id)) {
+    commit({ ...state, experiments: state.experiments.map(e => e.id === ex.id ? { ...e, ...clean, updatedAt: Date.now() } : e) })
+    return ex.id
+  }
+  const id = uid('x')
+  commit({ ...state, experiments: [{ id, ...clean, runs: [], createdAt: Date.now() }, ...state.experiments] })
+  return id
+}
+export const deleteExperiment = id => commit({ ...state, experiments: state.experiments.filter(e => e.id !== id) })
+export function startRun(expId, run) {
+  commit({ ...state, experiments: state.experiments.map(e => e.id === expId ? { ...e, runs: [...e.runs, run] } : e) })
+}
+export function updateRun(expId, runId, patch) {
+  commit({ ...state, experiments: state.experiments.map(e => e.id !== expId ? e : { ...e, runs: e.runs.map(r => r.id === runId ? { ...r, ...(typeof patch === 'function' ? patch(r) : patch) } : r) }) })
+}
+export const newId = uid
 
 export function resetLab() { commit(empty()) }

@@ -1,6 +1,6 @@
 // The sections of MIRRORA, in the order a study runs. `step` is the build step that
 // makes the section work; sections from later steps show what they will do, not fake data.
-export const BUILD_STEP = 3
+export const BUILD_STEP = 4
 
 export const SECTIONS = [
   { id: 'overview', label: 'Overview', step: 1, verb: 'Start here',
