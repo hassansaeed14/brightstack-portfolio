@@ -1,10 +1,10 @@
 /// <reference types="vite/client" />
 import { useEffect, useRef, useState } from "react";
-import mark from "/brightstack-mark.png?url";
 import BrightStack3D from "./components/BrightStack3D";
 import CollectionsCarousel from "./components/CollectionsCarousel";
 import SelectedWork from "./components/SelectedWork";
 import StudioSection from "./components/StudioSection";
+import AnimatedMark from "./components/AnimatedMark";
 import Background3D from "./components/Background3D";
 import { startMotion } from "./motion";
 
@@ -48,7 +48,7 @@ function Brand() {
       href="#top"
       className="inline-flex w-fit items-center gap-2.5 text-xl font-semibold tracking-[-0.03em] text-[#F2F3F5]"
     >
-      <img src={mark} alt="" className="h-8 w-6 object-contain" />
+      <AnimatedMark className="h-8 w-[26px] overflow-visible" />
       BrightStack
     </a>
   );
