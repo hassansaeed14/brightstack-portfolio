@@ -7,9 +7,11 @@ import './styles.css'
 import { SECTIONS, BUILD_STEP, sectionById } from './routes.js'
 import Overview from './pages/Overview.jsx'
 import Upcoming from './pages/Upcoming.jsx'
+import Profiles from './pages/Profiles.jsx'
+import Populations from './pages/Populations.jsx'
 
 function useRoute() {
-  const read = () => (location.hash.replace(/^#\/?/, '').split('/')[0] || 'overview')
+  const read = () => location.hash.replace(/^#\/?/, '')
   const [id, setId] = useState(read)
   useEffect(() => {
     const on = () => { setId(read()); document.getElementById('main')?.focus({ preventScroll: true }); scrollTo(0, 0) }
@@ -30,7 +32,8 @@ export function Mark({ size = 28 }) {
 }
 
 function App() {
-  const id = useRoute()
+  const route = useRoute()
+  const [id = 'overview', ...parts] = route.split('/').filter(Boolean)
   const section = sectionById(id)
   const [navOpen, setNavOpen] = useState(false)
   useEffect(() => { document.title = `${section.label} · MIRRORA` ; setNavOpen(false) }, [section])
@@ -70,7 +73,10 @@ function App() {
         </div>
       </aside>
       <main id="main" tabIndex={-1}>
-        {section.id === 'overview' ? <Overview /> : <Upcoming section={section} />}
+        {section.id === 'overview' ? <Overview />
+          : section.id === 'profiles' ? <Profiles parts={parts} />
+          : section.id === 'populations' ? <Populations parts={parts} />
+          : <Upcoming section={section} />}
       </main>
     </div>
   )

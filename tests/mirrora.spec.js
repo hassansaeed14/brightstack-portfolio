@@ -12,7 +12,8 @@ test.describe('MIRRORA', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('a hundred different visitors')
     await expect(page.getByRole('navigation', { name: 'MIRRORA sections' }).getByRole('link')).toHaveCount(SECTIONS.length)
     await expect(page.locator('.step')).toHaveCount(6)
-    await expect(page.locator('.step.now')).toContainText('Foundation')
+    await expect(page.locator('.step.done')).toContainText('Foundation')
+    await expect(page.locator('.step.now')).toContainText('Profiles and populations')
     expect(errors).toEqual([])
   })
 
