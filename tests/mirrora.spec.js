@@ -12,8 +12,8 @@ test.describe('MIRRORA', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('a hundred different visitors')
     await expect(page.getByRole('navigation', { name: 'MIRRORA sections' }).getByRole('link')).toHaveCount(SECTIONS.length)
     await expect(page.locator('.step')).toHaveCount(6)
-    await expect(page.locator('.step.done')).toHaveCount(3)
-    await expect(page.locator('.step.now')).toContainText('Experiment studio')
+    await expect(page.locator('.step.done')).toHaveCount(4)
+    await expect(page.locator('.step.now')).toContainText('Analytics and reports')
     expect(errors).toEqual([])
   })
 
@@ -31,7 +31,7 @@ test.describe('MIRRORA', () => {
   test('a section link works when opened directly', async ({ page }) => {
     await page.goto('mirrora/index.html#/reports')
     await expect(page.getByRole('heading', { level: 1, name: 'Reports' })).toBeVisible()
-    await expect(page.getByText('Arrives in build step 5')).toBeVisible()
+    await expect(page.getByText('No reports yet')).toBeVisible()
   })
 
   test('the menu opens and closes on a phone', async ({ page }) => {

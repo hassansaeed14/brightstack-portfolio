@@ -4,12 +4,12 @@ import { useSyncExternalStore } from 'react'
 import { TEMPLATES, cleanParams } from './model.js'
 
 const KEY = 'mirrora:v1'
-const empty = () => ({ profiles: [], populations: [], sessions: [], experiments: [] })
+const empty = () => ({ profiles: [], populations: [], sessions: [], experiments: [], reports: [] })
 
 function read() {
   try {
     const d = JSON.parse(localStorage.getItem(KEY))
-    if (d && Array.isArray(d.profiles) && Array.isArray(d.populations)) return { sessions: [], experiments: [], ...d }
+    if (d && Array.isArray(d.profiles) && Array.isArray(d.populations)) return { sessions: [], experiments: [], reports: [], ...d }
   } catch { /* unreadable or private mode */ }
   return empty()
 }
@@ -112,5 +112,14 @@ export function updateRun(expId, runId, patch) {
   commit({ ...state, experiments: state.experiments.map(e => e.id !== expId ? e : { ...e, runs: e.runs.map(r => r.id === runId ? { ...r, ...(typeof patch === 'function' ? patch(r) : patch) } : r) }) })
 }
 export const newId = uid
+
+// Reports are snapshots: written once from a run, so later runs or cleared sessions don't change them.
+export function saveReport(report) {
+  const id = uid('rep')
+  commit({ ...state, reports: [{ id, ...report, createdAt: Date.now() }, ...state.reports] })
+  return id
+}
+export const deleteReport = id => commit({ ...state, reports: state.reports.filter(r => r.id !== id) })
+export const sessionsForRun = (lab, run) => run.results.map(r => lab.sessions.find(s => s.id === r.sessionId)).filter(Boolean)
 
 export function resetLab() { commit(empty()) }
