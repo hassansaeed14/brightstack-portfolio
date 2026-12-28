@@ -3,461 +3,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ask BrightStack — AI Portfolio Assistant</title>
+<title>Ask BrightStack</title>
+<meta name="description" content="Ask about BrightStack's projects, services, prices and how we work. Answers come from this site, with a link to the page each one is from.">
+<meta name="theme-color" content="#0B0C0E">
 <link rel="canonical" href="https://hassansaeed14.github.io/brightstack-portfolio/ask-brightstack.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ask BrightStack — AI Portfolio Assistant">
-<meta property="og:description" content="Ask questions about Hassan Saeed's projects, skills, and experience — answered by a transparent, local AI assistant.">
+<meta property="og:title" content="Ask BrightStack">
+<meta property="og:description" content="Ask about our projects, services, prices and how we work.">
 <meta property="og:image" content="https://hassansaeed14.github.io/brightstack-portfolio/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hassansaeed14.github.io/brightstack-portfolio/og-card.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site/brand.css">
 <style>
-  :root {
-    --bg: #030508;
-    --text: #f8fafc;
-    --muted: #8e9aad;
-    --cyan: #00e5ff;
-    --cyan-soft: rgba(0, 229, 255, 0.15);
-    --peach: #ffd8bd;
-    --purple: #8b5cf6;
-    --glass: rgba(10, 15, 24, 0.75);
-    --border: rgba(255,255,255,0.08);
-    --border-hover: rgba(0,229,255,0.35);
-    --max-width: 900px;
-    --radius-lg: 28px;
-    --radius-md: 18px;
-    --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    min-height: 100vh;
-    background: radial-gradient(circle at 80% 15%, rgba(0,229,255,0.06), transparent 35%),
-                radial-gradient(circle at 15% 85%, rgba(139,92,246,0.05), transparent 35%),
-                var(--bg);
-    color: var(--text);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    line-height: 1.65;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
-  
-  .background {
-    position: fixed; inset: 0; pointer-events: none; z-index: -10; overflow: hidden;
-  }
-  .grid {
-    position: absolute; inset: 0; opacity: 0.15;
-    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 90px 90px;
-    mask-image: linear-gradient(to bottom, black, transparent 85%);
-  }
-  #bg3d { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero { padding-block: 72px 32px; }
+  .hero p { margin-top: 18px; max-width: 58ch; color: var(--muted); font-size: 17px; }
 
-  .main-content { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; }
-  
-  a { color: inherit; text-decoration: none; transition: color 0.3s ease; }
-  a:hover { color: var(--cyan); }
-  .mono { font-family: 'JetBrains Mono', monospace; }
+  .chat { display: flex; flex-direction: column; min-height: 520px; overflow: hidden; }
+  .log { flex: 1; overflow-y: auto; padding: 28px; display: flex; flex-direction: column; gap: 14px; max-height: 60vh; }
+  .msg { max-width: 78%; padding: 14px 18px; border-radius: 12px; font-size: 15px; line-height: 1.65; animation: rise .35s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  .msg.bot { align-self: flex-start; background: #17181c; border: 1px solid var(--line); color: var(--ink); }
+  .msg.user { align-self: flex-end; background: var(--ink); color: var(--bg); }
+  .msg .src { display: block; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .msg .src a { color: var(--silver); font-weight: 600; }
+  .msg .src a:hover { color: var(--ink); }
+  .msg .more { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .msg .more a { font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--silver); }
+  .msg .more a:hover { border-color: var(--silver); color: var(--ink); }
 
-  header {
-    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
-    width: min(calc(100% - 40px), var(--max-width)); height: 68px;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 20px 0 24px; border: 1px solid var(--border); border-radius: 18px;
-    background: rgba(3,5,8,0.75); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); z-index: 100;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-  }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
-  .brand-mark {
-    width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px;
-    background: linear-gradient(135deg, var(--cyan), #4ddfff); color: #001014; font-size: 14px; font-weight: 800;
-    box-shadow: 0 0 25px rgba(0,229,255,0.2); animation: markspin 10s linear infinite;
-  }
-  @keyframes markspin { 0%,80%{transform:perspective(200px) rotateY(0)} 100%{transform:perspective(200px) rotateY(360deg)} }
-  .logo span { color: var(--cyan); text-shadow: 0 0 20px rgba(0,229,255,0.3); }
-  .logo .wm { color: inherit; text-shadow: none; }
-  .back-link { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
-  .back-link:hover { color: var(--cyan); }
+  .typing { align-self: flex-start; display: flex; gap: 5px; padding: 16px 18px; background: #17181c; border: 1px solid var(--line); border-radius: 12px; }
+  .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--silver); opacity: .3; animation: dot 1.1s infinite; }
+  .typing span:nth-child(2) { animation-delay: .15s; }
+  .typing span:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 40% { opacity: .9; } }
 
-  .hero { max-width: var(--max-width); margin: 0 auto; padding: 130px 24px 24px; width: 100%; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase;
-    color: var(--cyan); font-weight: 700; margin-bottom: 20px; font-family: 'JetBrains Mono', monospace;
-    background: var(--cyan-soft); padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
-  }
-  .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); display: inline-block; box-shadow: 0 0 10px var(--cyan); }
-  h1 { font-weight: 800; font-size: clamp(32px, 4vw, 42px); letter-spacing: -0.03em; margin-bottom: 12px; color: var(--text); }
-  .hero p { color: var(--muted); font-size: 15px; max-width: 680px; line-height: 1.7; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 28px 18px; }
+  .chip { font-size: 13px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); transition: border-color .2s, color .2s; }
+  .chip:hover { border-color: var(--silver); color: var(--ink); }
 
-  .chat-wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 24px 24px; width: 100%; flex: 1; display: flex; flex-direction: column; }
-  .chat-panel {
-    background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius-lg);
-    display: flex; flex-direction: column; flex: 1; min-height: 520px; overflow: hidden;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.05);
-  }
-  
-  .chat-log::-webkit-scrollbar { width: 6px; }
-  .chat-log::-webkit-scrollbar-track { background: transparent; }
-  .chat-log::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
-  .chat-log::-webkit-scrollbar-thumb:hover { background: var(--cyan-soft); }
-  
-  .chat-log { flex: 1; overflow-y: auto; padding: 28px; display: flex; flex-direction: column; gap: 18px; scroll-behavior: smooth; }
-  
-  .msg { max-width: 82%; padding: 16px 20px; border-radius: var(--radius-md); font-size: 14.5px; line-height: 1.7; opacity: 0; transform: translateY(10px); animation: fadeIn 0.4s var(--ease) forwards; }
-  @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
-  
-  .msg.bot {
-    background: rgba(0, 229, 255, 0.05); border: 1px solid rgba(0, 229, 255, 0.2);
-    align-self: flex-start; border-bottom-left-radius: 6px;
-    box-shadow: 0 10px 30px rgba(0, 229, 255, 0.05);
-  }
-  .msg.user {
-    background: rgba(255, 216, 189, 0.08); border: 1px solid rgba(255, 216, 189, 0.25); color: var(--text);
-    align-self: flex-end; border-bottom-right-radius: 6px;
-  }
-  .msg .src {
-    display: block; margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--cyan);
-    padding-top: 10px; border-top: 1px dashed var(--border);
-  }
-  .msg .src a { text-decoration: underline; transition: color 0.3s; }
-  .msg .src a:hover { color: var(--peach); text-shadow: 0 0 10px rgba(255,216,189,0.4); }
-  
-  .typing { align-self: flex-start; display: flex; gap: 6px; padding: 16px 20px; background: rgba(0, 229, 255, 0.05); border: 1px solid rgba(0, 229, 255, 0.2); border-radius: var(--radius-md); border-bottom-left-radius: 6px; }
-  .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); opacity: 0.4; animation: blink 1.1s infinite; }
-  .typing span:nth-child(2) { animation-delay: 0.15s; }
-  .typing span:nth-child(3) { animation-delay: 0.3s; }
-  @keyframes blink { 0%,80%,100% { opacity: 0.25; } 40% { opacity: 0.9; box-shadow: 0 0 10px var(--cyan); } }
+  .ask { display: flex; gap: 10px; padding: 18px 28px; border-top: 1px solid var(--line); }
+  .ask label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ask input { flex: 1; min-width: 0; min-height: 48px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; }
+  .ask input::placeholder { color: var(--muted); }
+  .ask input:focus { outline: none; border-color: var(--silver); }
 
-  .chips-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 28px 20px; }
-  .chip {
-    font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
-    padding: 8px 16px; border-radius: 20px; cursor: pointer; color: var(--muted); transition: all 0.3s var(--ease);
-  }
-  .chip:hover { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-soft); transform: translateY(-2px); box-shadow: 0 0 15px rgba(0,229,255,0.2); }
+  .how { padding-block: 24px 72px; color: var(--muted); font-size: 15px; }
+  .how summary { cursor: pointer; color: var(--silver); font-weight: 600; list-style: none; }
+  .how summary::-webkit-details-marker { display: none; }
+  .how summary::after { content: " +"; }
+  .how[open] summary::after { content: " −"; }
+  .how p { margin-top: 12px; max-width: 64ch; }
 
-  .input-row {
-    display: flex; gap: 14px; padding: 20px 28px; border-top: 1px solid var(--border); background: rgba(3, 5, 8, 0.85); backdrop-filter: blur(15px);
-  }
-  .input-row input {
-    flex: 1; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; font-size: 14px;
-    font-family: 'Plus Jakarta Sans', sans-serif; background: rgba(255, 255, 255, 0.03); color: var(--text); transition: border-color 0.3s, box-shadow 0.3s;
-  }
-  .input-row input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 20px rgba(0,229,255,0.15); }
-  .input-row input::placeholder { color: var(--muted); opacity: 0.6; }
-  
-  .input-row button {
-    background: var(--cyan); border: none; color: #030508; font-weight: 700; font-size: 13px;
-    padding: 0 24px; border-radius: 12px; cursor: pointer; transition: all 0.3s var(--ease);
-    font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.5px;
-  }
-  .input-row button:hover { background: var(--peach); box-shadow: 0 0 25px rgba(255,216,189,0.3); transform: translateY(-2px); }
-  .input-row button:active { transform: scale(0.95); }
-
-  .how-it-works {
-    max-width: var(--max-width); margin: 0 auto; padding: 0 24px 40px; width: 100%; font-size: 13px; color: var(--muted);
-  }
-  .how-it-works summary { cursor: pointer; font-weight: 600; color: var(--cyan); outline: none; font-family: 'JetBrains Mono', monospace; }
-  .how-it-works p { margin-top: 12px; padding: 16px 20px; background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius-md); line-height: 1.7; backdrop-filter: blur(15px); }
-
-  footer { padding: 30px 24px; text-align: center; font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; border-top: 1px solid var(--border); max-width: var(--max-width); margin: 0 auto; width: 100%; }
-
-  @media (max-width: 768px) {
-    header { width: calc(100% - 28px); top: 12px; }
-    .hero, .chat-wrap, .how-it-works, footer { padding-left: 18px; padding-right: 18px; }
-    h1 { font-size: 26px; }
-    .chat-panel { min-height: 450px; }
-    .chat-log { padding: 18px; }
-    .msg { max-width: 90%; }
-    .chips-row { padding: 0 18px 16px; }
-    .input-row { padding: 14px 18px; }
+  @media (max-width: 640px) {
+    .hero { padding-block: 48px 24px; }
+    .log { padding: 18px; }
+    .msg { max-width: 92%; }
+    .chips { padding: 0 18px 14px; }
+    .ask { padding: 14px 18px; }
   }
 </style>
-<meta name="description" content="Ask questions about BrightStack Co. projects, skills, and background using an interactive, browser-based retrieval assistant.">
 </head>
 <body>
 
-<div class="background">
-  <div class="grid"></div>
-  <canvas id="bg3d" aria-hidden="true"></canvas>
-</div>
+<header class="bs-header">
+  <div class="wrap">
+    <a class="bs-brand" href="index.html"><span data-bs-mark></span>BrightStack</a>
+    <nav class="bs-nav" aria-label="Main navigation">
+      <a class="hide-sm" href="index.html#work">Work</a>
+      <a class="hide-sm" href="index.html#services">Services</a>
+      <a class="hide-sm" href="index.html#studio">Studio</a>
+      <a class="btn-secondary btn-sm" href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-<div class="main-content">
-  <header>
-    <div class="logo">
-      <div class="brand-mark">B</div>
-      <span class="wm">Ask Bright<span>Stack</span></span>
-    </div>
-    <a href="index.html" class="back-link">← Back to portfolio</a>
-  </header>
-
-  <main style="flex:1;display:flex;flex-direction:column">
+<main class="wrap">
   <section class="hero">
-    <div class="eyebrow">Interactive · Local keyword matching</div>
-    <h1>Ask about my projects, stack, or background.</h1>
-    <p>This is a local retrieval assistant built into the portfolio — ask it about Nexora, the AI inquiry router, my skills, or how to get in touch, and it answers directly from the site's indexed knowledge base.</p>
+    <p class="section-label">Ask BrightStack</p>
+    <h1 style="margin-top:14px">Ask about our work, prices or how we build.</h1>
+    <p>Type a question about any project, what we build, how long it takes or how to reach us. Each answer links to the page it came from.</p>
   </section>
 
-  <div class="chat-wrap">
-    <div class="chat-panel">
-      <div class="chat-log" id="chatLog"></div>
-      <div class="chips-row" id="chipsRow"></div>
-      <div class="input-row">
-        <input type="text" id="userInput" placeholder="e.g. What's Nexora built with?" onkeydown="if(event.key==='Enter') sendMessage();">
-        <button onclick="sendMessage()">Send</button>
-      </div>
-    </div>
-  </div>
+  <section class="card chat" aria-label="Ask a question">
+    <div class="log" id="log" role="log" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="ask" id="ask">
+      <label for="q">Your question</label>
+      <input id="q" type="text" autocomplete="off" placeholder="e.g. What is MIRRORA?">
+      <button class="btn-primary" type="submit">Ask</button>
+    </form>
+  </section>
 
-  <details class="how-it-works">
-    <summary>How this retrieval system works</summary>
-    <p>No external API calls or large language models are used here. Every answer is fetched from a local JavaScript knowledge base structured around portfolio artifacts, matched via keyword overlap scoring. If a confident match isn't found, it responds transparently instead of hallucinating.</p>
+  <details class="how">
+    <summary>How the answers work</summary>
+    <p>This page doesn't send your question anywhere. It matches your words against what this site says about each project and service, right in your browser. When nothing matches well, it says so instead of guessing.</p>
   </details>
-  </main>
+</main>
 
-  <footer>Built by BrightStack Co. · local keyword retrieval demo</footer>
-</div>
+<footer class="bs-footer">
+  <div class="wrap">
+    <a class="bs-brand" href="index.html"><span data-bs-mark></span>BrightStack</a>
+    <span>© <span id="yr"></span> BrightStack. Mansehra, Pakistan.</span>
+    <a class="silver-link" href="index.html">Back to home</a>
+  </div>
+</footer>
 
+<script type="module" src="./site/mark.js"></script>
 <script type="module">
-import * as THREE from './src/3d/three.js';
-const KB = [
-  {
-    tags: ['churn risk model','churn model','logistic regression','gradient descent','pyodide','webassembly','ml lab','python model','from scratch'],
-    title: 'Churn Model',
-    link: 'churn-risk-model.html',
-    answer: "The Churn Model runs real Python via Pyodide (WebAssembly), training a logistic regression classifier live in your browser using custom gradient descent written from scratch without heavy backend servers."
-  },
-  {
-    tags: ['wander','trail companion','hiking app','prototype','clickable prototype','mobile app design','onboarding','flow map'],
-    title: 'Wander — Trail Companion',
-    link: 'wander-trail-companion.html',
-    answer: "Wander is a fully clickable mobile prototype for a hiking/trail-tracking application featuring onboarding flows, live trail timers, animated routes, badge unlocks, and an interactive architecture flow-map."
-  },
-  {
-    tags: ['nexora','agency','platform','currency','api','frankfurter','health score','client health','flagship','full stack','fullstack'],
-    title: 'Nexora',
-    link: 'nexora-flagship-project.html',
-    answer: "Nexora is my flagship agency management platform featuring a live currency conversion API (frankfurter.app), a rule-based client health-scoring engine to flag churn risks, and a documented modular design system."
-  },
-  {
-    tags: ['inquiry router','smart inquiry','classifier','classification','ai automation','support ticket','routing','accuracy','confusion matrix'],
-    title: 'Inquiry Router',
-    link: 'ai-inquiry-router.html',
-    answer: "The Inquiry Router is an interactive client-side classifier that categorizes support tickets and flags urgency. It is benchmarked at 88% accuracy against a 60-message test set, complete with a full confusion matrix."
-  },
-  {
-    tags: ['flowdesk','dashboard','invoice','order management','operations','kpi'],
-    title: 'Flowdesk',
-    link: 'webapp-dashboard-demo.html',
-    answer: "Flowdesk is a sign-in-gated operations dashboard built for order tracking and invoice management, complete with revenue KPIs, status badges, and responsive sidebar navigation."
-  },
-  {
-    tags: ['glow studio','booking','salon','appointment','calendar','scheduling'],
-    title: 'Glow Studio',
-    link: 'booking-system-demo.html',
-    answer: "Glow Studio is an interactive salon appointment scheduling system allowing users to pick dates, verify slot availability, and receive booking confirmations instantly."
-  },
-  {
-    tags: ['ledgerly','saas','landing page','budgeting','freelancer','pricing','tax'],
-    title: 'Ledgerly',
-    link: 'web-design-collection.html',
-    answer: "Ledgerly is a planned SaaS marketing concept for a freelancer budgeting application, featured transparently as an upcoming release in the Web Design Collection."
-  },
-  {
-    tags: ['pillbox','uiux','ui/ux','medication','case study','design process','wireframe'],
-    title: 'Pillbox',
-    link: 'pill-box.html',
-    answer: "Pillbox is a UI/UX case study focused on medication reminders and reducing cognitive overload for patients managing multi-prescription routines."
-  },
-  {
-    tags: ['noor bakehouse','bakery','business site','local website'],
-    title: 'Noor Bakehouse',
-    link: 'noor-bakehouse.html',
-    answer: "Noor Bakehouse is a local bakery storefront concept featuring daily menus, ordering calls to action, and small-batch branding."
-  },
-  {
-    tags: ['voris','jarvis','ai assistant','fastapi','rag','trust model','test suite'],
-    title: 'VORIS',
-    link: 'https://github.com/hassansaeed14/VORIS',
-    answer: "VORIS is an advanced local-first assistant system with a FastAPI backend and browser interface, featuring a tiered trust model, document generation (PDF/DOCX/PPTX), a local file RAG pipeline, and 300+ passing tests."
-  },
-  {
-    tags: ['skill','skills','javascript','python','html','css','wordpress','api integration','tech stack','tools','technolog'],
-    title: 'Skills',
-    link: null,
-    answer: "My core stack includes intermediate Python, UI/UX Design, JavaScript, and HTML5/CSS3. All projects run client-side on clean code without bloated frameworks."
-  },
-  {
-    tags: ['experience','background','internship','novaxccelerate','ml engineer','machine learning intern','uiux intern','ui/ux intern'],
-    title: 'Experience',
-    link: null,
-    answer: "I am a 5th-semester BS AI student with dual internships at novaXccelerate as an ML Engineer (Dec 2025 – Mar 2026) and a UI/UX Designer (Jul – Oct 2024)."
-  },
-  {
-    tags: ['contact','hire','email','reach','get in touch','work together','project','available','freelance','fiverr','linkedin'],
-    title: 'Contact',
-    link: 'index.html#contact',
-    answer: "You can email us or message us on WhatsApp. Both are in the contact section on the homepage."
-  },
-  {
-    tags: ['who are you','about you','hassan','brightstack','background','who is this'],
-    title: 'About',
-    link: 'index.html#studio',
-    answer: "I'm Hassan Saeed, a 5th-semester BS Artificial Intelligence student combining intermediate Python programming with strong UI/UX design foundations to engineer intelligent web applications."
+import { PROJECTS, KINDS, CONTACT } from './site/projects.js'
+
+document.getElementById('yr').textContent = new Date().getFullYear()
+
+// Topics about the studio, written the way the home page answers them.
+const TOPICS = [
+  { t: 'What we build', link: 'index.html#services', tags: ['service', 'services', 'build', 'offer', 'do you do', 'what do you', 'website', 'web app', 'app', 'ui', 'ux', 'design', 'ai', 'automation', 'chatbot'],
+    a: 'We build websites, web apps and dashboards, UI/UX designs and clickable prototypes, and AI tools such as chat assistants, classifiers and automations. Every project on this site is a working demo you can try.' },
+  { t: 'Prices', link: 'index.html#faq', tags: ['price', 'cost', 'how much', 'budget', 'rate', 'charge', 'quote', 'pricing', 'fee'],
+    a: 'Every project gets a fixed price in writing once we agree on the plan. Message us what you need and we send a clear quote and timeline.' },
+  { t: 'Timelines', link: 'index.html#faq', tags: ['how long', 'time', 'timeline', 'days', 'weeks', 'deadline', 'fast', 'quick', 'deliver'],
+    a: 'A small website usually takes 3 to 7 days and a web app takes 1 to 2 weeks. Larger builds get clear dates in the written plan.' },
+  { t: 'Source code', link: 'index.html#faq', tags: ['own', 'source code', 'code', 'ownership', 'handover', 'github'],
+    a: 'You receive the full source code at handover, and we walk you through running it.' },
+  { t: 'Working remotely', link: 'index.html#faq', tags: ['remote', 'abroad', 'country', 'online', 'international', 'timezone', 'pakistan', 'usa', 'uk'],
+    a: 'We work online with clients in Pakistan and abroad, sharing a clickable design and a private live link at each stage.' },
+  { t: 'The demos', link: 'index.html#faq', tags: ['demo', 'demos', 'real', 'client project', 'sample data', 'fake'],
+    a: 'Most projects here are working demos built with sample data, so you can test how we build before you hire us.' },
+  { t: 'Tech stack', link: 'index.html#studio', tags: ['stack', 'tech', 'technology', 'react', 'firebase', 'python', 'fastapi', 'node', 'javascript', 'typescript', 'postgres', 'machine learning', 'ml', 'tools'],
+    a: 'We mostly build with React, TypeScript and Firebase on the front, and Python (FastAPI) or Node.js with PostgreSQL on the back. For AI work we use scikit-learn, OpenCV and LLM APIs where they fit, and we pick the tools for each project rather than one template.' },
+  { t: 'About BrightStack', link: 'index.html#studio', tags: ['who', 'about', 'brightstack', 'studio', 'team', 'company', 'located', 'where are you', 'based'],
+    a: 'BrightStack is a small studio in Mansehra, Pakistan. You talk directly to the people who design and write the code.' },
+  { t: 'Contact', link: 'index.html#contact', tags: ['contact', 'hire', 'email', 'whatsapp', 'reach', 'get in touch', 'message', 'talk', 'start', 'call'],
+    a: `Email us at <strong>${CONTACT.email}</strong> or message us on WhatsApp at <strong>${CONTACT.phone}</strong>. We reply within a day.` },
+]
+
+// Every project and collection on the site, answered from site/projects.js.
+const STOP = new Set('a an and the of to for in on with it its is are that this from by or as at your you our we be can each their them they one'.split(' '))
+const words = s => s.toLowerCase().split(/[^a-z0-9/]+/).filter(w => w && !STOP.has(w))
+const ENTRIES = [
+  ...TOPICS,
+  ...PROJECTS.filter(p => p.h !== 'ask-brightstack.html').map(p => ({
+    t: p.t, link: p.h, kind: p.k,
+    tags: [p.t.toLowerCase(), KINDS[p.k].toLowerCase(), ...words(p.d)],
+    a: `<strong>${p.t}</strong> (${KINDS[p.k].toLowerCase()}): ${p.d}`,
+  })),
+]
+
+const KIND_WORDS = { web: ['website', 'websites', 'site', 'sites'], app: ['web apps', 'dashboard', 'dashboards', 'apps'], ux: ['ui/ux', 'prototype', 'prototypes', 'case study', 'case studies'], ai: ['ai', 'agents', 'chatbot', 'chatbots', 'automation'] }
+
+function score(q, e) {
+  const text = q.toLowerCase(), qw = new Set(words(q))
+  let s = 0
+  if (text.includes(e.t.toLowerCase())) s += 8
+  for (const tag of e.tags) {
+    if (tag.includes(' ')) { if (text.includes(tag)) s += 3 }
+    else if (qw.has(tag)) s += e.link && !e.kind ? 2 : 1
   }
-];
-
-const FALLBACK = "I don't have a confident match for that in my local index. Try asking about specific projects like Nexora or VORIS, my tech stack, internships, or contact details.";
-
-const SUGGESTED = [
-  "What's Nexora built with?",
-  "Tell me about VORIS",
-  "What are your core skills?",
-  "How do I get in touch?"
-];
-
-function score(input, entry){
-  const words = input.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-  let s = 0;
-  entry.tags.forEach(tag => {
-    const tagWords = tag.split(' ');
-    if (input.toLowerCase().includes(tag)) s += tagWords.length * 2;
-    else tagWords.forEach(tw => { if (words.includes(tw)) s += 1; });
-  });
-  if (input.toLowerCase().includes(entry.title.toLowerCase())) s += 3;
-  return s;
+  return s
 }
 
-function bestMatch(input){
-  let best = null, bestScore = 0;
-  KB.forEach(entry => {
-    const s = score(input, entry);
-    if (s > bestScore){ bestScore = s; best = entry; }
-  });
-  return bestScore > 0 ? best : null;
-}
-
-function addMessage(role, html){
-  const log = document.getElementById('chatLog');
-  const div = document.createElement('div');
-  div.className = 'msg ' + role;
-  div.innerHTML = html;
-  log.appendChild(div);
-  log.scrollTop = log.scrollHeight;
-  return div;
-}
-
-function addTyping(){
-  const log = document.getElementById('chatLog');
-  const div = document.createElement('div');
-  div.className = 'typing';
-  div.id = 'typingIndicator';
-  div.innerHTML = '<span></span><span></span><span></span>';
-  log.appendChild(div);
-  log.scrollTop = log.scrollHeight;
-}
-
-function removeTyping(){
-  const t = document.getElementById('typingIndicator');
-  if (t) t.remove();
-}
-
-function escapeHtml(str){
-  const d = document.createElement('div');
-  d.textContent = str;
-  return d.innerHTML;
-}
-
-function respond(input){
-  addTyping();
-  setTimeout(() => {
-    removeTyping();
-    const match = bestMatch(input);
-    if (match){
-      let html = match.answer;
-      if (match.link){
-        const isExternal = match.link.startsWith('http');
-        html += `<span class="src">Source: <a href="${match.link}" ${isExternal ? 'target="_blank" rel="noopener"' : ''}>${match.title} →</a></span>`;
-      }
-      addMessage('bot', html);
-    } else {
-      addMessage('bot', FALLBACK);
-    }
-  }, 400 + Math.random() * 300); 
-}
-
-function sendMessage(){
-  const inputEl = document.getElementById('userInput');
-  const text = inputEl.value.trim();
-  if (!text) return;
-  addMessage('user', escapeHtml(text));
-  inputEl.value = '';
-  respond(text);
-}
-
-function askSuggested(text){
-  document.getElementById('userInput').value = text;
-  sendMessage();
-}
-
-function renderChips(){
-  const row = document.getElementById('chipsRow');
-  row.innerHTML = '';
-  SUGGESTED.forEach(q => {
-    const chip = document.createElement('div');
-    chip.className = 'chip';
-    chip.textContent = q;
-    chip.onclick = () => askSuggested(q);
-    row.appendChild(chip);
-  });
-}
-
-renderChips();
-setTimeout(() => {
-  addMessage('bot', "Hi, I'm your local guide to Hassan Saeed's portfolio. Ask me anything about his projects, UI/UX and AI skills, or how to collaborate.");
-}, 400);
-
-/* Three.js Background Constellation matching index.html */
-(function(){
-  if(typeof THREE === 'undefined') return;
-  const canvas = document.getElementById('bg3d'); let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true }); } catch(e){ return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, .1, 200); cam.position.z = 14;
-  const N = innerWidth < 768 ? 250 : 600, pos = new Float32Array(N * 3), col = new Float32Array(N * 3), pal = [new THREE.Color(0x00e5ff), new THREE.Color(0x8b5cf6), new THREE.Color(0xffd8bd)];
-  for(let i = 0; i < N; i++){
-    pos.set([(Math.random() - .5) * 44, 8 - Math.random() * 58, -Math.random() * 25 + 4], i * 3);
-    const c = pal[Math.random() < .6 ? 0 : Math.random() < .6 ? 1 : 2]; col.set([c.r, c.g, c.b], i * 3);
+function listFor(q) {
+  const text = q.toLowerCase()
+  if (!/\b(show|list|examples?|all|which|projects?|portfolio|work)\b/.test(text)) return null
+  for (const [k, ws] of Object.entries(KIND_WORDS)) {
+    if (ws.some(w => text.includes(w))) return PROJECTS.filter(p => p.k === k)
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const pts = new THREE.Points(g, new THREE.PointsMaterial({ size: .1, vertexColors: true, transparent: true, opacity: .7, blending: THREE.AdditiveBlending, depthWrite: false })); scene.add(pts);
-  function size(){ renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
-  addEventListener('resize', size); size();
-  let nx = 0, ny = 0;
-  addEventListener('mousemove', e => { nx = e.clientX / innerWidth - .5; ny = e.clientY / innerHeight - .5; }, { passive: true });
-  // Reduced motion: draw one still frame (and again after a resize) instead of animating.
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    renderer.render(scene, cam);
-    addEventListener('resize', () => renderer.render(scene, cam));
-    return;
+  return /\b(projects?|portfolio|work)\b/.test(text) ? PROJECTS.filter(p => p.k !== 'page') : null
+}
+
+function answer(q) {
+  const list = listFor(q)
+  if (list) {
+    const kind = list.every(p => p.k === list[0].k) ? KINDS[list[0].k].toLowerCase() + ' projects' : 'projects'
+    return `We have ${list.length} ${kind} on this site. Open any of them:<span class="more">${list.map(p => `<a href="${p.h}">${p.t}</a>`).join('')}</span>`
   }
-  (function loop(t){
-    requestAnimationFrame(loop); if(document.hidden) return;
-    cam.position.x += (nx * 3 - cam.position.x) * .04;
-    cam.rotation.y += ((-nx * .08) - cam.rotation.y) * .04;
-    cam.rotation.x += ((ny * .05) - cam.rotation.x) * .04;
-    pts.rotation.y = t * .000015; pts.position.y = Math.sin(t * .0003) * .3;
-    renderer.render(scene, cam);
-  })(0);
-})();
+  let best = null, top = 0
+  for (const e of ENTRIES) { const s = score(q, e); if (s > top) { top = s; best = e } }
+  if (!best || top < 2) return "I couldn't find a good match for that on this site. Try a project name such as MIRRORA or Tably, or ask about prices, timelines or how to contact us."
+  return `${best.a}<span class="src">From: <a href="${best.link}">${best.t}</a></span>`
+}
+
+const log = document.getElementById('log'), input = document.getElementById('q')
+const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML }
+function add(role, html) {
+  const d = document.createElement('div'); d.className = 'msg ' + role; d.innerHTML = html
+  log.appendChild(d); log.scrollTop = log.scrollHeight
+}
+function ask(q) {
+  q = q.trim(); if (!q) return
+  add('user', esc(q))
+  const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<span></span><span></span><span></span>'
+  log.appendChild(t); log.scrollTop = log.scrollHeight
+  setTimeout(() => { t.remove(); add('bot', answer(q)) }, 350 + Math.random() * 250)
+}
+document.getElementById('ask').addEventListener('submit', e => { e.preventDefault(); ask(input.value); input.value = '' })
+
+const chips = document.getElementById('chips')
+for (const q of ['What is MIRRORA?', 'Show me your web apps', 'How much does a website cost?', 'How long does it take?', 'How do I contact you?']) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = q
+  b.onclick = () => ask(q); chips.appendChild(b)
+}
+
+add('bot', `Hi, this is BrightStack. Ask about any of our ${PROJECTS.filter(p => p.k !== 'page').length} projects, what we build, prices or how to reach us.`)
 </script>
-
 </body>
 </html>
