@@ -171,7 +171,7 @@ test('churn model page loads Python only when training starts', async ({ page })
 })
 
 // These pages used to load vanilla-tilt from cdnjs; they now bundle it, so the effect can't break if the CDN is down.
-for (const name of ['ai-inquiry-router', 'atlas-knowledge-copilot', 'aviary-case-study', 'booking-system-demo', 'cadence-beatmaker',
+for (const name of ['ai-inquiry-router', 'quarry-knowledge-copilot', 'aviary-case-study', 'booking-system-demo', 'cadence-beatmaker',
   'cartel-shop', 'churn-risk-model', 'ember-oak-ai-assistant', 'forge-agent-orchestration', 'kindred-wireframes', 'loop-wireframes', 'nexus-ops-agent']) {
   test(`${name}.html tilts its cards without cdnjs`, async ({ page }) => {
     const cdn = [], errors = []

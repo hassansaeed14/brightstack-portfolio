@@ -45,7 +45,7 @@ export const PROJECTS = [
   { h: 'pdf-chatbot-demo.html', t: 'Bloom Dental', k: 'ai', d: "A website chat assistant that reads a business's PDFs and answers visitors with the page it found the answer on." },
   { h: 'churn-risk-model.html', t: 'Churn Model', k: 'ai', d: 'A small machine learning model that trains inside your browser and shows how it makes its decision.' },
   { h: 'ai-inquiry-router.html', t: 'Inquiry Router', k: 'ai', d: 'Sorts customer messages by topic and urgency.' },
-  { h: 'atlas-knowledge-copilot.html', t: 'Atlas', k: 'ai', d: 'A knowledge copilot that answers from documents and shows where each answer came from.' },
+  { h: 'quarry-knowledge-copilot.html', t: 'Quarry', k: 'ai', d: 'A knowledge copilot that answers from documents and shows where each answer came from.' },
   { h: 'ember-oak-ai-assistant.html', t: 'Ember & Oak', k: 'ai', d: "A coffee roaster's sales chat that answers questions and scores sales leads." },
   { h: 'forge-agent-orchestration.html', t: 'Forge', k: 'ai', d: 'A research assistant: four AI steps research, plan, check the risks and write the answer.' },
   { h: 'loom-workflow-builder.html', t: 'Loom', k: 'ai', d: 'A workflow builder: connect trigger, AI, logic and action nodes on a canvas, then run it.' },

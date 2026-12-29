@@ -13,7 +13,7 @@ This repository contains my personal portfolio and selected projects in Artifici
 
 - **Nexora:** Full-stack agency platform with dashboard functionality, currency conversion and account health scoring.
 - **Smart Inquiry Router:** AI-inspired support ticket classification interface with confidence telemetry.
-- **Atlas Knowledge Copilot:** AI knowledge and productivity interface.
+- **Quarry Knowledge Copilot:** AI knowledge and productivity interface.
 - **Ember Oak AI Assistant:** AI assistant interface and automation concept.
 
 ---
